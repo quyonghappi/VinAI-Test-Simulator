@@ -1,0 +1,1898 @@
+{
+  "id": "exam-18",
+  "title": "VinAI Entrance Assessment #18",
+  "description": "Full-length mock exam simulating the VinAI entrance assessment for experienced AI/ML engineering candidates (1-3 YOE). Covers Mathematics & Quantitative Reasoning, Programming & Data Processing (Python/NumPy/Pandas), AI & Product Thinking, and Logic/Ethics/Behavioral reasoning. Reverse-engineered from reported patterns of real VinAI assessments — not an official or leaked exam.",
+  "durationMinutes": 90,
+  "totalPoints": 100,
+  "disclaimer": "This is an unofficial mock exam created for practice purposes. It is a reverse-engineered simulation based on publicly reported patterns and general AI/ML industry knowledge, not actual VinAI proprietary exam content. Question difficulty, topics, and scoring weights are estimates intended to closely resemble the real assessment for effective preparation, but VinAI's actual exam content, format, and scoring may differ.",
+  "questions": [
+    {
+      "id": "E18-A01",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You train two models on the same data. Model X uses SGD with a small learning rate; Model Y uses Adam with default settings. Model Y converges in fewer epochs but generalizes slightly worse on the test set. What is the MOST likely underlying reason?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Adam always overfits more than SGD regardless of setup"
+        },
+        {
+          "key": "B",
+          "text": "Adam's per-parameter adaptive learning rates let it settle into sharper minima faster, which can generalize worse than the flatter minima SGD tends to find"
+        },
+        {
+          "key": "C",
+          "text": "Adam uses second-order derivatives which are inherently less stable"
+        },
+        {
+          "key": "D",
+          "text": "Model Y must have a bug since adaptive optimizers always generalize better"
+        }
+      ],
+      "answer": "B",
+      "explanation": "This is a well-documented empirical pattern (not a hard rule): adaptive optimizers converge fast by fitting curvature per-parameter, often landing in sharper minima. SGD's noisier, more uniform updates tend to find flatter minima that generalize better. Candidates who just say 'Adam is better' without nuance reveal shallow understanding.",
+      "tags": [
+        "optimization",
+        "gradient-descent",
+        "generalization"
+      ]
+    },
+    {
+      "id": "E18-A02",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "A feature matrix X has two features: age (range 18-90) and income (range 20,000-500,000). You feed this directly into a model that computes Euclidean distances (e.g., k-NN). What happens?",
+      "options": [
+        {
+          "key": "A",
+          "text": "No issue, Euclidean distance is scale-invariant"
+        },
+        {
+          "key": "B",
+          "text": "Income will dominate the distance calculation, making age nearly irrelevant to similarity"
+        },
+        {
+          "key": "C",
+          "text": "Age will dominate because it has a smaller absolute range"
+        },
+        {
+          "key": "D",
+          "text": "The model will fail to run due to a dimensionality mismatch"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Euclidean distance is NOT scale-invariant. The feature with the larger numeric range dominates the squared distance term. This is the direct justification for normalization/standardization before distance-based methods — a very common VinAI-style link between Module A math and Module B code.",
+      "tags": [
+        "linear-algebra",
+        "distance-metrics",
+        "preprocessing"
+      ]
+    },
+    {
+      "id": "E18-A03",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "In gradient descent, the loss oscillates wildly and diverges instead of decreasing. What is the FIRST thing you should check?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Increase the batch size"
+        },
+        {
+          "key": "B",
+          "text": "The learning rate is likely too high"
+        },
+        {
+          "key": "C",
+          "text": "The model architecture is too shallow"
+        },
+        {
+          "key": "D",
+          "text": "Switch loss function to cross-entropy"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Divergent oscillation is the textbook signature of a learning rate that overshoots the minimum. This is a fast diagnostic question — VinAI wants to see you reach for the cheapest, most likely fix first, not jump to architecture changes.",
+      "tags": [
+        "gradient-descent",
+        "hyperparameters",
+        "debugging"
+      ]
+    },
+    {
+      "id": "E18-A04",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You compute the dot product of two word embedding vectors A and B and get a large positive number. Someone claims this means A and B are 'very similar.' What's the issue with this claim?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dot product can be large simply because one vector has large magnitude/norm, not because the vectors point in a similar direction — cosine similarity normalizes this out"
+        },
+        {
+          "key": "B",
+          "text": "There is no issue, dot product and cosine similarity are always identical"
+        },
+        {
+          "key": "C",
+          "text": "Dot product can never be used for similarity, only distance"
+        },
+        {
+          "key": "D",
+          "text": "The claim is correct and complete"
+        }
+      ],
+      "answer": "A",
+      "explanation": "This is a high-frequency trap. Dot product = |A||B|cos(theta), so magnitude confounds direction. Embedding similarity work (search, RAG retrieval) almost always uses cosine similarity for exactly this reason. Strong candidates flag this unprompted; weak candidates treat dot product and cosine similarity as interchangeable.",
+      "tags": [
+        "linear-algebra",
+        "embeddings",
+        "vector-similarity"
+      ]
+    },
+    {
+      "id": "E18-A05",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Matrix A is 3x4 and Matrix B is 4x2. What is the shape of A @ B, and what is the shape of B @ A?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A@B is 3x2; B@A is 4x3"
+        },
+        {
+          "key": "B",
+          "text": "A@B is 3x2; B@A is undefined (dimension mismatch)"
+        },
+        {
+          "key": "C",
+          "text": "A@B is 4x4; B@A is 3x3"
+        },
+        {
+          "key": "D",
+          "text": "Both are 3x2"
+        }
+      ],
+      "answer": "B",
+      "explanation": "(3x4)@(4x2) = 3x2 (inner dims match: 4=4). (4x2)@(3x4) requires inner dims 2 and 3 to match — they don't, so B@A is undefined. Fast sanity check on matrix multiplication rules, relevant when debugging shape errors in NumPy/PyTorch.",
+      "tags": [
+        "linear-algebra",
+        "matrix-multiplication"
+      ]
+    },
+    {
+      "id": "E18-A06",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "A binary classifier outputs probabilities. On a dataset where 95% of samples are class 0, a model that always predicts class 0 achieves 95% accuracy. Why is accuracy a poor metric here, and what should you check instead?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accuracy is fine; 95% is a strong result regardless of context"
+        },
+        {
+          "key": "B",
+          "text": "Class imbalance makes accuracy misleading; precision, recall, F1, or PR-AUC on the minority class reveal the model is not actually learning"
+        },
+        {
+          "key": "C",
+          "text": "You should switch to MSE instead"
+        },
+        {
+          "key": "D",
+          "text": "The issue is unrelated to accuracy — it's a data leakage problem"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Classic imbalanced-data trap, and one of the highest-ROI stats concepts for this exam since it bridges Module A (stats) and Module B (sklearn metrics) directly. Expect this exact reasoning to reappear as a coding/metrics question in Module B.",
+      "tags": [
+        "statistics",
+        "classification-metrics",
+        "class-imbalance"
+      ]
+    },
+    {
+      "id": "E18-A07",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You are told a dataset's feature has mean=50, median=20. What does this tell you about the distribution?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The distribution is symmetric"
+        },
+        {
+          "key": "B",
+          "text": "The distribution is right-skewed (long tail of high values pulling the mean above the median)"
+        },
+        {
+          "key": "C",
+          "text": "The distribution is left-skewed"
+        },
+        {
+          "key": "D",
+          "text": "Nothing can be inferred without the standard deviation"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Mean > median implies right skew (a small number of large outliers pull the mean up while the median, being order-based, resists them). This directly informs whether to use mean or median imputation for missing values — a Module B connection.",
+      "tags": [
+        "statistics",
+        "distributions",
+        "skewness"
+      ]
+    },
+    {
+      "id": "E18-A08",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "In a neural network, why do we care about the eigenvalues / condition number of the Hessian near a minimum?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They don't matter for training, only for inference speed"
+        },
+        {
+          "key": "B",
+          "text": "A poorly conditioned (high ratio of max to min eigenvalue) loss surface causes gradient descent to zigzag and converge slowly, even with a good learning rate"
+        },
+        {
+          "key": "C",
+          "text": "They determine the number of layers needed"
+        },
+        {
+          "key": "D",
+          "text": "They only matter for convolutional networks, not fully connected ones"
+        }
+      ],
+      "answer": "B",
+      "explanation": "This is a candidate-differentiating question. Ill-conditioning (elongated, narrow valleys) is why plain SGD struggles and why momentum/Adam/normalization layers exist — they effectively precondition the problem. Most candidates know optimizers exist; fewer can say why they're needed.",
+      "tags": [
+        "optimization",
+        "calculus",
+        "hessian",
+        "conditioning"
+      ]
+    },
+    {
+      "id": "E18-A09",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You are choosing between L1 and L2 regularization for a linear model with 500 features, where you suspect only ~20 are actually predictive. Which is the better default choice and why?",
+      "options": [
+        {
+          "key": "A",
+          "text": "L2, because it always outperforms L1"
+        },
+        {
+          "key": "B",
+          "text": "L1, because its penalty geometry tends to push irrelevant feature weights exactly to zero, effectively performing feature selection"
+        },
+        {
+          "key": "C",
+          "text": "Neither matters; regularization type is irrelevant to sparsity"
+        },
+        {
+          "key": "D",
+          "text": "L2, because L1 cannot be used with gradient-based optimization"
+        }
+      ],
+      "answer": "B",
+      "explanation": "L1's diamond-shaped constraint region has corners on the axes, which is why solutions land at exactly zero for many weights — L2's circular region rarely does. This is a case where geometric intuition (Module A) predicts practical behavior (Module B/C: feature selection, model interpretability).",
+      "tags": [
+        "regularization",
+        "linear-algebra",
+        "feature-selection"
+      ]
+    },
+    {
+      "id": "E18-A10",
+      "module": "A",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Two events A and B have P(A)=0.3, P(B)=0.4, and P(A and B)=0.12. Are A and B independent?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Yes, because P(A and B) = P(A) * P(B) = 0.12, which matches exactly"
+        },
+        {
+          "key": "B",
+          "text": "No, because 0.12 is too small to be meaningful"
+        },
+        {
+          "key": "C",
+          "text": "Cannot be determined without P(A or B)"
+        },
+        {
+          "key": "D",
+          "text": "No, independence requires P(A and B) = 0"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Textbook independence check, included as a fast, low-ambiguity warm-up item — not every question needs to be a trap. VinAI exams mix a few of these in to calibrate baseline competence before harder items.",
+      "tags": [
+        "probability",
+        "independence"
+      ]
+    },
+    {
+      "id": "E18-B01",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Given `df = pd.DataFrame({'x':[10,20,30,40,50]})` with default RangeIndex, what does `df.iloc[1:3]` return vs `df.loc[1:3]`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "iloc[1:3] returns rows at positions 1,2 (2 rows); loc[1:3] returns rows with index labels 1,2,3 (3 rows) — loc is label-inclusive on the end"
+        },
+        {
+          "key": "B",
+          "text": "Both return the exact same 2 rows since index is 0-based"
+        },
+        {
+          "key": "C",
+          "text": "iloc[1:3] returns 3 rows; loc[1:3] returns 2 rows"
+        },
+        {
+          "key": "D",
+          "text": "loc[1:3] raises a KeyError because slicing is not supported"
+        }
+      ],
+      "answer": "A",
+      "explanation": "THE single most common Pandas trap. iloc is position-based, half-open interval (like Python slicing). loc is label-based and INCLUSIVE of the end label. With default integer index this looks deceptively similar but differs by exactly one row — a near-guaranteed exam question.",
+      "tags": [
+        "pandas",
+        "loc-vs-iloc",
+        "indexing"
+      ]
+    },
+    {
+      "id": "E18-B02",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What does this print?\n```python\nimport pandas as pd\ndf = pd.DataFrame({'grp':['a','a','b','b'], 'val':[1,2,3,4]})\nprint(df.groupby('grp')['val'].sum().loc['a'])\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "2"
+        },
+        {
+          "key": "C",
+          "text": "3"
+        },
+        {
+          "key": "D",
+          "text": "It raises an error"
+        }
+      ],
+      "answer": "C",
+      "explanation": "groupby('grp')['val'].sum() produces a Series indexed by group: a->3 (1+2), b->7 (3+4). .loc['a'] retrieves 3. Tests whether candidates track the intermediate object's index after aggregation, not just the final printed value.",
+      "tags": [
+        "pandas",
+        "groupby",
+        "aggregation",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B03",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What is the output?\n```python\nimport numpy as np\na = np.array([1,2,np.nan,4])\nprint(a.mean())\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2.333..."
+        },
+        {
+          "key": "B",
+          "text": "nan"
+        },
+        {
+          "key": "C",
+          "text": "3.5 (nan skipped automatically)"
+        },
+        {
+          "key": "D",
+          "text": "TypeError"
+        }
+      ],
+      "answer": "B",
+      "explanation": "NumPy's `.mean()` does NOT skip NaN by default — any arithmetic involving NaN propagates NaN. Candidates must know `np.nanmean()` is the skip-NaN version. This is a very common silent-bug source in real pipelines.",
+      "tags": [
+        "numpy",
+        "nan-handling",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B04",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You want to drop rows where ANY column has a missing value, but only across columns ['a','b'] (ignore NaNs elsewhere). Which is correct?",
+      "options": [
+        {
+          "key": "A",
+          "text": "df.dropna()"
+        },
+        {
+          "key": "B",
+          "text": "df.dropna(subset=['a','b'])"
+        },
+        {
+          "key": "C",
+          "text": "df.dropna(axis=1)"
+        },
+        {
+          "key": "D",
+          "text": "df.fillna(subset=['a','b'])"
+        }
+      ],
+      "answer": "B",
+      "explanation": "`subset` restricts which columns are checked for NaN when deciding to drop a row. `dropna()` alone checks all columns; `axis=1` drops columns, not rows; `fillna` has no `subset` semantics like this. Common real-world data-cleaning pattern.",
+      "tags": [
+        "pandas",
+        "missing-values",
+        "dropna"
+      ]
+    },
+    {
+      "id": "E18-B05",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What does this print?\n```python\nimport pandas as pd\ndf = pd.DataFrame({'a':[1,2,3]})\nsub = df[df['a'] > 1]\nsub['b'] = sub['a'] * 2\nprint('ok')\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "ok (with a SettingWithCopyWarning printed to stderr, but code still runs)"
+        },
+        {
+          "key": "B",
+          "text": "A hard KeyError is raised, execution stops"
+        },
+        {
+          "key": "C",
+          "text": "ok, silently, with no warning at all"
+        },
+        {
+          "key": "D",
+          "text": "ImportError"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Classic chained-assignment trap: `sub` is a view/copy ambiguity from boolean filtering, and assigning a new column on it triggers `SettingWithCopyWarning`. Code still executes and prints 'ok' — the danger is that `sub` may or may not reflect back on `df`, which is exactly the ambiguity Pandas warns about. Correct fix is `.copy()` or `.loc`.",
+      "tags": [
+        "pandas",
+        "settingwithcopywarning",
+        "predict-output",
+        "trap"
+      ]
+    },
+    {
+      "id": "E18-B06",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Min-Max normalization formula is (x - min) / (max - min). What breaks this formula in production, and what's the standard fix?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing breaks it, it always works"
+        },
+        {
+          "key": "B",
+          "text": "If max == min (constant column) it divides by zero; fix is to guard with a small epsilon or skip normalization for zero-variance columns"
+        },
+        {
+          "key": "C",
+          "text": "It only works for negative numbers"
+        },
+        {
+          "key": "D",
+          "text": "It requires the data to be normally distributed first"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Division-by-zero on constant columns is the #1 production bug with min-max scaling. Good candidates preemptively mention this without being asked — it signals real deployment experience vs. textbook recall.",
+      "tags": [
+        "preprocessing",
+        "normalization",
+        "edge-cases"
+      ]
+    },
+    {
+      "id": "E18-B07",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What does this output?\n```python\nimport numpy as np\na = np.array([1,2,3])\nb = np.array([4,5,6])\nprint(np.linalg.norm(a-b))\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "3.0"
+        },
+        {
+          "key": "B",
+          "text": "5.196 (approximately)"
+        },
+        {
+          "key": "C",
+          "text": "9"
+        },
+        {
+          "key": "D",
+          "text": "This is not valid Euclidean distance"
+        }
+      ],
+      "answer": "B",
+      "explanation": "sqrt((1-4)^2+(2-5)^2+(3-6)^2) = sqrt(9+9+9) = sqrt(27) ≈ 5.196. `np.linalg.norm(a-b)` is the standard idiom for Euclidean distance — expect this exact pattern to reappear as a handwritten coding question.",
+      "tags": [
+        "numpy",
+        "euclidean-distance",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B08",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "A model predicts on a test set with true labels [1,0,1,1,0] and predictions [1,0,0,1,0]. What is the recall for class 1?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.5"
+        },
+        {
+          "key": "B",
+          "text": "0.67 (2 correctly predicted out of 3 actual positives)"
+        },
+        {
+          "key": "C",
+          "text": "0.8"
+        },
+        {
+          "key": "D",
+          "text": "1.0"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Actual positives (true label=1): indices 0,2,3 → 3 total. Correctly predicted as 1: indices 0,3 → 2. Recall = TP/(TP+FN) = 2/3 ≈ 0.67. Tests whether candidates can compute a metric by hand, not just name it.",
+      "tags": [
+        "classification-metrics",
+        "recall",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B09",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What is the output?\n```python\nimport pandas as pd\ndf = pd.DataFrame({'a':[1,2,3],'b':[4,5,6]})\nprint(df.apply(lambda row: row['a']+row['b'], axis=1).tolist())\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[5,7,9]"
+        },
+        {
+          "key": "B",
+          "text": "[[1,4],[2,5],[3,6]]"
+        },
+        {
+          "key": "C",
+          "text": "TypeError: axis not supported"
+        },
+        {
+          "key": "D",
+          "text": "[1,2,3,4,5,6]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "axis=1 applies the function row-wise, so each row's 'a'+'b' is summed: 1+4=5, 2+5=7, 3+6=9. A common confusion is forgetting axis=1 defaults to column-wise (axis=0) operations in most other Pandas methods, but apply's default IS axis=0 (column-wise) unless specified.",
+      "tags": [
+        "pandas",
+        "apply",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B10",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You need the top 3 highest 'score' rows PER category in a DataFrame with columns ['category','score']. Best approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "df.sort_values('score', ascending=False).head(3)"
+        },
+        {
+          "key": "B",
+          "text": "df.groupby('category').apply(lambda g: g.nlargest(3, 'score')).reset_index(drop=True)"
+        },
+        {
+          "key": "C",
+          "text": "df.groupby('category').head(3)"
+        },
+        {
+          "key": "D",
+          "text": "df[df['score'] > 3]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Option A gets top 3 overall, ignoring category. Option C gets the first 3 ROWS per group by original order, not by score. Option B correctly ranks within each group by score. Tests whether candidates distinguish 'first N rows' from 'top N by value' within groups — a real analytical gotcha.",
+      "tags": [
+        "pandas",
+        "groupby",
+        "nlargest"
+      ]
+    },
+    {
+      "id": "E18-B11",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What does this print?\n```python\nimport numpy as np\na = np.array([[1,2],[3,4]])\nprint(a.reshape(-1).shape)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "(4,)"
+        },
+        {
+          "key": "B",
+          "text": "(2,2)"
+        },
+        {
+          "key": "C",
+          "text": "(1,4)"
+        },
+        {
+          "key": "D",
+          "text": "Error: -1 is invalid"
+        }
+      ],
+      "answer": "A",
+      "explanation": "reshape(-1) flattens to a 1D array; NumPy infers the single dimension size (4). Result shape is (4,) — a 1D array, NOT (1,4) which would be 2D. This distinction matters a lot for broadcasting bugs downstream.",
+      "tags": [
+        "numpy",
+        "reshape",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B12",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Which line correctly fills missing values in column 'age' with the column's median, without triggering a copy warning?",
+      "options": [
+        {
+          "key": "A",
+          "text": "df['age'][df['age'].isna()] = df['age'].median()"
+        },
+        {
+          "key": "B",
+          "text": "df.loc[:, 'age'] = df['age'].fillna(df['age'].median())"
+        },
+        {
+          "key": "C",
+          "text": "df['age'].fillna(df['age'].median(), inplace=True)  # this is deprecated/unreliable behavior in modern pandas"
+        },
+        {
+          "key": "D",
+          "text": "df.age.median().fillna()"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Option B is the safe, explicit idiom. Option A is chained indexing (fragile, may not persist). Option C's `inplace=True` on a filtered Series has become unreliable/deprecated across recent Pandas versions and is increasingly discouraged even where it works. Option D is nonsensical syntax. This tests awareness of modern Pandas best practice, not just old tutorials.",
+      "tags": [
+        "pandas",
+        "missing-values",
+        "fillna",
+        "best-practice"
+      ]
+    },
+    {
+      "id": "E18-B13",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What is the output?\n```python\nx = [1,2,3]\ny = x\ny.append(4)\nprint(x)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1,2,3]"
+        },
+        {
+          "key": "B",
+          "text": "[1,2,3,4]"
+        },
+        {
+          "key": "C",
+          "text": "Error"
+        },
+        {
+          "key": "D",
+          "text": "[4]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "`y = x` binds y to the SAME list object (no copy). Mutating y mutates x. This basic reference-vs-copy trap frequently reappears disguised inside Pandas/NumPy operations (e.g., `df2 = df` then modifying df2).",
+      "tags": [
+        "python-fundamentals",
+        "mutability",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B14",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "In a binary classifier, you have Precision=0.9 and Recall=0.2. What does this combination most likely indicate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model is excellent overall"
+        },
+        {
+          "key": "B",
+          "text": "The model is very conservative — it rarely predicts positive, but when it does, it's usually correct. It's missing most actual positives (low recall)"
+        },
+        {
+          "key": "C",
+          "text": "The model is randomly guessing"
+        },
+        {
+          "key": "D",
+          "text": "This combination is mathematically impossible"
+        }
+      ],
+      "answer": "B",
+      "explanation": "High precision + low recall = a cautious/threshold-heavy model that under-predicts the positive class. This pattern-reading skill (not just formula recall) is what separates candidates who've actually tuned classifiers from those who've only memorized definitions.",
+      "tags": [
+        "classification-metrics",
+        "precision-recall-tradeoff"
+      ]
+    },
+    {
+      "id": "E18-B15",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What does this output?\n```python\nimport pandas as pd\ndf = pd.DataFrame({'a':[1,None,3]})\nprint(df['a'].isna().sum())\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "None"
+        },
+        {
+          "key": "D",
+          "text": "True"
+        }
+      ],
+      "answer": "B",
+      "explanation": "`isna()` returns a boolean mask [False, True, False]; `.sum()` counts True values = 1. Fast, common utility pattern for auditing missingness before cleaning.",
+      "tags": [
+        "pandas",
+        "missing-values",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B16",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Why is Min-Max normalization often preferred over Z-score standardization specifically for neural network INPUT features, while Z-score is often preferred for classical linear models?",
+      "options": [
+        {
+          "key": "A",
+          "text": "There is no practical difference between them"
+        },
+        {
+          "key": "B",
+          "text": "Min-Max bounds values to a fixed range (e.g. [0,1]), which pairs well with activation functions like sigmoid/tanh; Z-score is unbounded and can produce very different feature scales if outliers exist"
+        },
+        {
+          "key": "C",
+          "text": "Z-score cannot be used with neural networks at all"
+        },
+        {
+          "key": "D",
+          "text": "Min-Max always converges faster in every scenario"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Neither is universally 'better' — this tests whether candidates understand WHY each is chosen contextually rather than picking one dogmatically. Min-Max is outlier-sensitive (a single extreme value compresses everything else); Z-score handles outliers better but is unbounded.",
+      "tags": [
+        "preprocessing",
+        "normalization",
+        "neural-networks"
+      ]
+    },
+    {
+      "id": "E18-B17",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What does this print?\n```python\nimport pandas as pd\ndf = pd.DataFrame({'a':[1,2,3,4]})\nprint(df[::2]['a'].tolist())\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1,2]"
+        },
+        {
+          "key": "B",
+          "text": "[1,3]"
+        },
+        {
+          "key": "C",
+          "text": "[2,4]"
+        },
+        {
+          "key": "D",
+          "text": "[1,2,3,4]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "`df[::2]` takes every 2nd row by position starting at 0: indices 0,2 → values 1,3. Tests slicing syntax familiarity applied to DataFrames, not just lists.",
+      "tags": [
+        "pandas",
+        "slicing",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B18",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You're comparing two feature vectors using cosine similarity vs Euclidean distance for a recommendation system. In which scenario does this choice matter MOST?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It never matters, they always rank pairs identically"
+        },
+        {
+          "key": "B",
+          "text": "When vector magnitudes vary significantly across samples (e.g., one user has many interactions, another has few) — cosine similarity ignores magnitude, Euclidean distance does not"
+        },
+        {
+          "key": "C",
+          "text": "Only when vectors are 2-dimensional"
+        },
+        {
+          "key": "D",
+          "text": "Only when using integer-valued vectors"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Direct callback to the Module A dot-product trap (A04), now applied practically. This kind of cross-module linkage is common in VinAI-style exams — math intuition directly determines engineering choice.",
+      "tags": [
+        "distance-metrics",
+        "cosine-similarity",
+        "recommendation-systems"
+      ]
+    },
+    {
+      "id": "E18-B19",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What does this print?\n```python\nimport pandas as pd\ndf = pd.DataFrame({'cat':['x','y','x','y'],'val':[10,20,30,40]})\nresult = df.groupby('cat').agg(mean_val=('val','mean'), count=('val','count'))\nprint(result.loc['x','mean_val'])\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "10"
+        },
+        {
+          "key": "B",
+          "text": "20 (mean of 10 and 30)"
+        },
+        {
+          "key": "C",
+          "text": "40"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Group 'x' has values [10,30], mean=20. Named aggregation syntax `agg(new_col=('source_col','func'))` is modern Pandas idiom — expect it to appear since it's more production-realistic than legacy dict-based agg.",
+      "tags": [
+        "pandas",
+        "groupby",
+        "named-aggregation",
+        "predict-output"
+      ]
+    },
+    {
+      "id": "E18-B20",
+      "module": "B",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "A junior engineer writes: `df['normalized'] = (df['x'] - df['x'].min()) / (df['x'].max() - df['x'].min())` then later applies the SAME formula (recomputing min/max) on the test set separately. What is wrong with this?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Nothing, this is correct practice"
+        },
+        {
+          "key": "B",
+          "text": "Data leakage / train-test inconsistency: the test set should be normalized using the TRAIN set's min/max, not its own, or the model sees a different scale than it trained on and results won't be comparable"
+        },
+        {
+          "key": "C",
+          "text": "Min-Max normalization should never be applied to test sets"
+        },
+        {
+          "key": "D",
+          "text": "The formula itself is mathematically wrong"
+        }
+      ],
+      "answer": "B",
+      "explanation": "High-value production trap: fitting scalers separately on train/test breaks the fundamental assumption that both sets share the same transformation. Correct practice: fit scaler (compute min/max) on train only, then apply (transform) that same scaler to test. This is a classic 'looks fine, is actually broken' engineering question.",
+      "tags": [
+        "preprocessing",
+        "data-leakage",
+        "train-test-split",
+        "production-trap"
+      ]
+    },
+    {
+      "id": "E18-B21",
+      "module": "B",
+      "type": "coding",
+      "points": 12,
+      "prompt": "Handwritten coding (no IDE, write clean readable code):\n\nYou are given a pandas DataFrame `df` with columns ['user_id', 'age', 'income', 'region']. Some 'age' and 'income' values are missing (NaN).\n\nWrite a function `clean_and_normalize(df)` that:\n1. Fills missing 'age' values with the MEDIAN age, grouped by 'region' (i.e., use each region's own median, not the global median).\n2. Fills missing 'income' values with the GLOBAL median income.\n3. Applies Min-Max normalization to 'age' and 'income' (result in [0,1] range), guarding against division by zero if a column has no variance.\n4. Returns the cleaned, normalized DataFrame (does not mutate the original).\n\nWrite the full function. Assume pandas is imported as pd and numpy as np.",
+      "modelAnswer": "def clean_and_normalize(df):\n    df = df.copy()\n\n    # 1. Fill missing age with region-level median\n    df['age'] = df.groupby('region')['age'].transform(\n        lambda s: s.fillna(s.median())\n    )\n    # Fallback: if an entire region's age is NaN, fall back to global median\n    df['age'] = df['age'].fillna(df['age'].median())\n\n    # 2. Fill missing income with global median\n    df['income'] = df['income'].fillna(df['income'].median())\n\n    # 3. Min-Max normalize age and income, guarding divide-by-zero\n    for col in ['age', 'income']:\n        col_min = df[col].min()\n        col_max = df[col].max()\n        denom = col_max - col_min\n        if denom == 0:\n            df[col] = 0.0  # constant column -> normalized to 0 (no variance to preserve)\n        else:\n            df[col] = (df[col] - col_min) / denom\n\n    return df",
+      "rubric": [
+        "2 pts: Uses .copy() or otherwise avoids mutating the original DataFrame (SettingWithCopyWarning awareness)",
+        "3 pts: Correctly fills 'age' NaN using per-region median via groupby().transform() (NOT groupby().apply() misuse, NOT global median mistakenly applied)",
+        "1 pt: Handles the edge case of an entire region being all-NaN (falls back gracefully, or at least doesn't crash / leave NaN)",
+        "2 pts: Correctly fills 'income' with the global median",
+        "2 pts: Min-Max normalization implemented correctly (subtract min, divide by range) for both columns",
+        "1 pt: Handles or explicitly guards the divide-by-zero case for zero-variance columns (partial credit if flagged in comments even without full handling)",
+        "Deductions: -2 if candidate uses .apply(lambda row: ...) with iterrows() (correct but non-idiomatic/slow — acceptable but flagged as weaker signal); -3 if global median used for age instead of per-region"
+      ],
+      "tags": [
+        "pandas",
+        "missing-values",
+        "groupby",
+        "normalization",
+        "handwritten"
+      ]
+    },
+    {
+      "id": "E18-B22",
+      "module": "B",
+      "type": "coding",
+      "points": 12,
+      "prompt": "Handwritten coding (no IDE):\n\nWrite a function `evaluate_classifier(y_true, y_pred)` using ONLY numpy (no sklearn) that takes two lists/arrays of 0/1 labels and returns a dictionary with keys 'accuracy', 'precision', 'recall', 'f1', each rounded to 3 decimal places.\n\nThen, write a second function `euclidean_knn_predict(X_train, y_train, x_query, k)` that:\n- Computes the Euclidean distance from `x_query` (a 1D numpy array) to every row in `X_train` (a 2D numpy array).\n- Finds the k nearest neighbors.\n- Returns the majority class label among those k neighbors (assume binary 0/1 labels, break ties by predicting 1).\n\nWrite both functions in full.",
+      "modelAnswer": "import numpy as np\n\ndef evaluate_classifier(y_true, y_pred):\n    y_true = np.array(y_true)\n    y_pred = np.array(y_pred)\n\n    tp = np.sum((y_true == 1) & (y_pred == 1))\n    tn = np.sum((y_true == 0) & (y_pred == 0))\n    fp = np.sum((y_true == 0) & (y_pred == 1))\n    fn = np.sum((y_true == 1) & (y_pred == 0))\n\n    accuracy = (tp + tn) / len(y_true)\n    precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0\n    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0\n    f1 = (2 * precision * recall / (precision + recall)\n          if (precision + recall) > 0 else 0.0)\n\n    return {\n        'accuracy': round(float(accuracy), 3),\n        'precision': round(float(precision), 3),\n        'recall': round(float(recall), 3),\n        'f1': round(float(f1), 3)\n    }\n\n\ndef euclidean_knn_predict(X_train, y_train, x_query, k):\n    X_train = np.array(X_train)\n    y_train = np.array(y_train)\n    x_query = np.array(x_query)\n\n    # Euclidean distance from x_query to every row of X_train\n    distances = np.linalg.norm(X_train - x_query, axis=1)\n\n    # Indices of k nearest neighbors\n    nearest_idx = np.argsort(distances)[:k]\n    nearest_labels = y_train[nearest_idx]\n\n    # Majority vote, tie -> predict 1\n    count_1 = np.sum(nearest_labels == 1)\n    count_0 = np.sum(nearest_labels == 0)\n    return 1 if count_1 >= count_0 else 0",
+      "rubric": [
+        "2 pts: Correctly computes TP/TN/FP/FN using vectorized numpy boolean masks (not raw loops — loops acceptable but weaker signal)",
+        "2 pts: Accuracy formula correct",
+        "2 pts: Precision AND recall correct, INCLUDING zero-division guards (division by zero when denominator is 0 is a common candidate failure)",
+        "1 pt: F1 correctly derived from precision/recall with its own zero-guard",
+        "1 pt: euclidean_knn_predict uses vectorized distance computation (np.linalg.norm(X_train - x_query, axis=1)) rather than a manual Python loop (loop-based solutions get partial credit)",
+        "1 pt: Correctly selects k nearest via argsort or equivalent (not sorting distances directly and losing index-to-label mapping)",
+        "1 pt: Tie-breaking rule correctly implemented as specified (predict 1 on tie)",
+        "Common failure to watch for: candidate computes distance as np.linalg.norm(X_train - x_query) WITHOUT axis=1, silently collapsing to a single scalar instead of per-row distances — this is a realistic and important bug to catch"
+      ],
+      "tags": [
+        "numpy",
+        "knn",
+        "euclidean-distance",
+        "classification-metrics",
+        "handwritten",
+        "from-scratch"
+      ]
+    },
+    {
+      "id": "E18-C01",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You fine-tune an LLM on a narrow internal dataset and it starts producing worse general responses on unrelated tasks. What is this called, and what's the standard mitigation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Underfitting; mitigation is to train longer"
+        },
+        {
+          "key": "B",
+          "text": "Catastrophic forgetting; mitigation includes mixing in general instruction data, using LoRA/parameter-efficient tuning, or lowering the learning rate"
+        },
+        {
+          "key": "C",
+          "text": "Data leakage; mitigation is removing duplicate rows"
+        },
+        {
+          "key": "D",
+          "text": "Vanishing gradients; mitigation is switching to ReLU"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Catastrophic forgetting is one of the most practically relevant fine-tuning risks for product teams. PEFT methods like LoRA are popular partly because they reduce this risk by constraining how much the base model shifts.",
+      "tags": [
+        "fine-tuning",
+        "llm",
+        "catastrophic-forgetting"
+      ]
+    },
+    {
+      "id": "E18-C02",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "In a Transformer, what is the primary purpose of the scaling factor (dividing by sqrt(d_k)) in scaled dot-product attention?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It has no real effect, it's a legacy convention"
+        },
+        {
+          "key": "B",
+          "text": "Without scaling, dot products grow large in magnitude as dimension increases, pushing softmax into regions with extremely small gradients — scaling keeps the softmax input in a well-behaved range"
+        },
+        {
+          "key": "C",
+          "text": "It reduces the number of parameters in the attention layer"
+        },
+        {
+          "key": "D",
+          "text": "It converts the attention mechanism into a convolution"
+        }
+      ],
+      "answer": "B",
+      "explanation": "This tests whether candidates understand WHY the formula is designed this way, not just that it exists. Large dot products saturate softmax (near one-hot outputs), killing gradient flow — a direct calculus/optimization link back to Module A.",
+      "tags": [
+        "transformer",
+        "attention",
+        "architecture"
+      ]
+    },
+    {
+      "id": "E18-C03",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "A CNN for image classification performs well on training data but poorly on slightly rotated/shifted test images. What's the MOST direct fix?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Add more convolutional layers"
+        },
+        {
+          "key": "B",
+          "text": "Data augmentation (rotation, translation, flipping) during training so the model sees this variation"
+        },
+        {
+          "key": "C",
+          "text": "Switch to a fully connected network instead"
+        },
+        {
+          "key": "D",
+          "text": "Increase the learning rate"
+        }
+      ],
+      "answer": "B",
+      "explanation": "CNNs have some translation invariance from convolution/pooling but are NOT rotation-invariant by default. This is a common misconception — candidates who assume CNNs handle all spatial transformations 'for free' get this wrong.",
+      "tags": [
+        "cnn",
+        "data-augmentation",
+        "generalization"
+      ]
+    },
+    {
+      "id": "E18-C04",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Why is cross-entropy loss preferred over MSE for multi-class classification with softmax outputs?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MSE is mathematically impossible to compute with softmax"
+        },
+        {
+          "key": "B",
+          "text": "Cross-entropy's gradient with respect to logits is well-behaved (proportional to the error) and doesn't suffer the vanishing-gradient issue MSE has when combined with softmax + saturated probabilities"
+        },
+        {
+          "key": "C",
+          "text": "Cross-entropy always produces lower loss values, which is inherently better"
+        },
+        {
+          "key": "D",
+          "text": "There is no real difference; it's purely a convention"
+        }
+      ],
+      "answer": "B",
+      "explanation": "MSE + softmax can produce very small gradients when predictions are confidently wrong (the opposite of what you want). Cross-entropy's gradient simplifies cleanly to (predicted - actual), giving strong learning signal exactly when needed. Differentiates candidates who understand loss function design from those who just pick 'the standard one.'",
+      "tags": [
+        "loss-functions",
+        "cross-entropy",
+        "classification"
+      ]
+    },
+    {
+      "id": "E18-C05",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "In a RAG (Retrieval-Augmented Generation) system, the LLM keeps generating confident but factually wrong answers even though the correct document WAS retrieved and included in context. What is the MOST likely root cause to investigate first?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The vector database is corrupted"
+        },
+        {
+          "key": "B",
+          "text": "The prompt/context construction — e.g., retrieved chunks may be poorly formatted, buried too deep in a long context (lost-in-the-middle effect), or the model isn't instructed to prioritize provided context over its own knowledge"
+        },
+        {
+          "key": "C",
+          "text": "The embedding model needs to be replaced entirely"
+        },
+        {
+          "key": "D",
+          "text": "RAG cannot work for factual questions, full-stop"
+        }
+      ],
+      "answer": "B",
+      "explanation": "This is a classic 'looks like a retrieval problem but is actually a prompting/context problem' trap. Good candidates diagnose the FULL pipeline (retrieval quality, context assembly, prompt instructions, model's tendency to override context) rather than jumping straight to 'the retriever is broken.'",
+      "tags": [
+        "rag",
+        "llm",
+        "debugging",
+        "hallucination"
+      ]
+    },
+    {
+      "id": "E18-C06",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What is the key structural difference between a Graph Neural Network (GNN) and a standard CNN, in terms of what they exploit?",
+      "options": [
+        {
+          "key": "A",
+          "text": "GNNs work on regular grid structures like images; CNNs work on graphs"
+        },
+        {
+          "key": "B",
+          "text": "GNNs generalize convolution to irregular, non-Euclidean structures (arbitrary graphs) by aggregating information from a node's variable-sized neighborhood; CNNs assume a fixed, regular grid neighborhood (like pixels)"
+        },
+        {
+          "key": "C",
+          "text": "GNNs and CNNs are mathematically identical, just different names"
+        },
+        {
+          "key": "D",
+          "text": "GNNs cannot use any form of message passing"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Core conceptual distinction — CNNs bake in the assumption of fixed local grid structure (translation-invariant kernels); GNNs generalize this to arbitrary connectivity via message-passing/aggregation. Expect only surface-level GNN questions since it's a less central topic than CNN/Transformer for most product teams.",
+      "tags": [
+        "gnn",
+        "architecture",
+        "graph-learning"
+      ]
+    },
+    {
+      "id": "E18-C07",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Your team wants to add semantic search to a product. Someone suggests storing raw text and doing keyword (BM25) search instead of embeddings + vector DB. When is this actually the RIGHT call?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Never — vector search is always strictly better"
+        },
+        {
+          "key": "B",
+          "text": "When queries rely on exact terms/keywords (product SKUs, legal citations, precise names) where semantic similarity can hurt precision, or when the team needs lower latency/cost and simpler infra with a smaller dataset"
+        },
+        {
+          "key": "C",
+          "text": "Only when the dataset has fewer than 10 documents"
+        },
+        {
+          "key": "D",
+          "text": "BM25 should never be used in any modern system"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Product-thinking trap: candidates who reflexively say 'always use vector DB' reveal they haven't shipped real search systems. Exact-match-sensitive domains (legal, code, product IDs) often need hybrid or keyword-first approaches. Strong candidates know BM25 + embeddings hybrid is often the actual production answer.",
+      "tags": [
+        "vector-db",
+        "embeddings",
+        "search",
+        "build-vs-buy"
+      ]
+    },
+    {
+      "id": "E18-C08",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "An AI agent is given a tool to execute arbitrary code and access to the internet, and told to 'research and summarize competitor pricing.' What's the single biggest engineering risk to design against FIRST?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The agent might use too many tokens"
+        },
+        {
+          "key": "B",
+          "text": "The agent could take unintended, hard-to-reverse actions (e.g., excessive requests, unintended purchases/form submissions, prompt injection from scraped web content) without a human-in-the-loop or scoped permission boundary"
+        },
+        {
+          "key": "C",
+          "text": "The agent might summarize in the wrong language"
+        },
+        {
+          "key": "D",
+          "text": "The agent might be too slow"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Agent safety/scoping is a high-ROI topic given VinAI's product-thinking emphasis. The correct instinct is minimizing blast radius (scoped tools, approval gates, sandboxing) before optimizing for speed or cost. Prompt injection via retrieved web content is a very real, current failure mode.",
+      "tags": [
+        "ai-agents",
+        "safety",
+        "tool-use",
+        "prompt-injection"
+      ]
+    },
+    {
+      "id": "E18-C09",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Which scenario is the BEST fit for fine-tuning over RAG?",
+      "options": [
+        {
+          "key": "A",
+          "text": "You need the model to answer questions about documents that change daily"
+        },
+        {
+          "key": "B",
+          "text": "You need the model to consistently adopt a specific output format/style/tone across all responses, and this behavior needs to be baked in regardless of what's retrieved"
+        },
+        {
+          "key": "C",
+          "text": "You need to cite exact source documents for every answer"
+        },
+        {
+          "key": "D",
+          "text": "You have no labeled training data at all"
+        }
+      ],
+      "answer": "B",
+      "explanation": "RAG is for injecting up-to-date or proprietary FACTS; fine-tuning is better for teaching consistent BEHAVIOR/STYLE/FORMAT. Frequently-changing knowledge (option A) and source citation needs (option C) both favor RAG, not fine-tuning. This exact RAG-vs-fine-tuning judgment reappears as an essay question.",
+      "tags": [
+        "rag",
+        "fine-tuning",
+        "system-design"
+      ]
+    },
+    {
+      "id": "E18-C10",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You have zero labeled data to evaluate a new LLM-based summarization feature before launch. Which approach is LEAST useful for building evaluation confidence?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Use an LLM-as-judge with a clear rubric, validated against a small human-annotated sample"
+        },
+        {
+          "key": "B",
+          "text": "Manually review a stratified sample of outputs against defined quality criteria (faithfulness, completeness, conciseness)"
+        },
+        {
+          "key": "C",
+          "text": "Assume the model is fine because it performed well on a public benchmark for a different task"
+        },
+        {
+          "key": "D",
+          "text": "Set up user feedback signals (thumbs up/down) to collect real usage data post-launch for continuous evaluation"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Public benchmark performance on a DIFFERENT task tells you little about your specific use case. This tests whether candidates default to lazy proxy metrics vs. building real evaluation processes — a recurring theme given the 'evaluation without labeled data' essay topic.",
+      "tags": [
+        "evaluation",
+        "llm-as-judge",
+        "no-labeled-data"
+      ]
+    },
+    {
+      "id": "E18-C11",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What does 'temperature' control in LLM text generation, and what's a practical risk of setting it too low (near 0) for a creative writing product?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Temperature controls model size; low temperature makes the model smaller"
+        },
+        {
+          "key": "B",
+          "text": "Temperature controls randomness in token sampling; very low temperature makes outputs highly repetitive/deterministic, hurting creative diversity"
+        },
+        {
+          "key": "C",
+          "text": "Temperature controls the context window length"
+        },
+        {
+          "key": "D",
+          "text": "Temperature has no effect on output, only on inference speed"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Basic but frequently product-relevant: near-zero temperature causes the model to always pick the highest-probability token, often producing repetitive or generic text — bad for creative use cases, good for factual/deterministic ones (e.g., code generation, structured extraction).",
+      "tags": [
+        "llm",
+        "sampling",
+        "generation-parameters"
+      ]
+    },
+    {
+      "id": "E18-C12",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Embeddings for two sentences with completely different meanings end up close together in vector space. What is the MOST likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The embedding model is broken and should be discarded entirely"
+        },
+        {
+          "key": "B",
+          "text": "The embedding model may be capturing surface-level similarity (topic, vocabulary, syntax) rather than deep semantic meaning — this is a known limitation depending on model choice and training objective"
+        },
+        {
+          "key": "C",
+          "text": "This is impossible; embeddings never do this"
+        },
+        {
+          "key": "D",
+          "text": "The vector database has a bug"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Embedding quality varies significantly by model and training objective (e.g., general-purpose vs retrieval-tuned). Candidates should know this is a MODEL CHOICE / evaluation issue, not assume infrastructure is broken — informs debugging priority.",
+      "tags": [
+        "embeddings",
+        "semantic-similarity",
+        "debugging"
+      ]
+    },
+    {
+      "id": "E18-C13",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "A stakeholder asks for 99.9% accuracy on an AI content moderation system before launch. What's the most product-savvy response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agree immediately and commit to the number"
+        },
+        {
+          "key": "B",
+          "text": "Explain that accuracy alone is misleading for imbalanced moderation data, propose precision/recall targets aligned to business risk tolerance (e.g., false negatives on harmful content vs false positives blocking legitimate content), and discuss what's realistically achievable within the timeline"
+        },
+        {
+          "key": "C",
+          "text": "Refuse to build the system at all"
+        },
+        {
+          "key": "D",
+          "text": "Tell the stakeholder any accuracy is fine since it's just a metric"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Ties Module A's imbalanced-accuracy lesson directly to product communication. This is exactly the kind of question meant to surface whether a candidate can translate technical nuance into a stakeholder-facing conversation without either capitulating or being unhelpfully academic.",
+      "tags": [
+        "product-thinking",
+        "metrics",
+        "stakeholder-communication"
+      ]
+    },
+    {
+      "id": "E18-C14",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Why might increasing model depth (more layers) in a deep network without any architectural changes (no residual connections, no normalization) HURT performance rather than help it?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Deeper models always strictly improve performance with no downside"
+        },
+        {
+          "key": "B",
+          "text": "Vanishing/exploding gradients make very deep plain networks harder to optimize; this is exactly the problem residual connections (ResNet) and normalization layers were designed to solve"
+        },
+        {
+          "key": "C",
+          "text": "Deeper models always run out of GPU memory before this becomes an issue"
+        },
+        {
+          "key": "D",
+          "text": "Depth has no relationship to gradient behavior"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Core deep learning intuition question. Tests understanding of WHY architectural innovations like ResNets exist, not just that they exist — a common gap between candidates who've read papers and those who've actually debugged training instability.",
+      "tags": [
+        "deep-learning",
+        "vanishing-gradients",
+        "resnet"
+      ]
+    },
+    {
+      "id": "E18-C15",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "For a chatbot product, which is the better default: build your own vector database from scratch, or use a managed vector DB (e.g., Pinecone, Weaviate, pgvector)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Always build from scratch for maximum control"
+        },
+        {
+          "key": "B",
+          "text": "For most product teams, a managed/existing solution is the right default — building a vector DB from scratch is rarely differentiating and diverts engineering time from the actual product value; build custom only if there's a specific, justified scale/cost/compliance reason"
+        },
+        {
+          "key": "C",
+          "text": "Vector databases cannot be self-hosted under any circumstances"
+        },
+        {
+          "key": "D",
+          "text": "It doesn't matter, all vector DBs perform identically"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Direct build-vs-buy judgment question — the correct instinct for most teams is 'buy/use existing unless you have a specific reason not to.' Candidates who default to 'build everything ourselves' without justification signal weaker product/resource judgment.",
+      "tags": [
+        "build-vs-buy",
+        "vector-db",
+        "product-thinking"
+      ]
+    },
+    {
+      "id": "E18-C16",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "What's the practical difference between L2 regularization and Dropout as regularization techniques in neural networks?",
+      "options": [
+        {
+          "key": "A",
+          "text": "They are mathematically identical"
+        },
+        {
+          "key": "B",
+          "text": "L2 penalizes large weights directly in the loss function (encouraging smaller, more distributed weights); Dropout randomly zeroes out neurons during training, forcing the network to not rely on any single neuron/pathway, acting like an implicit ensemble"
+        },
+        {
+          "key": "C",
+          "text": "Dropout can only be used in convolutional layers"
+        },
+        {
+          "key": "D",
+          "text": "L2 is only usable during inference, not training"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Both fight overfitting but via different mechanisms — one constrains weight magnitude, the other prevents co-adaptation of neurons. Understanding the mechanism (not just 'both reduce overfitting') is the differentiator.",
+      "tags": [
+        "regularization",
+        "dropout",
+        "deep-learning"
+      ]
+    },
+    {
+      "id": "E18-C17",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "An LLM-powered customer support agent occasionally invents policy details that don't exist ('hallucinates'). Which combination of mitigations is MOST effective in practice (not just theoretically)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Just lower the temperature to 0 — this alone solves hallucination"
+        },
+        {
+          "key": "B",
+          "text": "Ground responses in retrieved source documents (RAG), explicitly instruct the model to say 'I don't know' when context is insufficient, add citation requirements, and validate high-risk outputs with a verification step or human review"
+        },
+        {
+          "key": "C",
+          "text": "Hallucination is unsolvable, so avoid deploying LLMs for support entirely"
+        },
+        {
+          "key": "D",
+          "text": "Increase the model's parameter count; larger models never hallucinate"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Layered, practical mitigation strategy is the expected answer — no single trick 'solves' hallucination. Candidates who propose only one silver-bullet fix (temperature, bigger model) reveal shallow production experience. This directly previews the essay-question theme.",
+      "tags": [
+        "hallucination",
+        "rag",
+        "llm",
+        "mitigation-strategy"
+      ]
+    },
+    {
+      "id": "E18-C18",
+      "module": "C",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "In practice, why does increasing k (retrieved chunks) in a RAG system NOT always improve answer quality, even though it gives the model more information?",
+      "options": [
+        {
+          "key": "A",
+          "text": "More context always strictly improves quality with no tradeoffs"
+        },
+        {
+          "key": "B",
+          "text": "More retrieved chunks increase the chance of irrelevant/noisy context diluting the signal, can push relevant information into positions the model attends to less well (lost-in-the-middle), and increases latency/cost"
+        },
+        {
+          "key": "C",
+          "text": "k has no effect on generation quality at all"
+        },
+        {
+          "key": "D",
+          "text": "Retrieval count only affects the embedding model, not the LLM"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Common over-simplification: 'more context = better.' Real RAG tuning involves finding the k sweet spot, since noise, position effects, and cost all scale with k. This is a frequent point of failure in naive RAG implementations.",
+      "tags": [
+        "rag",
+        "retrieval-tuning",
+        "context-window"
+      ]
+    },
+    {
+      "id": "E18-C19",
+      "module": "C",
+      "type": "essay",
+      "points": 8,
+      "prompt": "Your company wants an AI assistant that lets internal staff ask questions against ~1,000 insurance policy documents (PDFs, mixed formats, some scanned). Constraints: 6-week timeline, budget for API calls only (no dedicated GPU infra), and hallucination must be minimized since incorrect policy interpretations create legal/compliance risk. You have NO labeled Q&A pairs to evaluate against.\n\nIn 300-500 words, address:\n1. Architecture (RAG vs fine-tuning vs hybrid, and why)\n2. MVP scope for week 1-2 vs full feature set\n3. Concrete hallucination mitigation techniques\n4. How you'd evaluate quality WITHOUT labeled data\n5. Deployment plan and what you'd monitor post-launch",
+      "modelAnswer": "**Architecture**: RAG, not fine-tuning. Fine-tuning would require labeled Q&A pairs we don't have, is expensive to iterate on, and doesn't scale well to 1,000 documents that may change (policy updates). RAG lets us ground every answer in retrieved source text, which is essential for the compliance requirement — we need citations, not memorized facts. Pipeline: OCR/parse documents (scanned PDFs need OCR, e.g. via a document AI API) -> chunk with overlap (respecting section boundaries where possible, since insurance clauses lose meaning if split mid-sentence) -> embed with a solid off-the-shelf embedding API -> store in a managed vector DB (pgvector or a hosted option — no reason to self-host given the 6-week timeline and no-GPU-infra constraint) -> retrieve top-k (start k=5, tune later) -> generate with an LLM API using a strict prompt that requires citing source chunks.\n\n**MVP scope**: Week 1-2: ingest and chunk a representative subset (e.g. 100 documents covering the most common policy types), build basic retrieval + generation with citation, test manually against known Q&A pairs colleagues can provide informally. Week 3-4: scale ingestion to all 1,000 docs, add a 'insufficient context, cannot answer confidently' fallback, build a minimal feedback UI (thumbs up/down + comment). Week 5-6: hardening — edge cases, latency, review flow for high-stakes answers, monitoring.\n\n**Hallucination mitigation**: (1) Strict prompting: instruct the model to answer ONLY from provided context and explicitly say 'I don't have enough information' rather than guess. (2) Require inline citations to specific document/section so answers are auditable — this also lets humans quickly spot-check. (3) Lower temperature (near 0) since this is a factual-retrieval task, not creative generation. (4) For genuinely high-stakes queries (e.g. claim denial rationale), route to human review before the answer is treated as final — an AI-assist, not AI-decide model for the riskiest cases.\n\n**Evaluation without labeled data**: Build a small labeled set FAST by having 2-3 domain experts (claims/policy staff) spend a few hours writing ~30-50 realistic Q&A pairs with correct source citations — this is cheap and gives us a seed eval set even under the timeline. Supplement with LLM-as-judge scoring (faithfulness: does the answer only use retrieved context; relevance: does retrieved context match the question) validated against that small human set. Track proxy signals: citation presence rate, 'I don't know' rate (too low may mean overconfidence, too high means poor retrieval), and post-launch thumbs up/down as continuous signal.\n\n**Deployment & monitoring**: Soft-launch to a small internal group first, not company-wide. Monitor: retrieval hit rate, citation rate, user feedback ratio, latency, and flag/manually review any query where the model expresses low confidence or is asked about high-risk topics (e.g. claim denials, coverage limits). Iterate weekly on chunking/retrieval based on real failure cases before wider rollout.",
+      "rubric": [
+        "3 pts: Correctly chooses RAG over fine-tuning WITH clear reasoning tied to the constraints (no labeled data, compliance/citation need, changing documents, budget/timeline) — not just 'RAG is standard'",
+        "2 pts: Realistic MVP scoping that acknowledges 6 weeks is tight and phases work (doesn't try to boil the ocean in week 1, doesn't leave everything to week 6)",
+        "2 pts: At least 3 concrete, specific hallucination mitigations (not generic 'be careful' — must include mechanisms like citation requirements, refusal instructions, temperature, human review gating)",
+        "3 pts: Practical, specific evaluation strategy without labeled data — bonus for proposing a CHEAP way to bootstrap a small eval set (e.g. domain experts write a handful of Q&A pairs) rather than claiming evaluation is impossible or hand-waving 'we'll use metrics'",
+        "2 pts: Deployment plan includes phased/limited rollout and concrete post-launch monitoring signals, not just 'deploy and see'",
+        "Red flags (deduct): treats fine-tuning as the default without justification; ignores the no-labeled-data constraint entirely; proposes unbounded scope ignoring the 6-week timeline; no mention of citations/grounding despite the compliance risk stated in the prompt"
+      ],
+      "tags": [
+        "rag",
+        "system-design",
+        "hallucination-mitigation",
+        "evaluation",
+        "mvp",
+        "essay"
+      ]
+    },
+    {
+      "id": "E18-C20",
+      "module": "C",
+      "type": "essay",
+      "points": 8,
+      "prompt": "You're the tech lead for an AI feature that auto-drafts customer email replies for a support team of 50 agents. Leadership wants it live in 4 weeks and asks: 'Should we fine-tune our own model, or just use a frontier model API with good prompting?' They also ask how you'll know if it's working, given they don't want to wait for a large-scale A/B test before initial rollout decisions.\n\nIn 250-400 words, give a clear recommendation and address: build-vs-buy reasoning, what 'working' means operationally (metrics + how you'd measure them early), and one major production trade-off you're consciously accepting.",
+      "modelAnswer": "**Recommendation**: Use a frontier model API with strong prompting (few-shot examples of good replies, tone/style guidelines, retrieval of relevant past tickets/knowledge base articles if available) rather than fine-tuning, at least for the initial 4-week launch. Fine-tuning requires curating a quality training set, infra for serving, and iteration cycles that don't fit a 4-week timeline — and prompting with good examples can get 80% of the stylistic consistency fine-tuning would provide, faster and reversibly (a bad prompt is a 5-minute fix; a bad fine-tune requires retraining). Revisit fine-tuning later if: (a) we have a large volume of high-quality historical replies to train on, and (b) prompting alone plateaus on quality/consistency after real usage data comes in.\n\n**What 'working' means operationally**: Before any large A/B test, use a fast proxy loop — (1) draft-acceptance rate: what fraction of AI drafts do agents send with zero or minor edits vs. heavily rewrite or discard, (2) edit distance / how much agents change the draft (a cheap automatic signal), (3) a small manual review by 2-3 senior support leads scoring a sample of drafts on accuracy, tone, and policy correctness before wide rollout. These give a directional read within days, not weeks, and don't require a labeled dataset — they use the agents' own behavior as the signal.\n\n**Major trade-off being consciously accepted**: Speed of iteration vs. consistency guarantees. By choosing prompting over fine-tuning, we get to ship and adjust fast, but we accept that output style/quality may be less deterministic than a fine-tuned model would give — the model may occasionally drift in tone or format in ways a few-shot prompt can't fully constrain. We mitigate this with a human-in-the-loop (agents always review before sending, at least initially) rather than fully automating sends — trading some automation value for safety during the trust-building phase.",
+      "rubric": [
+        "3 pts: Clear build-vs-buy recommendation (prompting/API over fine-tuning) with reasoning grounded in the 4-week timeline, not just a generic preference",
+        "2 pts: Acknowledges fine-tuning could be revisited later under specific conditions, showing this isn't a permanent/dogmatic choice",
+        "3 pts: Proposes concrete, FAST-to-measure operational metrics that don't require a full A/B test or labeled data (e.g. draft acceptance/edit rate, small manual expert review) — vague 'we'll track quality' gets no credit",
+        "2 pts: Explicitly names ONE real trade-off being accepted (not just listing pros) and explains the mitigation, not the trade-off",
+        "2 pts: Recognizes the human-in-the-loop consideration for a customer-facing risk surface (auto-sending emails without review is a red flag if proposed without safeguards)",
+        "Red flags (deduct): recommends fine-tuning without addressing the 4-week timeline conflict; proposes waiting for a full A/B test despite the prompt explicitly ruling that out; no mention of any trade-off (sounds like a sales pitch instead of engineering judgment)"
+      ],
+      "tags": [
+        "build-vs-buy",
+        "evaluation",
+        "production-trade-offs",
+        "fine-tuning",
+        "essay"
+      ]
+    },
+    {
+      "id": "E18-D01",
+      "module": "D",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You discover a teammate shipped a model to production last week that has a subtle bug causing ~3% of predictions to silently use stale cached features. It's not causing visible errors, just slightly degraded quality. What's the best FIRST action?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Quietly fix it yourself without mentioning it, to avoid embarrassing them"
+        },
+        {
+          "key": "B",
+          "text": "Immediately escalate to your manager as a performance issue for that teammate"
+        },
+        {
+          "key": "C",
+          "text": "Message the teammate directly, explain what you found with evidence, and collaborate on a fix and rollout plan"
+        },
+        {
+          "key": "D",
+          "text": "Wait for someone else to notice it, since it's not your responsibility"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Direct, evidence-based, collaborative communication is the healthy default in engineering teams — skipping the person and going straight to their manager erodes trust; silently fixing it without telling them removes a learning opportunity and can cause confusion when code changes unexpectedly; ignoring it is a integrity/ownership failure.",
+      "tags": [
+        "teamwork",
+        "communication",
+        "ownership"
+      ]
+    },
+    {
+      "id": "E18-D02",
+      "module": "D",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You have 3 weeks left in a quarter and two competing priorities: finish a promised feature for a key client (high visibility, moderate impact) vs. fix a data pipeline bug affecting 5% of internal reports (low visibility, but causes real analyst rework weekly). Your manager is unavailable for 2 days. What's the best approach?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Do nothing until your manager is reachable, to avoid making the wrong call"
+        },
+        {
+          "key": "B",
+          "text": "Assess urgency/impact yourself using available information (e.g., how much rework the bug causes, how firm the client deadline is), make a reasoned call, document your reasoning, and flag it to your manager as soon as they're available"
+        },
+        {
+          "key": "C",
+          "text": "Always prioritize the client-facing feature since it's more visible"
+        },
+        {
+          "key": "D",
+          "text": "Always prioritize the internal bug since technical debt should come first"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Tests independent judgment under ambiguity — a core behavioral trait VinAI-style assessments probe for. Freezing when a manager is unavailable, or applying a rigid rule ('always X') without weighing actual impact, are both weaker signals than reasoned, documented autonomous decision-making.",
+      "tags": [
+        "prioritization",
+        "decision-making",
+        "autonomy"
+      ]
+    },
+    {
+      "id": "E18-D03",
+      "module": "D",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "An AI hiring-screening tool your team built is found to have a disparate impact on a protected demographic group, even though the protected attribute was never explicitly used as a feature. What's the most likely explanation?",
+      "options": [
+        {
+          "key": "A",
+          "text": "This is impossible if the protected attribute wasn't used directly"
+        },
+        {
+          "key": "B",
+          "text": "Proxy features (e.g., zip code, school name, employment gaps) can correlate strongly with protected attributes, allowing the model to indirectly learn and reproduce bias even without explicit access to the sensitive feature"
+        },
+        {
+          "key": "C",
+          "text": "The model must have a bug unrelated to bias"
+        },
+        {
+          "key": "D",
+          "text": "Disparate impact only matters if intentional"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Proxy discrimination is a well-known and important AI ethics concept — removing a sensitive feature is NOT sufficient to prevent biased outcomes if correlated proxies remain. This is a common misconception among engineers who assume 'we didn't use race/gender, so we're fine.'",
+      "tags": [
+        "ai-ethics",
+        "bias",
+        "fairness",
+        "proxy-features"
+      ]
+    },
+    {
+      "id": "E18-D04",
+      "module": "D",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "During a sprint, you realize a feature you're building will likely miss its deadline by 2 days if built to the originally agreed quality bar. What should you do?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ship it late without telling anyone until the deadline passes"
+        },
+        {
+          "key": "B",
+          "text": "Cut corners silently to hit the deadline, planning to fix issues later without telling stakeholders"
+        },
+        {
+          "key": "C",
+          "text": "Flag it as early as possible with the reason and options (e.g., extend deadline, reduce scope, add help), letting stakeholders make an informed call"
+        },
+        {
+          "key": "D",
+          "text": "Ask for the deadline to be moved without providing context or options"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Early, transparent, options-based communication is the standard 'good engineer' behavioral answer — surprises close to deadlines are far more costly than early flags with a plan. This is a very common behavioral-interview pattern.",
+      "tags": [
+        "communication",
+        "prioritization",
+        "stakeholder-management"
+      ]
+    },
+    {
+      "id": "E18-D05",
+      "module": "D",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "Logic puzzle: A model's accuracy improved from 80% to 88% after a change, but the team's user satisfaction score DROPPED after deployment. What is the most likely explanation to investigate?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accuracy and user satisfaction are always perfectly correlated, so this shouldn't be possible — the data must be wrong"
+        },
+        {
+          "key": "B",
+          "text": "The accuracy metric may not reflect what actually matters to users (e.g., the model got better on easy/common cases but worse on cases users care most about, or the offline metric doesn't match the real distribution of production traffic)"
+        },
+        {
+          "key": "C",
+          "text": "Users always dislike improvements, regardless of what changed"
+        },
+        {
+          "key": "D",
+          "text": "This is unrelated — satisfaction dropped for an unrelated business reason"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Classic reminder that offline metrics and real-world outcomes can diverge — the offline eval set may not represent production traffic, or the metric may not capture what users actually value (e.g., latency, tone, edge-case handling). Reflexively assuming 'the data must be wrong' or an unrelated cause without investigating is a weaker analytical response.",
+      "tags": [
+        "logic",
+        "metrics",
+        "evaluation",
+        "root-cause-analysis"
+      ]
+    },
+    {
+      "id": "E18-D06",
+      "module": "D",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "A colleague proposes deploying an AI system that performs well on average but has a much higher error rate for a specific user subgroup (e.g., non-native speakers), arguing 'the average is what matters for the business metric.' How should you respond?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Agree immediately since average performance is what leadership tracks"
+        },
+        {
+          "key": "B",
+          "text": "Push back constructively: raise the subgroup disparity as a real risk (fairness, user trust, potential harm to that group), and propose measuring and reporting subgroup performance alongside the average before shipping"
+        },
+        {
+          "key": "C",
+          "text": "Refuse to work on the project entirely"
+        },
+        {
+          "key": "D",
+          "text": "Stay silent since it's not your decision to make"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Constructive pushback with data and a concrete proposal (not silent compliance, not refusal to engage) is the behavioral answer VinAI-style assessments look for — shows both ethical awareness and collaborative influence skills.",
+      "tags": [
+        "ai-ethics",
+        "fairness",
+        "constructive-disagreement"
+      ]
+    },
+    {
+      "id": "E18-D07",
+      "module": "D",
+      "type": "mcq",
+      "points": 1,
+      "prompt": "You're asked to estimate how long a task will take, but you're genuinely uncertain because it involves an unfamiliar library. What's the best response?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give a confident, specific estimate anyway to seem competent"
+        },
+        {
+          "key": "B",
+          "text": "Refuse to give any estimate until you've fully researched it"
+        },
+        {
+          "key": "C",
+          "text": "Give a range with your confidence level and the key unknowns driving the uncertainty (e.g., '2-5 days, depending on whether the library supports X — I can confirm within a day')"
+        },
+        {
+          "key": "D",
+          "text": "Give the longest possible estimate to be safe"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Calibrated, transparent estimation (range + named uncertainty drivers + a plan to reduce uncertainty) is a strong signal of engineering maturity. False confidence and stonewalling are both common failure modes this question is designed to catch.",
+      "tags": [
+        "communication",
+        "estimation",
+        "uncertainty"
+      ]
+    },
+    {
+      "id": "E18-D08",
+      "module": "D",
+      "type": "essay",
+      "points": 5,
+      "prompt": "Scenario: You're 1 week from launching an AI feature that auto-approves small insurance claims (under a defined dollar threshold) to speed up processing. During final testing, you discover the model has a 4% false-approval rate on claims that should have been flagged as potentially fraudulent — this is within the 'acceptable' error budget your team pre-agreed on, but you personally think the actual financial/reputational risk of even one high-profile fraudulent auto-approval could be worse than the team accounted for when they set that error budget.\n\nIn 150-250 words: What do you do, and why? Address how you'd raise this, and what you'd propose as a resolution given the launch is 1 week away.",
+      "modelAnswer": "I would raise this directly with the team before launch rather than staying quiet just because the number is technically within the pre-agreed budget — an error budget set in the abstract can miss context (like reputational tail risk) that becomes clearer during final testing, and flagging that is exactly the kind of judgment call I'm expected to make.\n\nConcretely: I'd bring data, not just a feeling — e.g., estimate the expected financial exposure of the 4% false-approval rate at current claim volume, and separately flag the qualitative risk (a single high-profile fraud case could cause reputational damage disproportionate to its dollar value). I'd present this to the team/decision-maker as a risk update, not a veto — the error budget owner should make the final call with this new information, since they may have context I don't (e.g., a fraud detection safety net elsewhere in the pipeline).\n\nGiven the 1-week timeline, I'd propose concrete options rather than just raising alarm: (1) launch with a lower dollar threshold initially to reduce blast radius while keeping the timeline, (2) add a lightweight secondary check (e.g., flag the highest-risk claims within that 4% for a fast human review) rather than full auto-approval, or (3) if neither is feasible in a week, recommend a short, honest delay with a clear reason. The goal is giving the team a real decision with options, not just delaying the launch unilaterally or silently swallowing a risk I believe is under-priced.",
+      "rubric": [
+        "2 pts: Chooses to raise the concern rather than staying silent (silently proceeding because 'it's technically within budget' is a red flag answer) OR unilaterally blocking launch without escalating (also a red flag — both extremes are penalized)",
+        "1 pt: Distinguishes between the pre-agreed metric and the new qualitative/tail-risk context, showing understanding that error budgets can be incomplete rather than framing this as 'the team was wrong'",
+        "2 pts: Proposes concrete, actionable options given the 1-week constraint (e.g., reduced scope, added safety net, phased rollout) rather than only raising the problem without solutions",
+        "1 pt: Frames the resolution as a collaborative decision (informing the appropriate owner/stakeholder with data) rather than either unilateral action or complete deference",
+        "Red flags (deduct): 'I would launch anyway since it's within budget' (ignores genuine risk judgment); 'I would block the launch myself' (oversteps without escalation); no concrete proposal, just describes the problem"
+      ],
+      "tags": [
+        "ethics",
+        "risk-management",
+        "scenario",
+        "escalation",
+        "essay"
+      ]
+    }
+  ]
+}

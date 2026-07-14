@@ -1,0 +1,1627 @@
+{
+  "id": "exam-20",
+  "title": "VinAI Entrance Exam — Mock Set 20",
+  "description": "Full-length practice exam modeled on VinAI's reported AI Residency / AI Engineer entrance assessment format. Covers Mathematics, Programming & Data Processing, AI & Product Thinking, and Logic/Ethics/Behavioral reasoning. This is an original practice instrument reverse-engineered from candidate-reported structure, not leaked or official VinAI content.",
+  "durationMinutes": 90,
+  "totalPoints": 100.0,
+  "disclaimer": "This is an unofficial, community-style mock exam created for practice purposes. It is not affiliated with, endorsed by, or sourced from VinAI Research. Question style and difficulty are estimated from publicly reported candidate experiences and general AI-engineering hiring norms.",
+  "questions": [
+    {
+      "id": "A1-01",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cho vector u = [3, 4] và v = [1, 0]. Cosine similarity giữa u và v là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.6"
+        },
+        {
+          "key": "B",
+          "text": "0.8"
+        },
+        {
+          "key": "C",
+          "text": "1.0"
+        },
+        {
+          "key": "D",
+          "text": "0.5"
+        }
+      ],
+      "answer": "A",
+      "explanation": "cos = (u·v)/(|u||v|) = (3*1+4*0)/(5*1) = 3/5 = 0.6. Bẫy hay gặp: tính dot product đúng nhưng quên chia cho |u|, ra 3.0, hoặc chia nhầm norm.",
+      "tags": ["linear-algebra", "cosine-similarity", "vectors"]
+    },
+    {
+      "id": "A1-02",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Với ma trận A = [[2,0],[0,3]], eigenvalues là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "2 and 3"
+        },
+        {
+          "key": "B",
+          "text": "0 and 5"
+        },
+        {
+          "key": "C",
+          "text": "2.5 and 2.5"
+        },
+        {
+          "key": "D",
+          "text": "-2 and -3"
+        }
+      ],
+      "answer": "A",
+      "explanation": "A là ma trận đường chéo nên eigenvalues chính là các phần tử trên đường chéo: 2 và 3. Câu này test xem bạn có nhận ra ma trận đường chéo ngay không, thay vì giải det(A-λI)=0 theo cách dài — yếu tố phân biệt tốc độ làm bài.",
+      "tags": ["linear-algebra", "eigenvalues"]
+    },
+    {
+      "id": "A1-03",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Loss function L(w) = (w-3)^2 + 2. Dùng gradient descent với learning rate 0.1, bắt đầu từ w=0. Sau MỘT bước update, w bằng bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.6"
+        },
+        {
+          "key": "B",
+          "text": "0.3"
+        },
+        {
+          "key": "C",
+          "text": "3.0"
+        },
+        {
+          "key": "D",
+          "text": "-0.6"
+        }
+      ],
+      "answer": "A",
+      "explanation": "dL/dw = 2(w-3). Tại w=0, gradient = -6. Update: w = 0 - 0.1*(-6) = 0.6. Lỗi hay gặp: quên đổi dấu (phải TRỪ gradient) hoặc quên hệ số 2 khi áp dụng chain rule.",
+      "tags": ["calculus", "gradient-descent", "optimization"]
+    },
+    {
+      "id": "A1-04",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một dataset có mean 50, độ lệch chuẩn 10. Sau khi z-score normalize, độ lệch chuẩn của dữ liệu đã transform là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "1"
+        },
+        {
+          "key": "B",
+          "text": "0"
+        },
+        {
+          "key": "C",
+          "text": "10"
+        },
+        {
+          "key": "D",
+          "text": "100"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Z-score normalization (x-mean)/std luôn cho std=1, mean=0 theo định nghĩa. Test hiểu bản chất, không phải học thuộc công thức.",
+      "tags": ["statistics", "normalization"]
+    },
+    {
+      "id": "A1-05",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Tung một đồng xu công bằng 3 lần. Xác suất được ÍT NHẤT một mặt ngửa là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "7/8"
+        },
+        {
+          "key": "B",
+          "text": "1/8"
+        },
+        {
+          "key": "C",
+          "text": "3/8"
+        },
+        {
+          "key": "D",
+          "text": "1/2"
+        }
+      ],
+      "answer": "A",
+      "explanation": "P(ít nhất 1 ngửa) = 1 - P(không ngửa nào) = 1 - (1/2)^3 = 1 - 1/8 = 7/8. Bẫy kinh điển: nhiều người cố liệt kê trực tiếp các trường hợp 'ít nhất một' thay vì dùng quy tắc phần bù (complement).",
+      "tags": ["probability", "complement-rule"]
+    },
+    {
+      "id": "A1-06",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong bài toán binary classification, 95% mẫu là class 0, 5% là class 1. Một model luôn đoán class 0 đạt accuracy 95%. Tình huống này minh họa rõ nhất điều gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Why accuracy is a misleading metric under class imbalance"
+        },
+        {
+          "key": "B",
+          "text": "Why the model has high variance"
+        },
+        {
+          "key": "C",
+          "text": "Why the model is overfitting"
+        },
+        {
+          "key": "D",
+          "text": "Why precision is always equal to recall"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Đây là câu bắc cầu kết nối stats sang metric ML (pattern VinAI hay dùng: câu Toán foreshadow Module C). Ứng viên giỏi sẽ nghĩ ngay đến precision/recall/F1/AUC thay vì accuracy.",
+      "tags": ["statistics", "class-imbalance", "metrics"]
+    },
+    {
+      "id": "A1-07",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Đạo hàm của hàm sigmoid σ(x) = 1/(1+e^-x) theo σ(x) là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "σ(x)(1-σ(x))"
+        },
+        {
+          "key": "B",
+          "text": "σ(x)^2"
+        },
+        {
+          "key": "C",
+          "text": "1-σ(x)"
+        },
+        {
+          "key": "D",
+          "text": "σ(x)(1+σ(x))"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Kiến thức backprop cốt lõi — mọi ứng viên DL nên thuộc lòng, vì đây là building block để tự tay derive gradient qua sigmoid layer hoặc logistic loss.",
+      "tags": ["calculus", "sigmoid", "backpropagation"]
+    },
+    {
+      "id": "A1-08",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Ma trận A shape 3x4, ma trận B shape 4x2. A @ B có shape gì, và B @ A có hợp lệ không?",
+      "options": [
+        {
+          "key": "A",
+          "text": "3x2, and B @ A is invalid"
+        },
+        {
+          "key": "B",
+          "text": "4x4, and B @ A is valid"
+        },
+        {
+          "key": "C",
+          "text": "3x2, and B @ A is also valid"
+        },
+        {
+          "key": "D",
+          "text": "2x3, and B @ A is invalid"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Dimension trong phải khớp dimension ngoài: (3,4)@(4,2)=(3,2). Đảo thứ tự (4,2)@(3,4) fail vì 2≠3. Test xem bạn có thực sự check tính tương thích dimension, hay mặc định nhân ma trận có tính giao hoán.",
+      "tags": ["linear-algebra", "matrix-multiplication"]
+    },
+    {
+      "id": "A1-09",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Tính L2 norm của vector [3, -4, 0, 12].",
+      "options": [
+        {
+          "key": "A",
+          "text": "13"
+        },
+        {
+          "key": "B",
+          "text": "19"
+        },
+        {
+          "key": "C",
+          "text": "√169"
+        },
+        {
+          "key": "D",
+          "text": "Both A and C are correct"
+        }
+      ],
+      "answer": "D",
+      "explanation": "L2 norm = sqrt(9+16+0+144) = sqrt(169) = 13. Câu này cố ý test sự cẩn thận — 13 và √169 là cùng một giá trị, ai không đọc kỹ hết các option sẽ chỉ chọn một trong hai.",
+      "tags": ["linear-algebra", "norms"]
+    },
+    {
+      "id": "A1-10",
+      "module": "A",
+      "type": "short_answer",
+      "points": 1.5,
+      "prompt": "Validation loss của model giảm rồi bắt đầu tăng trở lại, trong khi training loss vẫn tiếp tục giảm. Nêu tên hiện tượng này (1 câu) và cách fix chuẩn đầu tiên nên áp dụng.",
+      "modelAnswer": "This is overfitting; the standard first fix is adding regularization (or early stopping / more data / dropout) rather than immediately increasing model capacity.",
+      "rubric": [
+        "1 pt: correctly identifies overfitting (not underfitting, not just 'bad model')",
+        "1 pt: names a valid standard mitigation (early stopping, regularization, dropout, more data, data augmentation) — increasing model size/complexity is NOT a valid answer and should score 0 on this part"
+      ],
+      "tags": ["optimization", "overfitting", "bias-variance"]
+    },
+    {
+      "id": "B1-01",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df.loc[2:5]` và `df.iloc[2:5]` trên DataFrame có index integer mặc định — khác nhau chủ yếu ở điểm nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "loc includes row label 5 (inclusive end); iloc excludes index 5 (exclusive end)"
+        },
+        {
+          "key": "B",
+          "text": "They behave identically for any DataFrame"
+        },
+        {
+          "key": "C",
+          "text": "iloc includes row label 5; loc excludes it"
+        },
+        {
+          "key": "D",
+          "text": "loc raises an error on integer slices"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Đây là bẫy loc-vs-iloc kinh điển nhất. `loc` dựa trên label và BAO GỒM điểm cuối; `iloc` dựa trên vị trí và LOẠI TRỪ điểm cuối, giống slicing Python thông thường. Hầu như luôn xuất hiện trong phỏng vấn vai trò data.",
+      "tags": ["pandas", "loc-iloc"]
+    },
+    {
+      "id": "B1-02",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df.dropna(subset=['age'], inplace=True)` làm gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Removes rows where 'age' is NaN, modifying df directly and returning None"
+        },
+        {
+          "key": "B",
+          "text": "Removes columns where any value is NaN"
+        },
+        {
+          "key": "C",
+          "text": "Removes rows where 'age' is NaN and returns a new DataFrame, leaving df unchanged"
+        },
+        {
+          "key": "D",
+          "text": "Fills NaN values in 'age' with the column mean"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`inplace=True` mutate trực tiếp `df` và trả về `None` — nguồn bug rất phổ biến khi ai đó viết `df = df.dropna(inplace=True)`, khiến `df` bị gán thành `None`.",
+      "tags": ["pandas", "missing-values", "dropna"]
+    },
+    {
+      "id": "B1-03",
+      "module": "B",
+      "type": "predict_output",
+      "points": 1.5,
+      "prompt": "Đoán chính xác output:\n\nimport pandas as pd\ndf = pd.DataFrame({'grp':['a','a','b','b'],'val':[10,20,30,40]})\nresult = df.groupby('grp')['val'].agg(['mean','sum'])\nprint(result)",
+      "options": [
+        {
+          "key": "A",
+          "text": "     mean  sum\ngrp\na    15.0   30\nb    35.0   70"
+        },
+        {
+          "key": "B",
+          "text": "     mean  sum\ngrp\na    30.0   30\nb    70.0   70"
+        },
+        {
+          "key": "C",
+          "text": "Error: agg() requires a single function, not a list"
+        },
+        {
+          "key": "D",
+          "text": "     mean  sum\na    15.0   30\nb    35.0   70\n(no grp index name)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`groupby('grp')['val'].agg(['mean','sum'])` tính cả hai thống kê theo từng nhóm, với 'grp' trở thành tên index. Nhóm a: mean(10,20)=15, sum=30. Nhóm b: mean(30,40)=35, sum=70.",
+      "tags": ["pandas", "groupby", "aggregation"]
+    },
+    {
+      "id": "B1-04",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn muốn loại bỏ TẤT CẢ hàng có BẤT KỲ giá trị NaN nào ở BẤT KỲ cột nào. Cách nào đúng?",
+      "options": [
+        {
+          "key": "A",
+          "text": "df.dropna()"
+        },
+        {
+          "key": "B",
+          "text": "df.dropna(how='all')"
+        },
+        {
+          "key": "C",
+          "text": "df.fillna(0)"
+        },
+        {
+          "key": "D",
+          "text": "df.drop_duplicates()"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Mặc định `dropna()` dùng `how='any'`, loại hàng nếu BẤT KỲ cột nào có NaN. `how='all'` (option gây nhiễu) chỉ loại hàng khi TẤT CẢ cột đều NaN — tham số hay bị nhầm.",
+      "tags": ["pandas", "missing-values"]
+    },
+    {
+      "id": "B1-05",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Giá trị Min-Max normalized của x=15, biết min=10, max=30, là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.25"
+        },
+        {
+          "key": "B",
+          "text": "0.5"
+        },
+        {
+          "key": "C",
+          "text": "0.15"
+        },
+        {
+          "key": "D",
+          "text": "1.5"
+        }
+      ],
+      "answer": "A",
+      "explanation": "(x-min)/(max-min) = (15-10)/(30-10) = 5/20 = 0.25. Tính toán đơn giản nhưng hay bị tính sai khi làm dưới áp lực thời gian — cần phản xạ nhanh, tự động.",
+      "tags": ["preprocessing", "normalization"]
+    },
+    {
+      "id": "B1-06",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Khoảng cách Euclidean giữa hai điểm (1,2) và (4,6) là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "5.0"
+        },
+        {
+          "key": "B",
+          "text": "5"
+        },
+        {
+          "key": "C",
+          "text": "25"
+        },
+        {
+          "key": "D",
+          "text": "7.0"
+        }
+      ],
+      "answer": "A",
+      "explanation": "sqrt((4-1)^2+(6-2)^2) = sqrt(9+16) = sqrt(25) = 5.0. Lưu ý option A và B cùng giá trị nhưng khác kiểu dữ liệu — test đọc kỹ đề.",
+      "tags": ["math", "euclidean-distance"]
+    },
+    {
+      "id": "B1-07",
+      "module": "B",
+      "type": "predict_output",
+      "points": 1.5,
+      "prompt": "Đoán output:\n\nimport numpy as np\na = np.array([1, 2, np.nan, 4])\nprint(np.mean(a))\nprint(np.nanmean(a))",
+      "options": [
+        {
+          "key": "A",
+          "text": "nan\n2.3333333333333335"
+        },
+        {
+          "key": "B",
+          "text": "2.3333333333333335\n2.3333333333333335"
+        },
+        {
+          "key": "C",
+          "text": "nan\nnan"
+        },
+        {
+          "key": "D",
+          "text": "1.75\n2.3333333333333335"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`np.mean` lan truyền NaN (mọi phép toán với NaN đều ra NaN), còn `np.nanmean` chủ động bỏ qua NaN: (1+2+4)/3 = 2.333... Sự khác biệt này là nguồn bug thực tế rất phổ biến.",
+      "tags": ["numpy", "nan-handling"]
+    },
+    {
+      "id": "B1-08",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Binary classification có TP=50, FP=10, FN=20, TN=120. F1-score (làm tròn 2 chữ số thập phân) là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.77"
+        },
+        {
+          "key": "B",
+          "text": "0.83"
+        },
+        {
+          "key": "C",
+          "text": "0.71"
+        },
+        {
+          "key": "D",
+          "text": "0.87"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Precision=50/60=0.833, Recall=50/70=0.714. F1=2*(0.833*0.714)/(0.833+0.714)=2*0.595/1.548≈0.769≈0.77. Test xem bạn dùng đúng công thức harmonic mean, không phải lấy trung bình cộng precision/recall.",
+      "tags": ["metrics", "f1-score", "classification"]
+    },
+    {
+      "id": "B1-09",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df['col'] = df['col'].astype('category')` — lợi ích thực tế chính của việc này trong data pipeline là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Reduced memory usage for columns with few unique repeated values"
+        },
+        {
+          "key": "B",
+          "text": "Automatically removes NaN values"
+        },
+        {
+          "key": "C",
+          "text": "Converts the column to numeric type"
+        },
+        {
+          "key": "D",
+          "text": "Speeds up floating point arithmetic"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Kiểu dữ liệu `category` lưu giá trị unique một lần và dùng mã integer nội bộ — tiết kiệm bộ nhớ rất lớn cho cột string có ít giá trị khác nhau (low-cardinality). Kiến thức thực chiến vượt ngoài Pandas sách vở.",
+      "tags": ["pandas", "dtypes", "memory-optimization"]
+    },
+    {
+      "id": "B1-10",
+      "module": "B",
+      "type": "predict_output",
+      "points": 1.5,
+      "prompt": "Đoán output:\n\nimport pandas as pd\ndf = pd.DataFrame({'a':[1,2,3]}, index=[10,20,30])\nprint(df.iloc[0])\nprint(df.loc[0] if 0 in df.index else 'KeyError')",
+      "options": [
+        {
+          "key": "A",
+          "text": "a    1\nName: 10, dtype: int64\nKeyError"
+        },
+        {
+          "key": "B",
+          "text": "a    1\nName: 0, dtype: int64\n1"
+        },
+        {
+          "key": "C",
+          "text": "a    10\nName: 0\nKeyError"
+        },
+        {
+          "key": "D",
+          "text": "Error on both lines"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`iloc[0]` trả về HÀNG ĐẦU TIÊN THEO VỊ TRÍ bất kể index label là gì (index 10, giá trị 1). Vì 0 thực sự không nằm trong index tùy chỉnh [10,20,30], ternary sẽ trả về 'KeyError'. Củng cố thêm phân biệt loc/iloc với custom index.",
+      "tags": ["pandas", "loc-iloc", "custom-index"]
+    },
+    {
+      "id": "B1-11",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Method Pandas nào dùng để pivot dữ liệu long-format sang wide-format, có xử lý trùng lặp (aggregate duplicates)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "pivot_table"
+        },
+        {
+          "key": "B",
+          "text": "pivot"
+        },
+        {
+          "key": "C",
+          "text": "melt"
+        },
+        {
+          "key": "D",
+          "text": "stack"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`pivot()` sẽ lỗi nếu có index/column combo trùng lặp; `pivot_table()` xử lý trùng lặp qua hàm aggregate (mặc định là mean). Bẫy phổ biến với ai chỉ biết `pivot()`.",
+      "tags": ["pandas", "reshaping"]
+    },
+    {
+      "id": "B1-12",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df.groupby('city').filter(lambda x: len(x) > 5)` làm gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Keeps only rows belonging to groups (cities) with more than 5 rows"
+        },
+        {
+          "key": "B",
+          "text": "Keeps only the first 5 rows of each group"
+        },
+        {
+          "key": "C",
+          "text": "Removes the 'city' column if it has more than 5 unique values"
+        },
+        {
+          "key": "D",
+          "text": "Raises a TypeError since filter requires a boolean column"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`groupby().filter()` thao tác trên CẢ NHÓM, giữ/loại toàn bộ nhóm dựa trên điều kiện ở cấp nhóm — khác với `groupby().apply()` hoặc lọc boolean thông thường, một nuance nhiều ứng viên bỏ sót.",
+      "tags": ["pandas", "groupby", "filter"]
+    },
+    {
+      "id": "B1-13",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong NumPy, broadcasting cho phép bạn làm gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Perform element-wise operations on arrays of different but compatible shapes without explicit loops"
+        },
+        {
+          "key": "B",
+          "text": "Convert arrays to Python lists automatically"
+        },
+        {
+          "key": "C",
+          "text": "Merge two DataFrames on a common column"
+        },
+        {
+          "key": "D",
+          "text": "Parallelize computation across multiple GPUs automatically"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Broadcasting là trung tâm của việc viết NumPy code vectorized hiệu quả — ví dụ cộng vector shape (3,) vào từng hàng của ma trận (5,3) mà không cần vòng lặp. Concept phân biệt hiệu năng cốt lõi.",
+      "tags": ["numpy", "broadcasting"]
+    },
+    {
+      "id": "B1-14",
+      "module": "B",
+      "type": "predict_output",
+      "points": 1.5,
+      "prompt": "Đoán output:\n\nimport numpy as np\na = np.array([[1,2],[3,4]])\nb = np.array([10,20])\nprint(a + b)",
+      "options": [
+        {
+          "key": "A",
+          "text": "[[11 22]\n [13 24]]"
+        },
+        {
+          "key": "B",
+          "text": "[[11 12]\n [23 24]]"
+        },
+        {
+          "key": "C",
+          "text": "Error: shapes (2,2) and (2,) are not aligned"
+        },
+        {
+          "key": "D",
+          "text": "[[11 21]\n [13 23]]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "b (shape (2,)) broadcast vào từng hàng của a (shape (2,2)): hàng0: [1+10,2+20]=[11,22]; hàng1: [3+10,4+20]=[13,24]. Ứng dụng trực tiếp khái niệm broadcasting ở câu trước.",
+      "tags": ["numpy", "broadcasting"]
+    },
+    {
+      "id": "B1-15",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vấn đề về độ phức tạp thời gian khi dùng `df.apply(lambda row: ..., axis=1)` trên DataFrame lớn, so với vectorized operations, là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "apply with axis=1 iterates row-by-row in Python, losing vectorization speed benefits"
+        },
+        {
+          "key": "B",
+          "text": "apply is always faster because it uses C-level loops internally"
+        },
+        {
+          "key": "C",
+          "text": "apply only works on Series, not DataFrames"
+        },
+        {
+          "key": "D",
+          "text": "There is no meaningful performance difference"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Row-wise `apply` bản chất là vòng lặp Python trá hình — bẫy hiệu năng lớn trong môi trường production. Ứng viên giỏi mặc định dùng vectorized NumPy/Pandas trước.",
+      "tags": ["pandas", "performance", "vectorization"]
+    },
+    {
+      "id": "B1-16",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn cần merge hai DataFrame và giữ TẤT CẢ hàng từ DataFrame bên trái ngay cả khi không có match ở bên phải. Loại join nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "left"
+        },
+        {
+          "key": "B",
+          "text": "inner"
+        },
+        {
+          "key": "C",
+          "text": "right"
+        },
+        {
+          "key": "D",
+          "text": "outer"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`left` join giữ mọi hàng của bảng trái, điền NaN cho cột bên phải không khớp. Test độ thành thạo semantic join của SQL/Pandas.",
+      "tags": ["pandas", "merge", "joins"]
+    },
+    {
+      "id": "B1-17",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "StandardScaler (z-score scaling) đảm bảo điều gì mà Min-Max scaling KHÔNG đảm bảo?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Centers data to mean 0, but does not bound values to a fixed range"
+        },
+        {
+          "key": "B",
+          "text": "Bounds all values strictly between 0 and 1"
+        },
+        {
+          "key": "C",
+          "text": "Removes outliers from the dataset"
+        },
+        {
+          "key": "D",
+          "text": "Guarantees a normal distribution shape"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Output của StandardScaler không bị chặn (unbounded, phụ thuộc outlier cách mean bao xa), khác với Min-Max luôn nằm trong [0,1] theo cấu trúc nhưng lại nhạy hơn với outlier làm lệch range. Bẫy: StandardScaler KHÔNG làm dữ liệu thành phân phối chuẩn — nó chỉ chuẩn hóa lại hình dạng phân phối vốn có.",
+      "tags": ["preprocessing", "scaling"]
+    },
+    {
+      "id": "B1-18",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cách đúng để kiểm tra và đếm số hàng trùng lặp trong DataFrame?",
+      "options": [
+        {
+          "key": "A",
+          "text": "df.duplicated().sum()"
+        },
+        {
+          "key": "B",
+          "text": "df.unique().count()"
+        },
+        {
+          "key": "C",
+          "text": "len(df) - df.nunique()"
+        },
+        {
+          "key": "D",
+          "text": "df.drop_duplicates().sum()"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`duplicated()` trả về Series boolean (True cho các hàng trùng sau lần xuất hiện đầu), sum boolean sẽ đếm số True. B và C không tồn tại/không áp dụng đúng ở cấp DataFrame cho mục đích này.",
+      "tags": ["pandas", "duplicates"]
+    },
+    {
+      "id": "B1-19",
+      "module": "B",
+      "type": "handwritten_coding",
+      "points": 5.0,
+      "prompt": "Viết hàm Python `clean_and_normalize(df, column)` thực hiện:\n1. Xóa các hàng có `column` là NaN.\n2. Xóa các hàng trùng lặp (dựa trên tất cả các cột).\n3. Áp dụng Min-Max normalization cho `column`, thêm cột mới `{column}_norm`.\n4. Trả về DataFrame đã clean/normalize, với index đã reset.\n\nGiả sử `df` là Pandas DataFrame và `column` là numeric. Viết code đầy đủ, chạy được.",
+      "modelAnswer": "import pandas as pd\n\ndef clean_and_normalize(df: pd.DataFrame, column: str) -> pd.DataFrame:\n    df_clean = df.dropna(subset=[column]).copy()\n    df_clean = df_clean.drop_duplicates()\n    col_min = df_clean[column].min()\n    col_max = df_clean[column].max()\n    denom = col_max - col_min\n    if denom == 0:\n        df_clean[f'{column}_norm'] = 0.0\n    else:\n        df_clean[f'{column}_norm'] = (df_clean[column] - col_min) / denom\n    df_clean = df_clean.reset_index(drop=True)\n    return df_clean",
+      "rubric": [
+        "1 pt: correctly drops NaN rows using the specified column as subset (not the whole df)",
+        "1 pt: correctly removes duplicate rows",
+        "2 pts: correct Min-Max formula, applied only to the target column, creating properly named new column",
+        "1 pt: handles or at least acknowledges the edge case where max==min (division by zero)",
+        "1 pt: resets index with drop=True and returns the DataFrame (not None, not printing)"
+      ],
+      "tags": ["pandas", "coding", "preprocessing", "nan-handling"]
+    },
+    {
+      "id": "B1-20",
+      "module": "B",
+      "type": "handwritten_coding",
+      "points": 5.0,
+      "prompt": "Viết hàm Python `top_k_categories_by_mean(df, group_col, value_col, k)` thực hiện:\n1. Group `df` theo `group_col`.\n2. Tính mean của `value_col` theo từng nhóm.\n3. Trả về `k` tên nhóm đứng đầu (dạng list) sắp xếp theo mean giá trị GIẢM DẦN.\n\nKhông dùng thư viện nào ngoài Pandas. Viết code đầy đủ, chạy được.",
+      "modelAnswer": "import pandas as pd\n\ndef top_k_categories_by_mean(df: pd.DataFrame, group_col: str, value_col: str, k: int) -> list:\n    group_means = df.groupby(group_col)[value_col].mean()\n    top_k = group_means.sort_values(ascending=False).head(k)\n    return top_k.index.tolist()",
+      "rubric": [
+        "2 pts: correct groupby + mean aggregation on the right column",
+        "2 pts: correct descending sort",
+        "1 pt: correctly limits to top k using head(k) or equivalent slicing",
+        "1 pt: returns a plain list of group names/labels, not a Series or DataFrame"
+      ],
+      "tags": ["pandas", "coding", "groupby", "aggregation"]
+    },
+    {
+      "id": "B1-21",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Đoạn code `df[df['age'] > 30]['salary'] = df['salary'] * 1.1` có vấn đề gì về mặt ý định thực thi?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It's a classic SettingWithCopyWarning case — chained indexing may not modify the original df reliably"
+        },
+        {
+          "key": "B",
+          "text": "It will throw a SyntaxError"
+        },
+        {
+          "key": "C",
+          "text": "It correctly modifies df in place with no issues"
+        },
+        {
+          "key": "D",
+          "text": "The comparison operator > is invalid on DataFrame columns"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Chained indexing (`df[condition][column] = ...`) thao tác trên một bản copy trung gian, nên phép gán có thể không thực sự áp dụng được. Cách đúng: `df.loc[df['age']>30, 'salary'] *= 1.1`. Bug Pandas thực tế rất phổ biến.",
+      "tags": ["pandas", "chained-indexing", "common-bugs"]
+    },
+    {
+      "id": "B1-22",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Hàm NumPy nào tính khoảng cách Euclidean cặp-đôi (pairwise) hiệu quả nhất giữa hai tập điểm mà không cần viết vòng lặp lồng nhau tường minh?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Vectorized broadcasting: np.sqrt(((A[:,None,:]-B[None,:,:])**2).sum(axis=2))"
+        },
+        {
+          "key": "B",
+          "text": "np.distance(A, B)"
+        },
+        {
+          "key": "C",
+          "text": "A for-loop calling np.linalg.norm on each pair is the only option"
+        },
+        {
+          "key": "D",
+          "text": "np.correlate(A, B)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Dùng broadcasting với newaxis (None) để tính tất cả hiệu số cặp-đôi cùng lúc, rồi bình phương/sum/sqrt, tránh vòng lặp cấp Python — cực kỳ quan trọng cho KNN, clustering, và hệ thống retrieval ở quy mô lớn. `np.distance` không tồn tại (bẫy phổ biến cho ai mặc định có sẵn hàm tiện ích).",
+      "tags": ["numpy", "euclidean-distance", "vectorization", "broadcasting"]
+    },
+    {
+      "id": "C1-01",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vì sao cross-entropy loss được ưu tiên hơn MSE cho bài toán classification với softmax output?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cross-entropy produces stronger gradients when predictions are confidently wrong, speeding up learning; MSE saturates with sigmoid/softmax"
+        },
+        {
+          "key": "B",
+          "text": "MSE cannot be used with neural networks at all"
+        },
+        {
+          "key": "C",
+          "text": "Cross-entropy is always lower in value than MSE"
+        },
+        {
+          "key": "D",
+          "text": "MSE is only for regression and will cause a runtime error on classification labels"
+        }
+      ],
+      "answer": "A",
+      "explanation": "MSE kết hợp với sigmoid/softmax gây vanishing gradient khi prediction sai rất nhiều (do đạo hàm sigmoid gần 0 ở vùng saturation) — cross-entropy tránh được vấn đề này. Test hiểu bản chất TẠI SAO, không chỉ biết DÙNG loss nào.",
+      "tags": ["loss-functions", "classification", "deep-learning"]
+    },
+    {
+      "id": "C1-02",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong CNN, mục đích chính của pooling layer (VD: max pooling) là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Downsampling spatial dimensions to reduce computation and add translation invariance"
+        },
+        {
+          "key": "B",
+          "text": "Increasing the number of channels"
+        },
+        {
+          "key": "C",
+          "text": "Replacing the need for activation functions"
+        },
+        {
+          "key": "D",
+          "text": "Preventing the network from learning entirely"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Pooling giảm độ phân giải không gian (spatial dimension) trong khi giữ lại đặc trưng nổi bật, giúp representation robust hơn với dịch chuyển nhỏ (translation) trong input. Kiến thức nền tảng kiến trúc CNN.",
+      "tags": ["cnn", "deep-learning", "architecture"]
+    },
+    {
+      "id": "C1-03",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cơ chế self-attention trong Transformer giải quyết vấn đề gì chính so với RNN?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It allows modeling long-range dependencies in parallel, avoiding sequential bottlenecks and vanishing gradients over long sequences"
+        },
+        {
+          "key": "B",
+          "text": "It eliminates the need for any positional information"
+        },
+        {
+          "key": "C",
+          "text": "It reduces the vocabulary size needed for tokenization"
+        },
+        {
+          "key": "D",
+          "text": "It guarantees zero training loss"
+        }
+      ],
+      "answer": "A",
+      "explanation": "RNN xử lý tuần tự và gặp khó khăn với dependency tầm xa do vanishing gradient; self-attention tính trực tiếp và song song mối quan hệ giữa mọi cặp token. Lưu ý: Transformer vẫn CẦN positional encoding vì bản thân attention bất biến với thứ tự (permutation-invariant) — bẫy ở option B.",
+      "tags": ["transformer", "attention", "architecture"]
+    },
+    {
+      "id": "C1-04",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "'Hallucination' trong ngữ cảnh LLM là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model generates fluent, confident-sounding output that is factually incorrect or unsupported by any source"
+        },
+        {
+          "key": "B",
+          "text": "The model crashes or fails to generate output"
+        },
+        {
+          "key": "C",
+          "text": "The model repeats the same token infinitely"
+        },
+        {
+          "key": "D",
+          "text": "The model refuses to answer a valid question"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Hallucination cụ thể là việc bịa đặt tự tin (confident fabrication), không phải bất kỳ lỗi nào — sự phân biệt này quan trọng khi thiết kế chiến lược giảm thiểu (grounding/RAG vs cải thiện độ chính xác chung).",
+      "tags": ["llm", "hallucination"]
+    },
+    {
+      "id": "C1-05",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong RAG (Retrieval-Augmented Generation), cơ chế CHÍNH giúp giảm hallucination là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Grounding the model's generation in retrieved, relevant source documents provided as context"
+        },
+        {
+          "key": "B",
+          "text": "Fine-tuning the model weights on the retrieved documents in real time"
+        },
+        {
+          "key": "C",
+          "text": "Increasing the model's temperature parameter"
+        },
+        {
+          "key": "D",
+          "text": "Removing the need for a language model entirely"
+        }
+      ],
+      "answer": "A",
+      "explanation": "RAG không thay đổi weight của model — nó thay đổi CONTEXT mà model conditioning vào, cung cấp fact liên quan để model dựa vào tại thời điểm inference. Hiểu điều này phân biệt rõ RAG với fine-tuning về mặt khái niệm, một phân biệt rất high-yield cho câu hỏi kiểu VinAI.",
+      "tags": ["rag", "hallucination-mitigation", "llm"]
+    },
+    {
+      "id": "C1-06",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn cần quyết định giữa RAG và fine-tuning cho chatbot hỗ trợ khách hàng, với tài liệu chính sách thay đổi hàng tuần. Yếu tố nào ủng hộ RAG mạnh nhất?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Frequently changing source data is expensive to keep in sync via repeated fine-tuning, while RAG only requires updating the retrieval index"
+        },
+        {
+          "key": "B",
+          "text": "RAG always produces more fluent text than fine-tuning"
+        },
+        {
+          "key": "C",
+          "text": "Fine-tuning cannot use any external documents ever"
+        },
+        {
+          "key": "D",
+          "text": "RAG requires no infrastructure at all"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Đây là yếu tố quyết định RAG-vs-fine-tuning quan trọng nhất trong thực tế: mức độ biến động của dữ liệu (data volatility). Fine-tuning phù hợp hơn để dạy STYLE/FORMAT/hành vi; RAG phù hợp hơn để inject kiến thức factual mới cập nhật hoặc dung lượng lớn.",
+      "tags": ["rag", "fine-tuning", "product-thinking"]
+    },
+    {
+      "id": "C1-07",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vector database cho phép làm gì hiệu quả mà relational database truyền thống không làm tốt?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Approximate nearest-neighbor search over high-dimensional embeddings at scale"
+        },
+        {
+          "key": "B",
+          "text": "Storing structured tabular data with foreign key relationships"
+        },
+        {
+          "key": "C",
+          "text": "Enforcing ACID transaction guarantees"
+        },
+        {
+          "key": "D",
+          "text": "Running SQL JOIN queries"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Vector DB (dùng index như HNSW, IVF) được tối ưu cho similarity search trên embedding chiều cao — pattern truy cập hoàn toàn khác so với truy vấn relational/exact-match.",
+      "tags": ["vector-db", "embeddings"]
+    },
+    {
+      "id": "C1-08",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Kiến trúc 'AI agent' khác biệt chính so với chatbot LLM đơn giản ở điểm nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The ability to autonomously plan, call external tools/APIs, and take multi-step actions toward a goal"
+        },
+        {
+          "key": "B",
+          "text": "Using a larger context window than chatbots"
+        },
+        {
+          "key": "C",
+          "text": "Always requiring human approval before generating any text"
+        },
+        {
+          "key": "D",
+          "text": "Being restricted to single-turn interactions only"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Paradigm agent xoay quanh việc dùng tool, vòng lặp planning/reasoning (VD: ReAct), và tính tự chủ nhiều bước — không chỉ là độ trôi chảy khi trò chuyện. Topic hot, xác suất xuất hiện cao vì đúng hướng đi hiện tại của ngành.",
+      "tags": ["ai-agents", "llm", "architecture"]
+    },
+    {
+      "id": "C1-09",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Rủi ro chính khi cho AI agent quyền truy cập tool không giới hạn (VD: chạy code bất kỳ hoặc thực hiện giao dịch mua) mà không có guardrail là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The agent may take unintended, costly, or harmful actions due to reasoning errors or prompt injection, with no human checkpoint"
+        },
+        {
+          "key": "B",
+          "text": "The agent will always refuse to use tools"
+        },
+        {
+          "key": "C",
+          "text": "Tool use makes the agent strictly slower with no other effects"
+        },
+        {
+          "key": "D",
+          "text": "This has no realistic risk if the base model is accurate enough"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Test tư duy an toàn/product thực tế — chủ đề lặp lại nhiều trong câu hỏi product-thinking của VinAI. Ứng viên giỏi sẽ nghĩ ngay đến checkpoint con người, phân quyền có phạm vi, và rủi ro prompt injection.",
+      "tags": ["ai-agents", "safety", "product-thinking"]
+    },
+    {
+      "id": "C1-10",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Graph Neural Network (GNN) phù hợp tự nhiên nhất với loại bài toán nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Predicting properties of molecules represented as atom-bond graphs"
+        },
+        {
+          "key": "B",
+          "text": "Classifying images of handwritten digits"
+        },
+        {
+          "key": "C",
+          "text": "Translating text between two languages"
+        },
+        {
+          "key": "D",
+          "text": "Forecasting a single time series of stock prices"
+        }
+      ],
+      "answer": "A",
+      "explanation": "GNN khai thác cấu trúc quan hệ/đồ thị tường minh (node=nguyên tử, edge=liên kết) — đây là use case cốt lõi của nó. Bài toán ảnh/chuỗi phù hợp hơn với CNN/Transformer vì khai thác cấu trúc lưới/tuần tự.",
+      "tags": ["gnn", "deep-learning", "applications"]
+    },
+    {
+      "id": "C1-11",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "'Catastrophic forgetting' trong ngữ cảnh fine-tune một pretrained model nghĩa là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model loses previously learned general capabilities while being fine-tuned on a narrow new task/dataset"
+        },
+        {
+          "key": "B",
+          "text": "The training process crashes due to memory overflow"
+        },
+        {
+          "key": "C",
+          "text": "The model's weights are permanently deleted after training"
+        },
+        {
+          "key": "D",
+          "text": "The model forgets its architecture definition"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Rủi ro thực tế quan trọng khi fine-tune: quá chuyên biệt hóa vào dữ liệu hẹp có thể làm suy giảm các khả năng tổng quát hơn mà base model đã có. Liên quan đến thiết kế chiến lược fine-tuning (VD: dùng LoRA, learning rate thấp hơn, replay/trộn dữ liệu gốc).",
+      "tags": ["fine-tuning", "catastrophic-forgetting"]
+    },
+    {
+      "id": "C1-12",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vì sao chunk size là quyết định thiết kế quan trọng trong RAG pipeline?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Too-small chunks lose context; too-large chunks dilute retrieval relevance and may exceed useful context budget"
+        },
+        {
+          "key": "B",
+          "text": "Chunk size only affects storage costs, not retrieval quality"
+        },
+        {
+          "key": "C",
+          "text": "Larger chunks always improve retrieval accuracy with no downside"
+        },
+        {
+          "key": "D",
+          "text": "Chunk size is irrelevant if the embedding model is good enough"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Đây là một trong những quyết định engineering RAG có ROI cao nhất trong thực tế — có thể trực tiếp test trong câu essay system-design. Ứng viên giỏi biết trade-off này cần tune thực nghiệm theo từng use case, thường kết hợp chiến lược overlap.",
+      "tags": ["rag", "chunking", "system-design"]
+    },
+    {
+      "id": "C1-13",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Model đạt 99% training accuracy nhưng chỉ 60% test accuracy. Kết hợp kỹ thuật nào phù hợp nhất để xử lý?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Dropout, L2 regularization, data augmentation, and reducing model complexity"
+        },
+        {
+          "key": "B",
+          "text": "Increasing model size and training for more epochs"
+        },
+        {
+          "key": "C",
+          "text": "Removing all regularization to let the model fit better"
+        },
+        {
+          "key": "D",
+          "text": "Switching to a lower learning rate only"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Dấu hiệu overfitting nghiêm trọng kinh điển (gap train/test rất lớn). Tất cả các kỹ thuật liệt kê đều giảm variance trực tiếp. Option gây nhiễu (tăng model size/epoch) sẽ làm overfitting NẶNG HƠN — test khả năng áp dụng khái niệm bias-variance ở Module A vào thực tế.",
+      "tags": ["deep-learning", "overfitting", "regularization"]
+    },
+    {
+      "id": "C1-14",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Khác biệt kiến trúc chính giữa encoder-only model (như BERT) và decoder-only model (như GPT) là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Encoder-only models use bidirectional attention (see full context) and suit understanding tasks; decoder-only models use causal/masked attention and suit generation tasks"
+        },
+        {
+          "key": "B",
+          "text": "Encoder-only models cannot be trained on text data"
+        },
+        {
+          "key": "C",
+          "text": "Decoder-only models have no attention mechanism"
+        },
+        {
+          "key": "D",
+          "text": "There is no meaningful architectural difference"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Bidirectional attention của BERT cho phép mọi token thấy toàn bộ sequence (tốt cho task hiểu/classification/embedding); causal masking của GPT chỉ cho token thấy các token trước đó (cần thiết cho generation tự hồi quy). Kiến thức nền tảng về các biến thể Transformer.",
+      "tags": ["transformer", "bert", "gpt", "architecture"]
+    },
+    {
+      "id": "C1-15",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Làm sao đánh giá một hệ thống LLM tóm tắt (summarization) khi KHÔNG có reference summary được gán nhãn bởi con người?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Use LLM-as-a-judge scoring against rubric criteria, combined with human spot-checks on a small sample"
+        },
+        {
+          "key": "B",
+          "text": "It's impossible to evaluate without labeled references"
+        },
+        {
+          "key": "C",
+          "text": "Only use BLEU score, which doesn't require references"
+        },
+        {
+          "key": "D",
+          "text": "Assume the model is correct if it doesn't crash"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Đây là MCQ xác suất xuất hiện cao vì VinAI đã nêu rõ quan tâm đến 'đánh giá không cần labeled data' — LLM-as-judge kết hợp human spot-check theo mẫu là câu trả lời chuẩn thực tế hiện tại của ngành. Lưu ý: BLEU thực ra CẦN reference, khiến option C sai kép.",
+      "tags": ["evaluation", "llm-as-judge", "product-thinking"]
+    },
+    {
+      "id": "C1-16",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Với hệ thống LLM production, trade-off chính khi chọn model nhỏ/nhanh hơn thay vì model lớn/mạnh hơn là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lower latency and cost, but potentially reduced reasoning quality/accuracy on complex tasks"
+        },
+        {
+          "key": "B",
+          "text": "Smaller models always produce better quality output"
+        },
+        {
+          "key": "C",
+          "text": "There's no trade-off — smaller models are strictly better in every dimension"
+        },
+        {
+          "key": "D",
+          "text": "Model size doesn't affect latency or cost at all"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Trade-off triển khai cơ bản. Ứng viên giỏi nghĩ đến việc sizing model theo task (VD: route query đơn giản sang model nhỏ, query phức tạp sang model lớn) thay vì chọn một-cỡ-cho-tất-cả.",
+      "tags": ["deployment", "product-thinking", "llm"]
+    },
+    {
+      "id": "C1-17",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "'Embedding drift' nghĩa là gì, và vì sao nó quan trọng với hệ thống vector search production?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When the embedding model is updated/changed, old and new embeddings become incompatible/incomparable, requiring re-indexing"
+        },
+        {
+          "key": "B",
+          "text": "Embeddings naturally degrade in accuracy over time even with no model changes"
+        },
+        {
+          "key": "C",
+          "text": "Vector databases automatically correct for drift with no action needed"
+        },
+        {
+          "key": "D",
+          "text": "Embedding drift only affects image models, not text"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Một gotcha production tinh vi nhưng có thật: đổi embedding model khiến embedding cũ và query vector mới nằm ở không gian hình học khác nhau, âm thầm phá vỡ chất lượng retrieval trừ khi bạn re-embed và re-index toàn bộ corpus.",
+      "tags": ["vector-db", "embeddings", "production", "mlops"]
+    },
+    {
+      "id": "C1-18",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Giữa L1 và L2 regularization, cái nào có xu hướng tạo ra weight thưa (sparse — nhiều weight bằng chính xác 0)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "L1"
+        },
+        {
+          "key": "B",
+          "text": "L2"
+        },
+        {
+          "key": "C",
+          "text": "Both produce identical sparsity"
+        },
+        {
+          "key": "D",
+          "text": "Neither affects sparsity"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Vùng constraint hình thoi của L1 có xu hướng cắt contour loss tại các trục (zero hóa weight), hữu ích cho feature selection; vùng constraint hình tròn của L2 co weight mượt mà về gần 0 nhưng không hoàn toàn bằng 0. Kiểm tra kiến thức nền ML cổ điển.",
+      "tags": ["classical-ml", "regularization"]
+    },
+    {
+      "id": "C1-19",
+      "module": "C",
+      "type": "essay",
+      "points": 20.0,
+      "prompt": "VinAI muốn xây trợ lý AI nội bộ trả lời câu hỏi nhân viên trên ~1.000 tài liệu bảo hiểm (PDF, kết hợp bảng biểu và văn bản pháp lý dày đặc). Ngân sách: 1 engineer mid-level, 6 tuần, chi phí cloud dưới $2.000/tháng. Yêu cầu chính: TỐI THIỂU HÓA hallucination — trả lời sai về phạm vi bảo hiểm là rủi ro pháp lý/uy tín. Thiết kế hệ thống. Trình bày: (1) kiến trúc (RAG vs fine-tuning vs hybrid, và tại sao), (2) phạm vi MVP tuần 1-2 vs hệ thống đầy đủ tuần 6, (3) metric và phương pháp đánh giá KHI KHÔNG CÓ labeled Q&A dataset, (4) kỹ thuật giảm hallucination đặc thù cho domain này, (5) kế hoạch triển khai (deployment).",
+      "modelAnswer": "ARCHITECTURE: Choose RAG over fine-tuning as the primary approach. Reasoning: 1,000 documents is far below the volume where fine-tuning knowledge injection makes sense; fine-tuning is expensive to keep in sync if documents update, and doesn't provide traceable source citations (critical for a legal-risk domain). RAG allows citation-backed answers, is cheaper to build/maintain, and directly supports the hallucination-minimization requirement by grounding generation in retrieved text. A hybrid approach could layer LIGHT fine-tuning (or few-shot prompting) purely for output FORMAT/STYLE (e.g., 'always cite policy section number'), not for factual knowledge.\n\nPipeline: PDF parsing (handle tables separately from prose text, since insurance documents mix both — a naive text extractor will mangle tables) -> chunking (semantic/section-aware chunking rather than fixed-token chunking, given legal documents have meaningful section boundaries) -> embedding (use a strong off-the-shelf embedding model rather than training one, given budget/timeline) -> vector DB (a managed/open-source vector store sized for ~1000 docs is trivial on cost, e.g. under $50/month) -> retrieval (hybrid dense + keyword/BM25 search, since insurance terms/policy numbers benefit from exact-match retrieval alongside semantic search) -> LLM generation with retrieved context and a strict system prompt requiring citation of source section, and an explicit instruction to say 'I don't know' rather than guess when retrieval confidence is low.\n\nMVP (WEEK 1-2): Ingest and chunk a representative subset of documents (e.g., 100-200 of the highest-traffic policy docs), stand up basic RAG with a single embedding model and simple retrieval, build a minimal internal chat UI, and manually test with ~20-30 realistic employee questions to sanity-check quality before scaling. This validates the core approach cheaply before investing in the full corpus.\n\nFULL SYSTEM (BY WEEK 6): Full 1,000-document ingestion with table-aware parsing, hybrid retrieval tuning, citation UI (showing exact source passage/page), confidence-based fallback to 'contact a human agent', logging/feedback capture (thumbs up/down) for continuous improvement, and basic monitoring dashboard for query volume and low-confidence rate.\n\nEVALUATION WITHOUT LABELED DATA: (a) Build a small 'golden set' cheaply: have 2-3 domain experts (or the engineer plus a insurance-knowledgeable stakeholder) spend a few hours writing ~50-100 realistic question-answer pairs with source citations — this is a small, high-leverage labeling investment even under budget constraints, not truly zero-label. (b) Use LLM-as-a-judge: have a strong LLM score answers against retrieved source passages for faithfulness/groundedness (does the answer only state what's supported by the retrieved text?) and relevance, which doesn't require ground-truth answers, only the retrieved context. (c) Track retrieval-level metrics separately from generation-level metrics: e.g., manually verify whether retrieval surfaces the correct document/section for a sample of queries (retrieval precision), since generation quality is capped by retrieval quality. (d) Deploy in shadow/limited-beta mode with real employees and collect explicit feedback (thumbs up/down + optional comment) as an ongoing, real-usage evaluation signal.\n\nHALLUCINATION MITIGATION SPECIFIC TO THIS DOMAIN: Strict prompt instructions to answer ONLY from retrieved context and explicitly refuse/defer when context is insufficient; always require and display citations so humans can verify; use a lower temperature (near 0) for deterministic, less creative output; implement a groundedness check step (LLM-as-judge or NLI-based entailment check) that flags answers not well-supported by retrieved passages before showing them to the user; for high-stakes questions (e.g., claim eligibility), route to human review rather than fully automating.\n\nDEPLOYMENT PLAN: Start with an internal-only Slack/Teams bot or simple web chat behind company auth, limited to a pilot group of employees for 1-2 weeks post-MVP. Monitor for low-confidence/refusal rate and gather feedback before wider rollout. Given the $2,000/month budget, use a mix of a smaller/cheaper LLM for straightforward lookups and a larger model only when needed (or a single mid-tier model with prompt caching to control cost), and set usage alerts/rate limits to avoid budget overruns.",
+      "rubric": [
+        "2 pts: Correctly argues for RAG (or RAG-primary hybrid) over pure fine-tuning with sound reasoning tied to hallucination minimization, cost, and data volume/update frequency",
+        "2 pts: Realistic, appropriately scoped MVP vs full-system breakdown that reflects genuine incremental de-risking, not just 'build everything by week 2'",
+        "2 pts: Concrete, non-generic evaluation approach for the no-labeled-data constraint (must include at least one of: LLM-as-judge, cheap manual golden-set creation, retrieval-vs-generation metric separation, or real-usage feedback loop — vague answers like 'test it manually' score low)",
+        "2 pts: Specific, domain-appropriate hallucination mitigation techniques (citation requirements, groundedness/entailment checking, refusal behavior, low temperature) rather than generic 'use a good prompt'",
+        "1 pt: Addresses budget/cost trade-offs concretely (e.g., model size choice, vector DB cost, compute budget awareness)",
+        "1 pt: Coherent, well-organized response that directly addresses all 5 requested sub-points without missing any"
+      ],
+      "tags": [
+        "system-design",
+        "rag",
+        "hallucination-mitigation",
+        "evaluation",
+        "essay"
+      ]
+    },
+    {
+      "id": "C1-20",
+      "module": "C",
+      "type": "essay",
+      "points": 5.0,
+      "prompt": "Team của bạn phải quyết định: tự xây dựng framework đánh giá LLM in-house từ đầu, HOẶC mua/dùng lại tool đánh giá open-source có sẵn, cho dự án nội bộ với timeline 3 tháng và 2 engineer. Đưa ra quyết định có lập luận, và nêu rõ điều gì sẽ khiến bạn đổi ý.",
+      "modelAnswer": "Default recommendation: BUY/ADOPT an existing open-source evaluation framework rather than building from scratch, given the constraints (2 engineers, 3 months, and evaluation tooling being infrastructure rather than the core differentiated product). Reasoning: evaluation frameworks (metric computation, logging, dataset management, LLM-as-judge scaffolding) are a solved problem with mature open-source options; building custom infrastructure here is classic 'reinventing the wheel' that consumes engineering time that should go toward the actual product/model work, which is where the team's unique value lies. Buying/adopting also gets you community-tested edge case handling and faster time-to-signal.\n\nWhat would change my mind toward BUILD: (1) If the evaluation needs are highly domain-specific and no existing framework's metric/rubric system can represent them without extremely awkward workarounds (e.g., a very unusual multi-turn, multi-agent evaluation need that no open tool supports well). (2) If evaluation IS actually the core product/differentiator (e.g., if the team's job is literally building an eval platform for others), not a supporting tool for something else. (3) If there are hard compliance/data-residency constraints that no open-source or hosted tool can satisfy, forcing custom infrastructure regardless of cost. (4) If after a serious 1-2 week evaluation spike, an existing tool candidate is clearly unable to integrate with existing internal systems (data pipelines, auth) without more engineering effort than building a minimal custom version would take.\n\nIn practice, I'd recommend spending the first 1 week doing a build-vs-buy spike: trial 1-2 existing frameworks against a small real sample of the team's actual evaluation needs before committing either way, rather than deciding purely on paper.",
+      "rubric": [
+        "2 pts: Makes a clear, well-reasoned decision (buy is the expected/stronger default answer given constraints, but a well-argued build case with strong justification can also score well)",
+        "2 pts: Reasoning correctly weighs opportunity cost / engineering time against core differentiation (evaluation infra usually isn't the differentiator)",
+        "1 pt: Provides genuinely specific conditions that would change the decision, not vague hand-waving",
+        "1 pt: Shows practical judgment (e.g., suggests a spike/trial period rather than a purely theoretical decision)"
+      ],
+      "tags": ["build-vs-buy", "product-thinking", "essay", "decision-making"]
+    },
+    {
+      "id": "D1-01",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Khi testing, bạn phát hiện model của team hoạt động kém hơn đáng kể với một nhóm nhân khẩu học nhất định trong dữ liệu, nhưng sửa lỗi này sẽ trì hoãn launch 3 tuần. Ban lãnh đạo muốn launch đúng hạn. Hành động đầu tiên đúng đắn nhất về mặt chuyên môn là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Clearly communicate the disparity, its potential impact, and risk trade-offs to leadership so they can make an informed decision — don't unilaterally decide OR silently ship"
+        },
+        {
+          "key": "B",
+          "text": "Ship on time without mentioning the issue, since leadership set the deadline"
+        },
+        {
+          "key": "C",
+          "text": "Refuse to work on the project until it's fixed, without further discussion"
+        },
+        {
+          "key": "D",
+          "text": "Quietly fix it yourself without telling anyone, to avoid conflict"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Test tư duy đạo đức/escalation chuyên nghiệp: nhiệm vụ của kỹ sư là đưa vấn đề lên với đủ thông tin để ra quyết định sáng suốt, không phải giấu đi HAY tự ý chặn business mà không thảo luận. Đây là pattern hành vi được test phổ biến nhất trong các câu hỏi liên quan đạo đức.",
+      "tags": ["ethics", "fairness", "escalation", "behavioral"]
+    },
+    {
+      "id": "D1-02",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một đồng nghiệp liên tục nhận công lao cho công việc chung trong các cuộc họp team. Bước đầu tiên mang tính xây dựng nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Address it directly and privately with the teammate first, giving them a chance to adjust before escalating"
+        },
+        {
+          "key": "B",
+          "text": "Immediately report them to management without speaking to them first"
+        },
+        {
+          "key": "C",
+          "text": "Say nothing and let it continue to avoid conflict"
+        },
+        {
+          "key": "D",
+          "text": "Publicly call them out in the next team meeting"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Best practice giải quyết xung đột chuẩn: nói chuyện trực tiếp, riêng tư, thiện chí trước; chỉ escalate nếu cách đó không hiệu quả. Đối chất công khai hoặc im lặng ấm ức đều là pattern yếu hơn.",
+      "tags": ["behavioral", "teamwork", "conflict-resolution"]
+    },
+    {
+      "id": "D1-03",
+      "module": "D",
+      "type": "logic",
+      "points": 1.5,
+      "prompt": "Ba kỹ sư (A, B, C) điều tra một bug production. Bạn được biết như sau, và biết rằng mỗi người có đúng một câu đúng và một câu sai trong hai phát biểu:\nA nói: 'Đó là memory leak' (S1) và 'Bug được đưa vào từ deploy hôm qua' (S2)\nB nói: 'Đó là race condition' (S1) và 'Việc sửa sẽ mất dưới 1 giờ' (S2)\nC nói: 'Đó là race condition' (S1) và 'QA đã từng flag chính xác vấn đề này ở sprint trước' (S2)\nCác fact đã xác nhận thêm: bug ĐÃ được đưa vào từ deploy hôm qua, việc sửa thực tế mất 3 giờ (không phải dưới 1 giờ), và QA CHƯA từng flag vấn đề này trước đó.\nRoot cause thực sự là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Race condition"
+        },
+        {
+          "key": "B",
+          "text": "Memory leak"
+        },
+        {
+          "key": "C",
+          "text": "Cannot be determined"
+        },
+        {
+          "key": "D",
+          "text": "Both are contributing causes"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Dùng các fact đã xác nhận từ bên ngoài: S2 của A ('đưa vào từ deploy hôm qua') là ĐÚNG, nên S1 của A ('memory leak') phải SAI. S2 của B ('sửa dưới 1 giờ') là SAI (thực tế mất 3 giờ), nên S1 của B ('race condition') phải ĐÚNG. S2 của C ('QA đã flag ở sprint trước') là SAI, nên S1 của C ('race condition') phải ĐÚNG. A nói memory leak là sai, còn cả B và C đều độc lập xác nhận race condition là đúng — root cause là race condition. Câu này test khả năng dùng có hệ thống một phát biểu đã biết đúng/sai của mỗi người (neo bằng fact bên ngoài) để suy ra phát biểu còn lại, thay vì đoán.",
+      "tags": ["logic", "puzzle", "reasoning"]
+    },
+    {
+      "id": "D1-04",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn có hai ưu tiên mâu thuẫn: manager muốn Feature X ship tuần này cho demo, nhưng bạn phát hiện vấn đề data privacy mà sửa đúng cách sẽ mất thêm 2 ngày. Cách tiếp cận tốt nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Flag the privacy issue immediately with clear risk explanation and propose options (delay, ship with mitigation, or accept documented risk) rather than deciding alone"
+        },
+        {
+          "key": "B",
+          "text": "Ship on time and fix the privacy issue quietly afterward"
+        },
+        {
+          "key": "C",
+          "text": "Delay the demo unilaterally without informing your manager why"
+        },
+        {
+          "key": "D",
+          "text": "Ignore the issue since it's not your direct responsibility"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Vấn đề privacy có trọng lượng pháp lý/tuân thủ vượt ngoài một bug feature thông thường — đưa vấn đề lên ngay với giải thích rủi ro rõ ràng giúp giữ cả tính minh bạch và quyền quyết định của manager. Pattern tương tự D1-01 nhưng với khung compliance/privacy thay vì fairness.",
+      "tags": ["ethics", "privacy", "escalation", "behavioral"]
+    },
+    {
+      "id": "D1-05",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn có 3 task đến hạn hôm nay: (1) bug production nghiêm trọng ảnh hưởng 10% user, (2) code review đang chặn PR của đồng nghiệp, (3) một tính năng nice-to-have được stakeholder yêu cầu polish. Bạn sẽ ưu tiên như thế nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Production bug first, then code review (to unblock the teammate), then feature polish if time permits"
+        },
+        {
+          "key": "B",
+          "text": "Feature polish first since it was explicitly requested by a stakeholder"
+        },
+        {
+          "key": "C",
+          "text": "Code review first since teammates are waiting"
+        },
+        {
+          "key": "D",
+          "text": "Complete all three simultaneously by working faster"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Ưu tiên theo urgency/impact chuẩn: vấn đề production ảnh hưởng user thực > gỡ chặn cho người khác (đòn bẩy cao, công sức thấp) > polish nice-to-have. Test khả năng triage engineering cơ bản.",
+      "tags": ["behavioral", "prioritization", "triage"]
+    },
+    {
+      "id": "D1-06",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Training data của model AI được scrape từ nguồn web công khai, và sau đó bạn phát hiện một phần dữ liệu có thể chứa nội dung có bản quyền mà không có license rõ ràng. Hành động ngay lập tức có trách nhiệm nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise the concern to the appropriate team/legal stakeholders for review rather than assuming it's fine or unilaterally deleting data without discussion"
+        },
+        {
+          "key": "B",
+          "text": "Ignore it since the data is already collected and used"
+        },
+        {
+          "key": "C",
+          "text": "Delete all training data immediately without informing anyone"
+        },
+        {
+          "key": "D",
+          "text": "Continue as normal since most companies do this"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Vấn đề pháp lý/IP cần được escalate đúng cho những người có thẩm quyền và chuyên môn đánh giá rủi ro — pattern lặp lại 'escalate, không tự quyết định một mình HAY bỏ qua' mà các câu hỏi đạo đức kiểu VinAI luôn thưởng điểm.",
+      "tags": ["ethics", "data-provenance", "copyright", "escalation"]
+    },
+    {
+      "id": "D1-07",
+      "module": "D",
+      "type": "logic",
+      "points": 1.5,
+      "prompt": "Pipeline deployment model có 4 giai đoạn phải chạy tuần tự: Build (B), Test (T), Stage (S), Deploy (D). Build mất 10 phút, Test mất 15 phút, Stage mất 5 phút, Deploy mất 8 phút. Nếu Test có thể chạy song song với Security Scan độc lập mất 20 phút (Deploy không thể bắt đầu cho đến khi CẢ Test VÀ Security Scan hoàn tất, và Security Scan có thể bắt đầu ngay khi Build xong), thời gian pipeline tối thiểu là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "43 minutes"
+        },
+        {
+          "key": "B",
+          "text": "38 minutes"
+        },
+        {
+          "key": "C",
+          "text": "58 minutes"
+        },
+        {
+          "key": "D",
+          "text": "33 minutes"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Build: 0-10 phút. Sau đó Test (10-25 phút) và Security Scan (10-30 phút) chạy song song bắt đầu từ phút 10. Deploy cần CẢ HAI hoàn tất, nên phải đợi cái LÂU HƠN: Security Scan xong ở phút 30 (muộn hơn Test xong ở phút 25). Sau đó Stage: 30-35 phút, rồi Deploy: 35-43 phút. Tổng = 43 phút. Test tư duy critical-path, liên quan trực tiếp đến trực giác lên lịch pipeline ML/CI-CD.",
+      "tags": ["logic", "critical-path", "scheduling"]
+    },
+    {
+      "id": "D1-08",
+      "module": "D",
+      "type": "scenario_essay",
+      "points": 6.5,
+      "prompt": "Bạn là kỹ sư ML duy nhất trong team nhỏ xây dựng công cụ AI sàng lọc CV cho khách hàng HR. Hai tuần trước khi launch, bạn phát hiện model có bias có ý nghĩa thống kê: nó chấm điểm CV từ một nhóm trường đại học nhất định thấp hơn trung bình, ngay cả sau khi kiểm soát bằng chất lượng bằng cấp nêu ra, nhiều khả năng do pattern bias trong dữ liệu tuyển dụng lịch sử dùng để train. Khách hàng chưa biết và rất muốn launch đúng lịch — họ đã thông báo ngày launch cho khách hàng của họ rồi. Manager của bạn nói 'chắc không sao đâu, ship đi, sửa ở v2'. Viết phản hồi (như đang nói với manager) giải thích bạn sẽ làm gì, và tại sao. Trình bày: rủi ro đạo đức/pháp lý, cách bạn sẽ giao tiếp điều này với manager và có thể với khách hàng, và một hướng đi thực tế trước áp lực thời gian.",
+      "modelAnswer": "I'd push back on 'ship it and fix in v2' — not by refusing outright, but by making the actual risk concrete and offering a realistic path forward rather than just raising an objection with no plan.\n\nFirst, on the risk itself: this isn't just a quality issue, it's a potential discrimination/legal liability issue. Resume-screening tools are increasingly subject to regulatory scrutiny (e.g., algorithmic hiring bias laws in various jurisdictions), and 'university tier bias correlating with likely protected characteristics' is exactly the kind of pattern that creates real legal exposure for our client, not just a bad user experience. If this surfaces publicly or in an audit after launch, the reputational and legal cost to the client — and to us as the vendor — would likely far exceed the cost of a short delay now. 'Fix it in v2' implicitly assumes we get to choose when the fix happens; in practice, once this is in production making real hiring decisions, every day of delay compounds the actual harm to real candidates being unfairly screened out, and increases our exposure the longer it runs uncorrected.\n\nSecond, on communication: I'd document the finding clearly and rigorously first — the specific bias pattern, its statistical significance, and the likely root cause in training data — so this isn't just 'engineer has a bad feeling,' it's a concrete, defensible finding. I'd bring this to my manager directly and ask explicitly: 'Given this finding, are you and the client willing to accept this specific, documented risk in writing, or do we adjust the plan?' I want the decision to be made with full information, not something I quietly absorb or something that gets softened into 'probably fine' without the client actually seeing the data. If my manager still wants to proceed without informing the client of this specific finding, I would escalate further — this isn't a judgment call I'm comfortable making unilaterally, and I'd want it on record that I flagged it clearly, since ultimately the client is the one bearing legal risk and deserves to make an informed decision about their own product.\n\nThird, on a realistic path forward given time pressure: I would NOT propose a full bias-elimination overhaul in 2 weeks — that's not realistic and shouldn't be the ask. Instead, propose scoped, deliverable-in-2-weeks mitigations: (a) add a post-hoc score adjustment/reweighting specifically targeting the identified university-tier disparity as a stopgap, even if imperfect, (b) add a disclosed human-review step for borderline/rejected candidates rather than fully automating rejection decisions at launch, reducing the tool's blast radius while the deeper fix is built, and (c) clearly document known limitations to the client rather than presenting the tool as bias-free. This gets something shippable on roughly the original timeline while meaningfully reducing real-world harm and legal exposure, rather than either a full delay or an unmitigated launch.",
+      "rubric": [
+        "2 pts: Correctly frames this as a legal/discrimination risk, not just a quality/accuracy issue — shows understanding of real-world stakes beyond model metrics",
+        "2 pts: Does not simply comply with 'ship it' NOR unilaterally refuse/go around the manager without discussion — proposes clear escalation/communication that keeps decision-makers informed",
+        "2 pts: Proposes a realistic, scoped path forward (partial mitigation, human-in-the-loop, disclosure) rather than either 'delay everything until perfect' or 'do nothing,' showing practical judgment under real time pressure",
+        "1 pt: Addresses client communication/transparency specifically, not just internal manager communication",
+        "1 pt: Professional, constructive tone — expresses disagreement/concern without being insubordinate or alarmist, appropriate for how a strong engineer would actually communicate this at work"
+      ],
+      "tags": [
+        "ethics",
+        "bias",
+        "escalation",
+        "scenario",
+        "behavioral",
+        "essay"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1641 @@
+{
+  "id": "exam-17",
+  "title": "Bài kiểm tra ôn tập AI thực chiến #17",
+  "description": "Đề thi mô phỏng bài kiểm tra đầu vào thực chiến, gồm 4 module: Toán ứng dụng, Python/NumPy/Pandas, AI & tư duy sản phẩm, và Logic/đạo đức. Đề tập trung vào các bẫy tư duy và tình huống phân hoá candidate giỏi/yếu, không chỉ kiểm tra ghi nhớ lý thuyết.",
+  "durationMinutes": 90,
+  "totalPoints": 100,
+  "disclaimer": "Đây là đề thi thử do AI biên soạn nhằm mục đích ôn luyện, không phải đề thi chính thức của bất kỳ tổ chức nào. Nội dung được thiết kế mô phỏng phong cách và độ khó của các bài đánh giá tuyển dụng AI Engineer thực tế.",
+  "questions": [
+    {
+      "id": "E17-A01",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cho L = (y − σ(wx+b))², với σ là hàm sigmoid. Đạo hàm ∂L/∂w (viết dưới dạng rút gọn, dùng σ(wx+b) như một biến trung gian) là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "-2(y - σ(wx+b)) · σ(wx+b) · (1 - σ(wx+b)) · x"
+        },
+        {
+          "key": "B",
+          "text": "2(y - σ(wx+b)) · x"
+        },
+        {
+          "key": "C",
+          "text": "-2(y - σ(wx+b)) · x"
+        },
+        {
+          "key": "D",
+          "text": "-2(y - σ(wx+b)) · σ(wx+b) · x"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Chain rule qua 2 lớp: d/dw[(y-σ)²] = -2(y-σ)·dσ/dw. Vì σ'(z) = σ(z)(1-σ(z)) và z=wx+b nên dz/dw=x, ta có dσ/dw = σ(1-σ)·x. Bẫy phổ biến: quên nhân σ'(z) (đáp án C), hoặc quên nhân x (đáp án D), hoặc quên dấu trừ ban đầu.",
+      "tags": ["calculus", "chain-rule", "gradient"]
+    },
+    {
+      "id": "E17-A02",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Với softmax output p và one-hot label y, đạo hàm của cross-entropy loss L = -Σy_i·log(p_i) theo logit z_i (input trước softmax) là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "∂L/∂z_i = p_i - y_i"
+        },
+        {
+          "key": "B",
+          "text": "∂L/∂z_i = -y_i/p_i"
+        },
+        {
+          "key": "C",
+          "text": "∂L/∂z_i = p_i(1-p_i)"
+        },
+        {
+          "key": "D",
+          "text": "∂L/∂z_i = y_i - p_i"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Đây là kết quả kinh điển: khi kết hợp softmax + cross-entropy, gradient theo logit rút gọn cực đẹp thành (p - y), không cần nhân đạo hàm softmax riêng. Đây là lý do frameworks luôn có hàm loss gộp 'softmax_cross_entropy' — vừa nhanh vừa ổn định số học. Đáp án B là công thức CE theo p (chưa qua chain rule với softmax), C là đạo hàm sigmoid (nhầm bài toán), D sai dấu.",
+      "tags": ["cross-entropy", "softmax", "deep-learning"]
+    },
+    {
+      "id": "E17-A03",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Hai vector A và B có cosine similarity = 0. Kết luận nào sau đây đúng?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A và B vuông góc nhau; không thể suy ra ||A - B|| nếu chưa biết ||A|| và ||B||"
+        },
+        {
+          "key": "B",
+          "text": "A và B vuông góc nhau; và ||A - B|| = 0"
+        },
+        {
+          "key": "C",
+          "text": "A và B ngược hướng nhau hoàn toàn"
+        },
+        {
+          "key": "D",
+          "text": "A và B bằng nhau về độ lớn"
+        }
+      ],
+      "answer": "A",
+      "explanation": "cos=0 chỉ nói về góc (vuông góc), không nói gì về độ lớn (norm) của từng vector. ||A-B||² = ||A||² + ||B||² - 2·A·B = ||A||² + ||B||² (vì A·B=0 khi vuông góc) — vẫn phụ thuộc ||A|| và ||B||. Bẫy kinh điển: nhầm cosine similarity (chỉ đo hướng) với khoảng cách Euclid (đo cả hướng lẫn độ lớn) — rất hay gặp khi so sánh embedding trong RAG/semantic search.",
+      "tags": ["vector", "cosine-similarity", "distance-metrics"]
+    },
+    {
+      "id": "E17-A04",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong Gradient Descent, nếu learning rate quá lớn, hiện tượng thường thấy trên loss curve là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "Loss giảm rất chậm nhưng ổn định"
+        },
+        {
+          "key": "B",
+          "text": "Loss dao động mạnh hoặc tăng dần theo thời gian (diverge), có thể vượt qua điểm cực tiểu liên tục"
+        },
+        {
+          "key": "C",
+          "text": "Loss giảm về 0 nhanh hơn bình thường mà không có tác dụng phụ"
+        },
+        {
+          "key": "D",
+          "text": "Loss giữ nguyên không đổi vì mô hình học quá nhanh"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Learning rate quá lớn khiến bước cập nhật w = w - lr·∇L 'nhảy' qua điểm cực tiểu, có thể dao động hoặc phân kỳ hẳn. Bẫy: nhầm 'lr lớn = học nhanh hơn tốt' — đây là lỗi tư duy phổ biến của người mới, trong khi lr nhỏ mới là nguyên nhân học chậm ổn định (đáp án A mới đúng cho lr nhỏ).",
+      "tags": ["gradient-descent", "optimization", "hyperparameter"]
+    },
+    {
+      "id": "E17-A05",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "P(spam | chứa từ 'free') và P('free' | spam) khác nhau về bản chất. Naive Bayes classifier tính trực tiếp cái nào từ dữ liệu training, và dùng Bayes' theorem để suy ra cái nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tính trực tiếp P(spam|free) từ dữ liệu; suy ra P(free|spam) qua Bayes"
+        },
+        {
+          "key": "B",
+          "text": "Tính trực tiếp P(free|spam) (tần suất từ 'free' trong email spam) từ dữ liệu; dùng Bayes' theorem để suy ra P(spam|free) — chính là cái mô hình cần dự đoán"
+        },
+        {
+          "key": "C",
+          "text": "Cả hai đều được tính trực tiếp và bằng nhau"
+        },
+        {
+          "key": "D",
+          "text": "Không thể tính được P(free|spam) từ dữ liệu training"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Đây là bản chất của Naive Bayes: ta dễ dàng đếm P(word|class) từ tập training (tần suất từ xuất hiện trong từng class), rồi dùng Bayes' theorem P(spam|free) = P(free|spam)·P(spam) / P(free) để suy ngược ra xác suất hậu nghiệm (posterior) — chính là thứ ta thực sự muốn dự đoán. Bẫy: nhầm chiều điều kiện, đây là lỗi rất phổ biến khi không phân biệt likelihood và posterior.",
+      "tags": ["bayes", "probability", "naive-bayes"]
+    },
+    {
+      "id": "E17-A06",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cho ma trận A kích thước (3,4) và B kích thước (4,2). Trong PyTorch/NumPy, phép nhân A @ B cho kết quả shape gì, và B @ A có thực hiện được không?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A@B có shape (3,2); B@A không thực hiện được vì shape không khớp (4,2)x(3,4)"
+        },
+        {
+          "key": "B",
+          "text": "A@B có shape (4,4); B@A có shape (3,3)"
+        },
+        {
+          "key": "C",
+          "text": "A@B có shape (3,2); B@A cũng có shape (3,2) vì phép nhân ma trận giao hoán"
+        },
+        {
+          "key": "D",
+          "text": "A@B không thực hiện được vì shape không khớp"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Nhân ma trận (m,n)@(n,p) → (m,p): (3,4)@(4,2)→(3,2). Chiều trong phải khớp (4=4). Nhân ngược B@A cần (4,2)@(3,4) — chiều trong 2≠3, không nhân được. Bẫy: giả định phép nhân ma trận giao hoán (AB=BA) — sai hầu như luôn luôn, chỉ đúng trong trường hợp đặc biệt (ma trận vuông cùng eigenvector, ví dụ ma trận đơn vị).",
+      "tags": ["linear-algebra", "matrix", "numpy"]
+    },
+    {
+      "id": "E17-A07",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong một lớp Linear layer của PyTorch với weight W shape (out_features, in_features), phép tính forward cho input X shape (batch_size, in_features) là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "output = X @ W + b, shape (batch_size, out_features)"
+        },
+        {
+          "key": "B",
+          "text": "output = X @ W.T + b, shape (batch_size, out_features)"
+        },
+        {
+          "key": "C",
+          "text": "output = W @ X + b, shape (out_features, batch_size)"
+        },
+        {
+          "key": "D",
+          "text": "output = W.T @ X.T + b, shape (in_features, batch_size)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "PyTorch lưu W dạng (out_features, in_features) nên cần transpose để nhân đúng chiều: (batch, in) @ (in, out) = (batch, out), tức X @ W.T. Bẫy: quên .T dẫn đến lỗi shape mismatch — lỗi runtime rất phổ biến khi tự viết layer từ đầu thay vì dùng nn.Linear có sẵn.",
+      "tags": ["linear-algebra", "pytorch", "matrix-shape"]
+    },
+    {
+      "id": "E17-A08",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "L1 norm và L2 norm của vector v = [3, -4] lần lượt là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "L1 = 7, L2 = 5"
+        },
+        {
+          "key": "B",
+          "text": "L1 = 5, L2 = 7"
+        },
+        {
+          "key": "C",
+          "text": "L1 = -1, L2 = 5"
+        },
+        {
+          "key": "D",
+          "text": "L1 = 7, L2 = 25"
+        }
+      ],
+      "answer": "A",
+      "explanation": "L1 = |3|+|-4| = 7. L2 = √(3²+(-4)²) = √25 = 5. Bẫy: quên lấy giá trị tuyệt đối trong L1 (dẫn đến đáp án C), hoặc quên căn bậc 2 trong L2 (dẫn đến đáp án D, đây thực chất là bình phương norm, hay gặp khi tính MSE bị nhầm với L2 norm thực sự).",
+      "tags": ["vector", "norm", "linear-algebra"]
+    },
+    {
+      "id": "E17-A09",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một hàm f(x,y) = x² + y² có gradient ∇f tại điểm (1, 2) là:",
+      "options": [
+        {
+          "key": "A",
+          "text": "[2, 4]"
+        },
+        {
+          "key": "B",
+          "text": "[1, 4]"
+        },
+        {
+          "key": "C",
+          "text": "[2, 2]"
+        },
+        {
+          "key": "D",
+          "text": "[5, 5]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "∇f = [∂f/∂x, ∂f/∂y] = [2x, 2y]. Tại (1,2): [2·1, 2·2] = [2, 4]. Bẫy: quên nhân hệ số 2 khi lấy đạo hàm riêng của x², hoặc nhầm gradient là giá trị hàm số (f(1,2)=5, đáp án D là bẫy đánh vào việc nhầm gradient với giá trị hàm).",
+      "tags": ["calculus", "gradient", "partial-derivative"]
+    },
+    {
+      "id": "E17-A10",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong bối cảnh huấn luyện mô hình với mini-batch, nếu batch size quá nhỏ (ví dụ =1, tức SGD thuần), đặc điểm nào sau đây là ĐÚNG?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gradient ước lượng chính xác hơn nhưng huấn luyện chậm hơn nhiều"
+        },
+        {
+          "key": "B",
+          "text": "Gradient có nhiễu (variance) cao hơn, cập nhật dao động mạnh hơn, nhưng mỗi bước tính toán nhanh và có thể giúp thoát local minima"
+        },
+        {
+          "key": "C",
+          "text": "Không ảnh hưởng gì đến quá trình hội tụ so với full-batch gradient descent"
+        },
+        {
+          "key": "D",
+          "text": "Luôn hội tụ nhanh hơn full-batch vì cập nhật nhiều lần hơn trong 1 epoch"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Batch size nhỏ → gradient ước lượng từ ít mẫu → variance cao → đường đi 'nhiễu' hơn, nhưng nhiễu này đôi khi có lợi (giúp thoát saddle point/local minima nông). Bẫy: đáp án D nghe hợp lý ('nhiều update hơn = nhanh hơn') nhưng bỏ qua việc mỗi update kém chính xác hơn, tổng thể không đảm bảo hội tụ nhanh hơn — đây là dạng câu hỏi test tư duy đánh đổi (tradeoff), không phải chỉ nhớ định nghĩa.",
+      "tags": ["gradient-descent", "batch-size", "optimization"]
+    },
+    {
+      "id": "E17-B01",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.array([1, 2, 3])\nb = a\nb[0] = 99\nprint(a)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1 2 3]"
+        },
+        {
+          "key": "B",
+          "text": "[99 2 3]"
+        },
+        {
+          "key": "C",
+          "text": "Lỗi vì không thể gán trực tiếp"
+        },
+        {
+          "key": "D",
+          "text": "[99 99 99]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "b = a không copy mảng, chỉ tạo thêm 1 reference trỏ đến cùng vùng nhớ. Sửa b cũng sửa a. Đây là bẫy view/reference kinh điển — muốn copy thật sự phải dùng b = a.copy().",
+      "tags": ["numpy", "reference-vs-copy"]
+    },
+    {
+      "id": "E17-B02",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport pandas as pd\ndf = pd.DataFrame({'a':[1,2,3]})\nslice_df = df[df['a'] > 1]\nslice_df['b'] = slice_df['a'] * 2\nprint(slice_df.shape)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "(2, 2) và không có cảnh báo gì"
+        },
+        {
+          "key": "B",
+          "text": "(2, 2) nhưng có thể phát sinh SettingWithCopyWarning"
+        },
+        {
+          "key": "C",
+          "text": "Lỗi KeyError"
+        },
+        {
+          "key": "D",
+          "text": "(3, 2)"
+        }
+      ],
+      "answer": "B",
+      "explanation": "slice_df là một view/copy không rõ ràng của df (boolean indexing). Gán cột mới trên nó dễ sinh SettingWithCopyWarning vì pandas không chắc bạn đang sửa view hay copy. Cách an toàn: dùng .copy() tường minh hoặc .loc[]. Đây là bẫy runtime rất hay gặp trong pipeline xử lý dữ liệu thực tế.",
+      "tags": ["pandas", "settingwithcopywarning"]
+    },
+    {
+      "id": "E17-B03",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.array([[1,2,3],[4,5,6]])\nb = np.array([1,0,1])\nprint(a * b)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "Lỗi vì shape không khớp"
+        },
+        {
+          "key": "B",
+          "text": "[[1 0 3] [4 0 6]]"
+        },
+        {
+          "key": "C",
+          "text": "[[1 2 3] [4 5 6]]"
+        },
+        {
+          "key": "D",
+          "text": "[5 5]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Broadcasting: shape (2,3) * (3,) → b được 'nhân bản' theo hàng để khớp (2,3). Kết quả nhân từng phần tử: hàng 1: [1*1,2*0,3*1]=[1,0,3]; hàng 2: [4*1,5*0,6*1]=[4,0,6]. Bẫy: nghĩ broadcasting luôn lỗi khi shape khác nhau — thực ra NumPy tự động mở rộng chiều cuối nếu tương thích.",
+      "tags": ["numpy", "broadcasting"]
+    },
+    {
+      "id": "E17-B04",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf = pd.DataFrame({'group':['a','a','b','b'], 'val':[1,2,3,4]})\nresult = df.groupby('group')['val'].mean()\nprint(result['a'])\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "1.5"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "1"
+        },
+        {
+          "key": "D",
+          "text": "Lỗi vì result là DataFrame không thể index bằng string"
+        }
+      ],
+      "answer": "A",
+      "explanation": "groupby('group')['val'].mean() trả về Series với index là group, index bằng string hoàn toàn hợp lệ. mean của nhóm 'a' = (1+2)/2 = 1.5. Bẫy: nhầm result là DataFrame (phải dùng .loc) trong khi thực chất là Series sau khi select 1 cột.",
+      "tags": ["pandas", "groupby"]
+    },
+    {
+      "id": "E17-B05",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf = pd.DataFrame({'a':[1,2,3]}, index=[10,20,30])\nprint(df.iloc[1])\nprint('---')\nprint(df.loc[1])\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cả hai đều in ra hàng có a=2"
+        },
+        {
+          "key": "B",
+          "text": "iloc[1] in ra hàng a=2; loc[1] báo lỗi KeyError vì không có index nhãn 1"
+        },
+        {
+          "key": "C",
+          "text": "iloc[1] báo lỗi; loc[1] in ra hàng a=2"
+        },
+        {
+          "key": "D",
+          "text": "Cả hai đều báo lỗi"
+        }
+      ],
+      "answer": "B",
+      "explanation": "iloc dùng vị trí số nguyên (0-based) → iloc[1] là hàng thứ 2 (a=2, index=20). loc dùng nhãn index thật → index chỉ có [10,20,30], không có nhãn '1' nên KeyError. Đây là bẫy loc/iloc kinh điển và cực kỳ hay gặp trong đề — phân biệt rõ vị trí vs nhãn.",
+      "tags": ["pandas", "loc-iloc"]
+    },
+    {
+      "id": "E17-B06",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.array([1, np.nan, 3])\nprint(a.mean())\nprint(np.nanmean(a))\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "nan\\n2.0"
+        },
+        {
+          "key": "B",
+          "text": "2.0\\n2.0"
+        },
+        {
+          "key": "C",
+          "text": "nan\\nnan"
+        },
+        {
+          "key": "D",
+          "text": "4.0\\n2.0"
+        }
+      ],
+      "answer": "A",
+      "explanation": "a.mean() lan truyền NaN — bất kỳ phép toán nào chứa NaN đều trả NaN. np.nanmean() bỏ qua NaN khi tính, cho (1+3)/2=2.0. Bẫy: quên rằng mean() thường KHÔNG tự loại NaN, phải chủ động dùng hàm nan-aware hoặc dropna trước.",
+      "tags": ["numpy", "nan-handling"]
+    },
+    {
+      "id": "E17-B07",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf = pd.DataFrame({'a':[1,2,None,4]})\nprint(df['a'].fillna(df['a'].mean()).tolist())\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1.0, 2.0, 2.33, 4.0]"
+        },
+        {
+          "key": "B",
+          "text": "[1.0, 2.0, 2.3333333333333335, 4.0]"
+        },
+        {
+          "key": "C",
+          "text": "[1.0, 2.0, 0.0, 4.0]"
+        },
+        {
+          "key": "D",
+          "text": "[1.0, 2.0, nan, 4.0]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "mean() bỏ qua NaN mặc định trong pandas (khác NumPy thường): (1+2+4)/3 = 2.333... Fillna thay NaN bằng giá trị này, không làm tròn. Bẫy: nhầm giữa NumPy mean (lan truyền NaN) và Pandas mean (tự bỏ qua NaN mặc định) — hành vi khác nhau giữa 2 thư viện là điểm hay bị hỏi.",
+      "tags": ["pandas", "missing-data", "fillna"]
+    },
+    {
+      "id": "E17-B08",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\na = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 2, 3]"
+        },
+        {
+          "key": "B",
+          "text": "[1, 2, 3, 4]"
+        },
+        {
+          "key": "C",
+          "text": "Lỗi"
+        },
+        {
+          "key": "D",
+          "text": "[4, 1, 2, 3]"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Tương tự bẫy reference ở NumPy: list Python cũng là mutable object, b=a chỉ là 2 tên trỏ cùng list. append trên b ảnh hưởng a. Muốn tách biệt phải dùng b = a.copy() hoặc b = a[:].",
+      "tags": ["python-basics", "mutable-reference"]
+    },
+    {
+      "id": "E17-B09",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.arange(6).reshape(2,3)\nprint(a[:, 1])\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1 4]"
+        },
+        {
+          "key": "B",
+          "text": "[3 4 5]"
+        },
+        {
+          "key": "C",
+          "text": "[1 2]"
+        },
+        {
+          "key": "D",
+          "text": "[0 1 2]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "a = [[0,1,2],[3,4,5]]. a[:,1] lấy cột index 1 của mọi hàng: [1, 4]. Bẫy: nhầm chiều — a[1,:] mới là hàng thứ 2 ([3,4,5]), còn a[:,1] là cột. Rất dễ nhầm khi đọc nhanh trong lúc thi.",
+      "tags": ["numpy", "indexing"]
+    },
+    {
+      "id": "E17-B10",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf = pd.DataFrame({'a':[1,2,3], 'b':[4,5,6]})\nprint(df.apply(lambda row: row['a'] + row['b'], axis=1).tolist())\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[5, 7, 9]"
+        },
+        {
+          "key": "B",
+          "text": "[6, 15]"
+        },
+        {
+          "key": "C",
+          "text": "Lỗi vì apply không nhận axis=1 trên DataFrame"
+        },
+        {
+          "key": "D",
+          "text": "[1, 2, 3, 4, 5, 6]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "axis=1 nghĩa là apply theo từng hàng (row-wise). Mỗi row có a,b tương ứng: (1+4, 2+5, 3+6) = (5,7,9). Bẫy: nhầm axis=1 là 'theo cột' — thực ra axis=1 là duyệt ngang qua các cột TRONG MỘT hàng, axis=0 (mặc định) mới là theo cột dọc xuống.",
+      "tags": ["pandas", "apply", "axis"]
+    },
+    {
+      "id": "E17-B11",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.array([3, 1, 2])\nprint(np.argsort(a))\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1 2 0]"
+        },
+        {
+          "key": "B",
+          "text": "[1 2 3]"
+        },
+        {
+          "key": "C",
+          "text": "[3 1 2]"
+        },
+        {
+          "key": "D",
+          "text": "[0 1 2]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "argsort trả về CHỈ SỐ sẽ sắp xếp mảng tăng dần, không phải giá trị đã sắp xếp. a=[3,1,2]: giá trị nhỏ nhất là 1 ở index 1, tiếp theo 2 ở index 2, cuối 3 ở index 0 → [1,2,0]. Bẫy: nhầm argsort với sort (trả giá trị) — rất hay gặp khi lấy top-k prediction trong ML.",
+      "tags": ["numpy", "argsort"]
+    },
+    {
+      "id": "E17-B12",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf = pd.DataFrame({'a':[1,2,3,4,5]})\nprint(df['a'][df['a'] % 2 == 0].sum())\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "6"
+        },
+        {
+          "key": "B",
+          "text": "9"
+        },
+        {
+          "key": "C",
+          "text": "15"
+        },
+        {
+          "key": "D",
+          "text": "2"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Boolean mask lọc số chẵn: [2, 4]. Sum = 6. Bẫy: cộng nhầm toàn bộ mảng (15) do đọc lướt bỏ qua điều kiện lọc, hoặc nhầm dấu % (modulo) với phép chia thường.",
+      "tags": ["pandas", "boolean-indexing"]
+    },
+    {
+      "id": "E17-B13",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nprint(np.concatenate([a, b]).shape)\nprint(np.stack([a, b]).shape)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "(6,)\\n(2, 3)"
+        },
+        {
+          "key": "B",
+          "text": "(2, 3)\\n(6,)"
+        },
+        {
+          "key": "C",
+          "text": "(6,)\\n(6,)"
+        },
+        {
+          "key": "D",
+          "text": "(2, 3)\\n(2, 3)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "concatenate nối các mảng thành 1 chiều dài hơn (không thêm chiều mới): (6,). stack tạo CHIỀU MỚI để xếp chồng: (2,3) — 2 mảng, mỗi mảng 3 phần tử. Bẫy: nhầm 2 hàm này — concatenate giữ nguyên số chiều, stack tăng thêm 1 chiều.",
+      "tags": ["numpy", "concatenate", "stack"]
+    },
+    {
+      "id": "E17-B14",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf = pd.DataFrame({'a':[1,2,3]})\ndf2 = df.copy()\ndf2['a'] = df2['a'] * 10\nprint(df['a'].tolist())\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 2, 3]"
+        },
+        {
+          "key": "B",
+          "text": "[10, 20, 30]"
+        },
+        {
+          "key": "C",
+          "text": "Lỗi"
+        },
+        {
+          "key": "D",
+          "text": "[1, 20, 3]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "copy() tạo bản sao độc lập hoàn toàn, sửa df2 không ảnh hưởng df gốc. Đây là hành vi ĐÚNG kỳ vọng (khác câu B01/B08 dùng '=' thuần không copy). Bẫy ngược: kiểm tra candidate có hiểu đúng khi nào copy() cần thiết và khi nào nó thực sự bảo vệ dữ liệu gốc.",
+      "tags": ["pandas", "copy"]
+    },
+    {
+      "id": "E17-B15",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.array([1, 2, 3, 4, 5])\nprint(a[a > 10])\nprint(len(a[a > 10]))\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[]\\n0"
+        },
+        {
+          "key": "B",
+          "text": "None\\n0"
+        },
+        {
+          "key": "C",
+          "text": "Lỗi IndexError"
+        },
+        {
+          "key": "D",
+          "text": "[]\\nLỗi"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Boolean mask không thỏa điều kiện nào trả về mảng rỗng, không phải lỗi hay None. len() của mảng rỗng = 0. Bẫy: giả định filter không có kết quả sẽ raise lỗi — NumPy/Pandas filtering luôn trả về container rỗng hợp lệ, không crash.",
+      "tags": ["numpy", "boolean-indexing", "edge-case"]
+    },
+    {
+      "id": "E17-B16",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf = pd.DataFrame({'a':[1,2,3], 'b':['x','y','z']})\nprint(df.dtypes['a'])\nprint(df['a'].astype(str).dtype)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "int64\\nobject"
+        },
+        {
+          "key": "B",
+          "text": "int64\\nstr"
+        },
+        {
+          "key": "C",
+          "text": "object\\nobject"
+        },
+        {
+          "key": "D",
+          "text": "int64\\nint64"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Cột số nguyên mặc định là int64. Sau astype(str), pandas lưu string dưới dtype 'object' (không có dtype 'str' riêng trong pandas — mọi kiểu string đều là object). Bẫy: kỳ vọng dtype trả về 'str' giống Python thuần, nhưng pandas dùng object cho mọi kiểu không phải số/bool/datetime.",
+      "tags": ["pandas", "dtype"]
+    },
+    {
+      "id": "E17-B17",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.array([1.0, 2.0, 3.0])\nb = np.array([1, 2, 3])\nprint(a is b)\nprint(np.array_equal(a, b))\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "False\\nTrue"
+        },
+        {
+          "key": "B",
+          "text": "True\\nTrue"
+        },
+        {
+          "key": "C",
+          "text": "False\\nFalse"
+        },
+        {
+          "key": "D",
+          "text": "True\\nFalse"
+        }
+      ],
+      "answer": "A",
+      "explanation": "'is' kiểm tra identity (cùng object trong bộ nhớ) — 2 mảng khác nhau nên False. array_equal so sánh GIÁ TRỊ (bỏ qua dtype float/int nếu giá trị bằng nhau) → True. Bẫy: nhầm 'is' với '==' hoặc array_equal — is không bao giờ nên dùng để so sánh giá trị.",
+      "tags": ["numpy", "is-vs-equal"]
+    },
+    {
+      "id": "E17-B18",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf = pd.DataFrame({'a':[1,2,3,4]})\nprint(df.iloc[1:3])\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hàng index 1 và 2 (giá trị a=2, a=3)"
+        },
+        {
+          "key": "B",
+          "text": "Hàng index 1, 2, và 3 (giá trị a=2, a=3, a=4)"
+        },
+        {
+          "key": "C",
+          "text": "Chỉ hàng index 1 (a=2)"
+        },
+        {
+          "key": "D",
+          "text": "Chỉ hàng index 3 (a=4)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "iloc dùng slicing kiểu Python thông thường: [1:3] lấy index 1 đến 2 (không bao gồm 3), giống list Python. Bẫy: nhầm với df.loc[1:3] — loc slicing theo NHÃN thì bao gồm cả điểm cuối (inclusive), trong khi iloc thì exclusive giống Python — đây là khác biệt cực kỳ hay gây nhầm.",
+      "tags": ["pandas", "iloc", "slicing"]
+    },
+    {
+      "id": "E17-B19",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\nimport numpy as np\na = np.array([1, 2, 3])\nb = a.astype(float)\nb[0] = 99.5\nprint(a)\nprint(a.dtype)\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1 2 3]\\nint64"
+        },
+        {
+          "key": "B",
+          "text": "[99 2 3]\\nint64"
+        },
+        {
+          "key": "C",
+          "text": "[99.5 2. 3.]\\nfloat64"
+        },
+        {
+          "key": "D",
+          "text": "[1 2 3]\\nfloat64"
+        }
+      ],
+      "answer": "A",
+      "explanation": "astype() luôn trả về mảng MỚI (copy), khác với gán '=' hay reshape (thường trả view). Sửa b không ảnh hưởng a — a giữ nguyên giá trị và dtype gốc int64. Bẫy: nhầm astype cũng là view như một số phép biến đổi shape khác (reshape, ravel có thể trả view).",
+      "tags": ["numpy", "astype", "copy-vs-view"]
+    },
+    {
+      "id": "E17-B20",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Output của đoạn code sau là gì?\n```python\ndf1 = pd.DataFrame({'id':[1,2,3], 'val':['a','b','c']})\ndf2 = pd.DataFrame({'id':[2,3,4], 'score':[10,20,30]})\nmerged = pd.merge(df1, df2, on='id', how='inner')\nprint(len(merged))\n```",
+      "options": [
+        {
+          "key": "A",
+          "text": "2"
+        },
+        {
+          "key": "B",
+          "text": "3"
+        },
+        {
+          "key": "C",
+          "text": "4"
+        },
+        {
+          "key": "D",
+          "text": "0"
+        }
+      ],
+      "answer": "A",
+      "explanation": "inner join chỉ giữ id xuất hiện ở CẢ HAI bảng. df1 có id=[1,2,3], df2 có id=[2,3,4] → giao nhau là {2,3} → 2 hàng. Bẫy: nhầm inner với outer/left join, hoặc quên rằng inner loại bỏ hàng không khớp thay vì điền NaN.",
+      "tags": ["pandas", "merge", "join"]
+    },
+    {
+      "id": "E17-B21",
+      "module": "B",
+      "type": "code",
+      "points": 5.5,
+      "prompt": "Viết hàm Python xử lý missing data và chuẩn hóa Min-Max cho một DataFrame theo yêu cầu sau:\n\n```python\nimport pandas as pd\nimport numpy as np\n\ndef preprocess(df: pd.DataFrame, numeric_cols: list) -> pd.DataFrame:\n    \"\"\"\n    - Với mỗi cột trong numeric_cols:\n      1. Điền giá trị thiếu (NaN) bằng median của CHÍNH cột đó.\n      2. Sau khi điền xong, chuẩn hóa Min-Max về khoảng [0, 1]: \n         x_norm = (x - min) / (max - min)\n      3. Nếu max == min (cột hằng số), gán toàn bộ cột về 0.0 để tránh chia cho 0.\n    - Trả về DataFrame mới (không sửa df gốc).\n    \"\"\"\n    pass\n```\n\nViết đầy đủ phần thân hàm.",
+      "modelAnswer": "def preprocess(df: pd.DataFrame, numeric_cols: list) -> pd.DataFrame:\n    result = df.copy()\n    for col in numeric_cols:\n        median_val = result[col].median()\n        result[col] = result[col].fillna(median_val)\n        col_min = result[col].min()\n        col_max = result[col].max()\n        if col_max == col_min:\n            result[col] = 0.0\n        else:\n            result[col] = (result[col] - col_min) / (col_max - col_min)\n    return result",
+      "rubric": [
+        "Dùng df.copy() để không sửa DataFrame gốc (bug phổ biến: sửa trực tiếp df truyền vào)",
+        "fillna dùng median của đúng cột đang xét (không dùng mean hoặc median của cả DataFrame)",
+        "Áp dụng công thức Min-Max chính xác: (x-min)/(max-min)",
+        "Xử lý edge case max==min để tránh chia cho 0 (nhiều candidate bỏ sót)",
+        "Code chạy được, không lỗi cú pháp, xử lý đúng với nhiều cột trong numeric_cols"
+      ],
+      "tags": ["pandas", "missing-data", "min-max-normalization", "code"]
+    },
+    {
+      "id": "E17-B22",
+      "module": "B",
+      "type": "code",
+      "points": 5.5,
+      "prompt": "Viết hàm Python tính khoảng cách Euclidean giữa MỘT điểm truy vấn (query point) và TẤT CẢ các hàng trong một ma trận dữ liệu, sử dụng NumPy vectorization (không dùng vòng lặp for qua từng hàng).\n\n```python\nimport numpy as np\n\ndef euclidean_distances(query: np.ndarray, data: np.ndarray) -> np.ndarray:\n    \"\"\"\n    query: shape (n_features,)\n    data: shape (n_samples, n_features)\n    return: shape (n_samples,) - khoảng cách Euclid từ query đến từng hàng của data\n    \n    Yêu cầu: KHÔNG dùng vòng lặp Python (for) để duyệt qua từng hàng.\n    \"\"\"\n    pass\n```\n\nViết đầy đủ phần thân hàm, sau đó cho biết độ phức tạp thời gian là O(?) theo n_samples và n_features.",
+      "modelAnswer": "def euclidean_distances(query: np.ndarray, data: np.ndarray) -> np.ndarray:\n    diff = data - query  # broadcasting: (n_samples, n_features) - (n_features,) -> (n_samples, n_features)\n    squared_diff = diff ** 2\n    sum_squared = np.sum(squared_diff, axis=1)  # shape (n_samples,)\n    return np.sqrt(sum_squared)\n\n# Độ phức tạp: O(n_samples * n_features) - phải duyệt qua mọi phần tử của ma trận đúng 1 lần,\n# nhưng thực thi vectorized (C-level loop trong NumPy) nên nhanh hơn nhiều so với for loop thuần Python.",
+      "rubric": [
+        "Sử dụng broadcasting đúng: data - query hoạt động vì NumPy tự mở rộng query theo n_samples",
+        "Bình phương, sum theo đúng axis=1 (theo hàng, để mỗi sample cho ra 1 giá trị)",
+        "Lấy căn bậc 2 (sqrt) ở bước cuối — bẫy phổ biến: quên sqrt, trả về squared distance",
+        "Không dùng vòng lặp for tường minh (đáp ứng yêu cầu vectorization)",
+        "Trả lời đúng độ phức tạp O(n_samples × n_features) và giải thích được lý do vectorization nhanh hơn dù cùng độ phức tạp Big-O"
+      ],
+      "tags": ["numpy", "vectorization", "euclidean-distance", "code"]
+    },
+    {
+      "id": "E17-C01",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong CNN, tác dụng chính của pooling layer (ví dụ Max Pooling) là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tăng số lượng tham số để mô hình học được nhiều đặc trưng hơn"
+        },
+        {
+          "key": "B",
+          "text": "Giảm kích thước không gian (downsampling), giảm tham số và tăng tính bất biến với dịch chuyển nhỏ (translation invariance)"
+        },
+        {
+          "key": "C",
+          "text": "Thay thế hoàn toàn cho activation function"
+        },
+        {
+          "key": "D",
+          "text": "Chỉ dùng để tăng tốc độ huấn luyện, không ảnh hưởng đến khả năng biểu diễn"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Pooling không có tham số học được, mục đích là giảm chiều dữ liệu (giảm compute ở layer sau) và giúp mô hình ít nhạy cảm với dịch chuyển nhỏ của đối tượng trong ảnh. Bẫy: nhầm pooling có trainable weights giống conv layer.",
+      "tags": ["cnn", "pooling"]
+    },
+    {
+      "id": "E17-C02",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Sự khác biệt cốt lõi giữa CNN và GNN (Graph Neural Network) về cách xử lý dữ liệu là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "CNN hoạt động trên lưới (grid) có cấu trúc cố định như ảnh; GNN hoạt động trên đồ thị với số lượng neighbor không cố định, dùng cơ chế message passing/aggregation"
+        },
+        {
+          "key": "B",
+          "text": "GNN chỉ là một biến thể của CNN với kernel lớn hơn"
+        },
+        {
+          "key": "C",
+          "text": "CNN không thể dùng cho dữ liệu có cấu trúc, chỉ GNN mới xử lý được"
+        },
+        {
+          "key": "D",
+          "text": "Không có khác biệt, hai kiến trúc tương đương nhau về mặt toán học"
+        }
+      ],
+      "answer": "A",
+      "explanation": "CNN giả định dữ liệu có cấu trúc lưới đều (mỗi pixel có đúng 8 neighbor cố định); GNN xử lý đồ thị bất quy tắc (mỗi node có số neighbor khác nhau), dùng aggregation (sum/mean/attention) để tổng hợp thông tin từ neighbor — đây là khác biệt kiến trúc nền tảng, không phải chỉ là 'CNN với kernel khác'.",
+      "tags": ["gnn", "cnn", "architecture"]
+    },
+    {
+      "id": "E17-C03",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Vanishing gradient trong mạng RNN/deep network sâu xảy ra chủ yếu do đâu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Learning rate quá cao"
+        },
+        {
+          "key": "B",
+          "text": "Nhân liên tiếp nhiều đạo hàm có giá trị nhỏ hơn 1 (ví dụ đạo hàm sigmoid/tanh) qua nhiều layer/timestep, khiến gradient tiến về 0 khi lan truyền ngược"
+        },
+        {
+          "key": "C",
+          "text": "Batch size quá nhỏ"
+        },
+        {
+          "key": "D",
+          "text": "Dữ liệu training không đủ lớn"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Backprop qua nhiều layer là tích của nhiều đạo hàm cục bộ (chain rule). Nếu mỗi đạo hàm <1 (như sigmoid có đạo hàm max=0.25), tích của nhiều số <1 tiến nhanh về 0. Đây là lý do ReLU, residual connection, LSTM/GRU ra đời — bẫy: nhầm nguyên nhân là do hyperparameter thay vì bản chất toán học của chain rule.",
+      "tags": ["vanishing-gradient", "backpropagation", "rnn"]
+    },
+    {
+      "id": "E17-C04",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Khi nào nên dùng Cross-Entropy Loss thay vì MSE (Mean Squared Error) cho bài toán phân loại?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MSE luôn tốt hơn Cross-Entropy trong mọi trường hợp phân loại"
+        },
+        {
+          "key": "B",
+          "text": "Cross-Entropy phù hợp hơn vì gradient của nó không bị 'bão hòa' (saturate) khi output qua sigmoid/softmax sai nhiều, giúp học nhanh hơn MSE trong bài toán phân loại xác suất"
+        },
+        {
+          "key": "C",
+          "text": "Không có khác biệt thực tế giữa hai hàm loss này"
+        },
+        {
+          "key": "D",
+          "text": "MSE chỉ dùng được cho hồi quy tuyến tính, không bao giờ áp dụng được cho classification"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Khi kết hợp sigmoid/softmax với MSE, gradient có thể rất nhỏ khi prediction sai nhiều (do đạo hàm sigmoid gần 0 ở vùng bão hòa) → học chậm. Cross-Entropy tránh vấn đề này, gradient tỷ lệ trực tiếp với sai số (như đã thấy ở câu A02: p-y). Bẫy: D quá tuyệt đối — MSE vẫn dùng được cho classification nhưng không tối ưu.",
+      "tags": ["loss-function", "cross-entropy", "mse"]
+    },
+    {
+      "id": "E17-C05",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Batch Normalization giúp ích cho việc huấn luyện deep network chủ yếu vì lý do nào?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chuẩn hóa activation ở mỗi layer về phân phối ổn định hơn (mean~0, var~1), giảm 'internal covariate shift', cho phép dùng learning rate cao hơn và huấn luyện ổn định hơn"
+        },
+        {
+          "key": "B",
+          "text": "Tự động chọn learning rate tối ưu cho mô hình"
+        },
+        {
+          "key": "C",
+          "text": "Thay thế hoàn toàn Dropout để chống overfitting"
+        },
+        {
+          "key": "D",
+          "text": "Chỉ có tác dụng trong giai đoạn inference, không ảnh hưởng training"
+        }
+      ],
+      "answer": "A",
+      "explanation": "BatchNorm chuẩn hóa activation theo từng batch, giúp phân phối input của mỗi layer ổn định hơn qua các bước huấn luyện, giảm hiện tượng shift phân phối, giúp training nhanh và ổn định hơn. Bẫy: BatchNorm KHÔNG tự chọn learning rate (A đúng phần khác), và nó chủ yếu tác động ở training, có hành vi khác ở inference (dùng running mean/var đã lưu).",
+      "tags": ["batch-normalization", "deep-learning"]
+    },
+    {
+      "id": "E17-C06",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong RAG (Retrieval-Augmented Generation), lý do chính khiến hệ thống vẫn có thể 'ảo giác' (hallucination) dù đã có bước retrieval là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RAG hoàn toàn loại bỏ khả năng ảo giác vì luôn có context thật"
+        },
+        {
+          "key": "B",
+          "text": "LLM có thể bỏ qua/không tuân theo context được retrieve (do prompt engineering yếu, context không đủ liên quan, hoặc model tự tin dùng parametric knowledge thay vì context), hoặc bước retrieval trả về tài liệu không chính xác/không đủ"
+        },
+        {
+          "key": "C",
+          "text": "Ảo giác chỉ xảy ra khi không dùng RAG"
+        },
+        {
+          "key": "D",
+          "text": "Vì retrieval luôn trả về đúng 100% tài liệu liên quan nên vấn đề chỉ nằm ở generation"
+        }
+      ],
+      "answer": "B",
+      "explanation": "RAG giảm nhưng không loại bỏ hoàn toàn ảo giác. Hai nguồn lỗi: (1) retrieval fail — trả tài liệu sai/thiếu liên quan; (2) generation fail — model vẫn có thể 'bịa' dù có context đúng, đặc biệt khi context mơ hồ hoặc model ưu tiên parametric knowledge. Đây là kiến thức nền quan trọng cho câu tự luận thiết kế hệ thống chống ảo giác phía dưới.",
+      "tags": ["rag", "hallucination", "llm"]
+    },
+    {
+      "id": "E17-C07",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Overfitting thể hiện rõ nhất qua dấu hiệu nào khi theo dõi training/validation loss?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cả training loss và validation loss đều giảm đều theo epoch"
+        },
+        {
+          "key": "B",
+          "text": "Training loss tiếp tục giảm nhưng validation loss bắt đầu tăng trở lại (gap ngày càng lớn giữa 2 đường)"
+        },
+        {
+          "key": "C",
+          "text": "Training loss tăng còn validation loss giảm"
+        },
+        {
+          "key": "D",
+          "text": "Cả hai đều tăng đồng thời"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Dấu hiệu kinh điển của overfitting: mô hình học thuộc training set (loss giảm) nhưng mất khả năng tổng quát hóa (validation loss tăng). Đây là cơ sở cho early stopping — dừng training khi validation loss bắt đầu tăng dù training loss vẫn giảm.",
+      "tags": ["overfitting", "training-validation"]
+    },
+    {
+      "id": "E17-C08",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Attention mechanism trong Transformer giải quyết hạn chế nào của RNN truyền thống?",
+      "options": [
+        {
+          "key": "A",
+          "text": "RNN xử lý tuần tự (sequential) nên không song song hóa được và khó nắm bắt phụ thuộc xa (long-range dependency) do thông tin phải truyền qua nhiều timestep; Attention cho phép mỗi vị trí 'nhìn' trực tiếp mọi vị trí khác, song song hóa được và bắt dependency xa tốt hơn"
+        },
+        {
+          "key": "B",
+          "text": "RNN không thể xử lý dữ liệu dạng chuỗi, chỉ Transformer mới làm được"
+        },
+        {
+          "key": "C",
+          "text": "Attention chỉ giúp giảm số tham số của mô hình"
+        },
+        {
+          "key": "D",
+          "text": "RNN và Transformer có độ phức tạp tính toán giống hệt nhau"
+        }
+      ],
+      "answer": "A",
+      "explanation": "RNN xử lý từng timestep tuần tự → không song song hóa training được, và thông tin từ token đầu chuỗi bị 'pha loãng' qua nhiều bước khi đến token cuối (long-range dependency yếu). Self-attention tính trực tiếp mối quan hệ giữa mọi cặp vị trí trong 1 bước, song song hóa hoàn toàn trên GPU. Đây là lý do Transformer thay thế RNN trong hầu hết ứng dụng NLP hiện đại.",
+      "tags": ["transformer", "attention", "rnn"]
+    },
+    {
+      "id": "E17-C09",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong bài toán phân loại mất cân bằng (imbalanced classification, ví dụ fraud detection với 99% negative), metric nào KHÔNG nên dùng làm tiêu chí đánh giá chính?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accuracy — vì mô hình 'ngu' luôn dự đoán negative vẫn đạt accuracy 99%"
+        },
+        {
+          "key": "B",
+          "text": "F1-score"
+        },
+        {
+          "key": "C",
+          "text": "Precision-Recall AUC"
+        },
+        {
+          "key": "D",
+          "text": "Recall"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Accuracy bị 'lừa' bởi class imbalance: một mô hình luôn predict class đa số vẫn đạt accuracy cao mà không học được gì. F1/Precision/Recall/PR-AUC nhạy với minority class hơn, phù hợp hơn cho bài toán như fraud/spam detection. Đây là kiến thức nền cực kỳ hay bị hỏi vì liên quan trực tiếp business metrics thực tế.",
+      "tags": ["evaluation-metrics", "imbalanced-data"]
+    },
+    {
+      "id": "E17-C10",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Dropout hoạt động như thế nào trong quá trình training, và có được áp dụng trong inference không?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ngẫu nhiên 'tắt' (zero out) một tỷ lệ neuron ở mỗi forward pass trong training để chống overfitting; ở inference, dropout bị tắt (dùng toàn bộ neuron, thường có scale lại weight)"
+        },
+        {
+          "key": "B",
+          "text": "Dropout được áp dụng cả training và inference giống hệt nhau"
+        },
+        {
+          "key": "C",
+          "text": "Dropout chỉ hoạt động ở layer cuối cùng của mạng"
+        },
+        {
+          "key": "D",
+          "text": "Dropout xóa vĩnh viễn các neuron bị tắt khỏi kiến trúc mô hình"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Dropout ngẫu nhiên loại bỏ neuron mỗi lần forward (training) để ép mạng không phụ thuộc quá mức vào 1 tập neuron cụ thể, giảm overfitting. Ở inference phải TẮT dropout (dùng full network) để có kết quả dự đoán ổn định/deterministic — đây là bẫy code phổ biến: quên gọi model.eval() trong PyTorch khiến dropout vẫn active lúc inference.",
+      "tags": ["dropout", "regularization", "training-vs-inference"]
+    },
+    {
+      "id": "E17-C11",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Fine-tuning một pretrained model (ví dụ BERT) khác Transfer Learning từ đầu (train from scratch) chủ yếu ở điểm nào, và khi nào nên đóng băng (freeze) một phần layer?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Fine-tuning tận dụng weight đã học từ tập dữ liệu lớn trước đó, chỉ cần điều chỉnh nhẹ cho task mới; nên freeze các layer đầu (học đặc trưng tổng quát) khi dữ liệu task mới nhỏ, để tránh overfitting và tiết kiệm compute"
+        },
+        {
+          "key": "B",
+          "text": "Fine-tuning luôn phải train lại toàn bộ tham số từ đầu giống train from scratch"
+        },
+        {
+          "key": "C",
+          "text": "Không có sự khác biệt nào giữa hai cách tiếp cận"
+        },
+        {
+          "key": "D",
+          "text": "Nên luôn luôn freeze toàn bộ mô hình pretrained, không bao giờ update tham số nào"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Fine-tuning khởi tạo từ weight đã học (không random), giúp hội tụ nhanh hơn với ít dữ liệu hơn. Freeze layer đầu (thường học đặc trưng general như edge/texture trong CV, hoặc syntax cơ bản trong NLP) khi data nhỏ giúp tránh catastrophic forgetting và overfitting — đây là quyết định thiết kế thực tế hay xuất hiện trong câu hỏi kiến trúc.",
+      "tags": ["transfer-learning", "fine-tuning", "freeze-layers"]
+    },
+    {
+      "id": "E17-C12",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong thiết kế hệ thống embedding cho semantic search, yếu tố nào ảnh hưởng TRỰC TIẾP nhất đến chất lượng kết quả retrieval (ngoài chất lượng embedding model)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Chiến lược chunking (chia nhỏ tài liệu) — chunk quá lớn làm loãng thông tin liên quan, chunk quá nhỏ mất ngữ cảnh; kích thước và overlap cần cân bằng theo đặc thù nội dung"
+        },
+        {
+          "key": "B",
+          "text": "Chỉ cần embedding model tốt là đủ, cách chia tài liệu không quan trọng"
+        },
+        {
+          "key": "C",
+          "text": "Số lượng GPU dùng để serving"
+        },
+        {
+          "key": "D",
+          "text": "Ngôn ngữ lập trình dùng để implement retrieval pipeline"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Chunking strategy ảnh hưởng trực tiếp đến độ liên quan (relevance) của kết quả retrieval — đây là 1 trong những quyết định thiết kế quan trọng nhất trong RAG pipeline thực tế, thường bị đánh giá thấp so với việc chọn embedding model. Liên hệ trực tiếp tới câu tự luận thiết kế hệ thống RAG phía dưới.",
+      "tags": ["rag", "chunking", "embedding", "semantic-search"]
+    },
+    {
+      "id": "E17-C13",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong thiết kế mô hình cho bài toán regression, Mean Absolute Error (MAE) và Mean Squared Error (MSE) khác nhau như thế nào về độ nhạy với outlier?",
+      "options": [
+        {
+          "key": "A",
+          "text": "MSE nhạy cảm hơn nhiều với outlier (vì bình phương sai số), MAE ít nhạy hơn (sai số tuyến tính); chọn MAE khi dữ liệu có nhiều outlier không muốn mô hình bị 'kéo lệch' bởi chúng"
+        },
+        {
+          "key": "B",
+          "text": "MAE và MSE có độ nhạy với outlier hoàn toàn giống nhau"
+        },
+        {
+          "key": "C",
+          "text": "MAE nhạy cảm hơn MSE với outlier"
+        },
+        {
+          "key": "D",
+          "text": "Cả hai đều không bị ảnh hưởng bởi outlier"
+        }
+      ],
+      "answer": "A",
+      "explanation": "MSE bình phương sai số → outlier (sai số lớn) bị khuếch đại mạnh, ảnh hưởng lớn đến gradient. MAE lấy trị tuyệt đối, sai số lớn không bị khuếch đại thêm → robust hơn với outlier. Đây là quyết định thiết kế loss function thực tế dựa trên đặc điểm dữ liệu, hay được hỏi dưới dạng tình huống business.",
+      "tags": ["loss-function", "mae-mse", "outlier"]
+    },
+    {
+      "id": "E17-C14",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Khi đánh giá chất lượng một mô hình clustering (ví dụ K-Means) trên dữ liệu KHÔNG có nhãn (unlabeled), metric nào phù hợp?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Accuracy, vì luôn có thể so sánh với nhãn thật"
+        },
+        {
+          "key": "B",
+          "text": "Silhouette Score (đo độ 'gắn kết trong cụm' vs 'tách biệt giữa các cụm'), hoặc Inertia/Within-cluster sum of squares — các metric nội tại không cần nhãn"
+        },
+        {
+          "key": "C",
+          "text": "F1-score, vì đây là metric chuẩn cho mọi bài toán ML"
+        },
+        {
+          "key": "D",
+          "text": "Không thể đánh giá được clustering nếu không có nhãn"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Với dữ liệu không nhãn, phải dùng metric nội tại (internal validation) không cần ground truth: Silhouette Score đo mức độ điểm trong cùng cluster gần nhau và xa cluster khác; Inertia đo tổng khoảng cách trong cụm. Accuracy/F1 cần nhãn thật nên không áp dụng được — đây là kiến thức nền trực tiếp cho câu essay 'đo hiệu quả model với dữ liệu không nhãn' phía dưới.",
+      "tags": ["clustering", "evaluation-metrics", "unsupervised-learning"]
+    },
+    {
+      "id": "E17-C15",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong CNN, tác dụng của residual connection (skip connection, như trong ResNet) là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cho phép gradient 'đi tắt' qua các layer, giảm vanishing gradient khi mạng rất sâu, giúp huấn luyện mạng hàng trăm layer khả thi"
+        },
+        {
+          "key": "B",
+          "text": "Chỉ giúp giảm số lượng tham số của mô hình"
+        },
+        {
+          "key": "C",
+          "text": "Thay thế hoàn toàn convolution layer"
+        },
+        {
+          "key": "D",
+          "text": "Chỉ có tác dụng ở giai đoạn inference, không ảnh hưởng training"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Residual connection cộng trực tiếp input vào output của một block (x + F(x)), tạo đường 'tắt' cho gradient lan truyền ngược không bị suy giảm qua nhiều layer — giải quyết trực tiếp vanishing gradient (liên hệ câu C03), cho phép ResNet đạt hàng trăm layer mà vẫn train được hiệu quả.",
+      "tags": ["resnet", "residual-connection", "cnn"]
+    },
+    {
+      "id": "E17-C16",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "L1 regularization (Lasso) và L2 regularization (Ridge) khác nhau chủ yếu ở điểm nào về tác động lên trọng số mô hình?",
+      "options": [
+        {
+          "key": "A",
+          "text": "L1 có xu hướng đẩy một số trọng số về CHÍNH XÁC 0 (tạo sparse model, hữu ích cho feature selection); L2 làm trọng số nhỏ dần đều nhưng hiếm khi về đúng 0"
+        },
+        {
+          "key": "B",
+          "text": "L1 và L2 có tác động hoàn toàn giống nhau lên trọng số"
+        },
+        {
+          "key": "C",
+          "text": "L2 tạo sparse model còn L1 thì không"
+        },
+        {
+          "key": "D",
+          "text": "Cả hai đều không ảnh hưởng đến giá trị trọng số, chỉ ảnh hưởng tốc độ training"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Về mặt hình học, L1 penalty (|w|) có góc nhọn tại 0 khiến nghiệm tối ưu dễ rơi đúng vào 0 (sparse), trong khi L2 penalty (w²) mượt nên trọng số chỉ nhỏ dần chứ hiếm khi = 0 hẳn. L1 hay dùng khi muốn tự động loại bỏ feature không quan trọng.",
+      "tags": ["regularization", "l1-l2", "sparse-model"]
+    },
+    {
+      "id": "E17-C17",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong hệ thống production ML, 'data drift' (model drift) là gì và vì sao cần giám sát?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hiện tượng phân phối dữ liệu thực tế (production) dần khác với phân phối dữ liệu training, khiến hiệu năng mô hình suy giảm theo thời gian dù code không đổi; cần giám sát để biết khi nào cần retrain"
+        },
+        {
+          "key": "B",
+          "text": "Lỗi xảy ra khi training data bị mất trong quá trình lưu trữ"
+        },
+        {
+          "key": "C",
+          "text": "Hiện tượng chỉ xảy ra với mô hình deep learning, không xảy ra với mô hình cổ điển"
+        },
+        {
+          "key": "D",
+          "text": "Là tên gọi khác của overfitting"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Data drift xảy ra khi hành vi/đặc điểm dữ liệu thế giới thực thay đổi theo thời gian (ví dụ hành vi mua sắm thay đổi theo mùa, xu hướng ngôn ngữ thay đổi) khiến mô hình được train trên dữ liệu cũ dần kém chính xác. Đây là vấn đề MLOps thực tế, thường liên hệ tới câu hỏi thiết kế hệ thống monitoring.",
+      "tags": ["mlops", "data-drift", "production-ml"]
+    },
+    {
+      "id": "E17-C18",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Temperature trong sampling của LLM (khi generate text) ảnh hưởng thế nào đến output?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Temperature thấp (gần 0) làm phân phối xác suất token 'sắc nét' hơn → output ổn định/deterministic hơn (gần giống greedy); temperature cao làm phân phối 'phẳng' hơn → output đa dạng/sáng tạo hơn nhưng dễ kém mạch lạc"
+        },
+        {
+          "key": "B",
+          "text": "Temperature chỉ ảnh hưởng tốc độ inference, không ảnh hưởng nội dung output"
+        },
+        {
+          "key": "C",
+          "text": "Temperature cao luôn cho output chính xác hơn về mặt factual"
+        },
+        {
+          "key": "D",
+          "text": "Temperature là tham số cố định, không thể điều chỉnh khi gọi API"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Temperature chia logit trước softmax: T thấp → phân phối tập trung vào token có xác suất cao nhất (ổn định, ít sáng tạo); T cao → phân phối phẳng hơn, tăng khả năng chọn token ít khả năng hơn (đa dạng nhưng rủi ro ảo giác/lan man cao hơn). Đây là tham số thiết kế quan trọng khi build sản phẩm LLM cần cân bằng độ chính xác vs sáng tạo.",
+      "tags": ["llm", "temperature", "sampling"]
+    },
+    {
+      "id": "E17-C19",
+      "module": "C",
+      "type": "essay",
+      "points": 9.0,
+      "prompt": "Công ty bảo hiểm muốn xây dựng một hệ thống hỏi-đáp (Q&A chatbot) dựa trên khoảng 1.000 trang tài liệu nội bộ về chính sách bảo hiểm (điều khoản, quy trình bồi thường, biểu phí...). Yêu cầu nghiệp vụ:\n\n1. Câu trả lời PHẢI bám sát tài liệu gốc, không được 'bịa' thông tin (đặc biệt các con số về mức phí, điều kiện bồi thường) — sai sót ở đây có thể dẫn đến rủi ro pháp lý.\n2. Ngân sách hạn chế: không thể fine-tune một LLM riêng từ đầu.\n3. Cần triển khai trong 4-6 tuần.\n4. Câu trả lời phải trích dẫn được nguồn (trang/điều khoản nào trong tài liệu).\n\nHãy trình bày:\na) Kiến trúc hệ thống (MVP) bạn sẽ chọn và vì sao.\nb) Các biện pháp cụ thể để giảm thiểu hallucination.\nc) Ước tính về chi phí/thời gian ở mức khái quát (loại tài nguyên cần dùng, không cần số liệu chính xác tuyệt đối).\nd) Cách đánh giá (evaluation) hệ thống trước khi go-live.",
+      "modelAnswer": "a) Kiến trúc MVP: RAG (Retrieval-Augmented Generation) là lựa chọn phù hợp nhất thay vì fine-tuning — vì (1) ngân sách hạn chế, fine-tune tốn compute và dữ liệu training lớn; (2) RAG cho phép trích dẫn nguồn dễ dàng (trả về chunk gốc kèm câu trả lời); (3) khi tài liệu chính sách thay đổi, chỉ cần update vector store, không cần train lại model. Pipeline: Document ingestion (parse 1000 trang, OCR nếu là scan) → Chunking theo cấu trúc điều khoản (không cắt giữa câu, giữ metadata điều/khoản/trang) → Embedding (dùng model embedding có sẵn, không cần train riêng) → Vector DB (FAISS/pgvector/Milvus) → Retrieval (top-k chunks liên quan nhất) → LLM (dùng API có sẵn như Claude/GPT qua API, không cần tự host) sinh câu trả lời CHỈ dựa trên context retrieved, kèm citation.\n\nb) Giảm hallucination: (1) Prompt engineering nghiêm ngặt — yêu cầu model CHỈ trả lời dựa trên context, nếu không tìm thấy thông tin phải nói 'không có trong tài liệu' thay vì đoán; (2) Structured output bắt buộc kèm citation (trang/điều khoản) cho mỗi claim, giúp con người verify nhanh; (3) Temperature thấp (gần 0) để giảm tính 'sáng tạo' không cần thiết; (4) Với các con số nhạy cảm (mức phí, %...), có thể thêm bước post-processing kiểm tra số liệu trong câu trả lời có khớp với con số trong chunk gốc không (regex/rule-based double-check); (5) Retrieval quality cao là điều kiện tiên quyết — nếu retrieval sai, generation dù tốt vẫn sai, nên đầu tư chunking chất lượng và có thể dùng re-ranking sau retrieval ban đầu; (6) Human-in-the-loop review cho một tỷ lệ mẫu output trước go-live.\n\nc) Ước tính tài nguyên: Chi phí chủ yếu là (1) LLM API calls (theo token, không phải GPU tự host — tiết kiệm), (2) Vector DB hosting (nhỏ, có thể dùng managed service hoặc self-host open-source), (3) Nhân lực: 1-2 kỹ sư ML/backend trong 4-6 tuần cho pipeline + 1 domain expert (nghiệp vụ bảo hiểm) để review chất lượng câu trả lời. Không cần GPU training riêng vì không fine-tune. Timeline hợp lý: tuần 1-2 xử lý dữ liệu + chunking, tuần 3 build retrieval + prompt engineering, tuần 4 đánh giá + tinh chỉnh, tuần 5-6 review với domain expert + hardening.\n\nd) Đánh giá trước go-live: Tạo bộ test set câu hỏi mẫu (kèm đáp án đúng do domain expert soạn, ví dụ 100-200 câu phủ các chủ đề chính) để đo: (1) Retrieval accuracy — chunk đúng có nằm trong top-k retrieved không; (2) Answer correctness — so khớp câu trả lời với đáp án chuẩn (có thể dùng LLM-as-judge kết hợp human review); (3) Citation accuracy — trích dẫn có đúng nguồn không; (4) Tỷ lệ 'từ chối trả lời' khi không có thông tin (tránh việc model cố trả lời khi không chắc). Chỉ go-live khi answer correctness và citation accuracy đạt ngưỡng thỏa thuận với business (ví dụ >90% cho câu hỏi trong phạm vi tài liệu).",
+      "rubric": [
+        "Chọn đúng RAG thay vì fine-tune, giải thích được lý do dựa trên ràng buộc ngân sách/thời gian/khả năng trích dẫn nguồn (không chỉ nói 'RAG tốt hơn' mà không lý giải theo context bài toán)",
+        "Trình bày được pipeline RAG đầy đủ: ingestion/chunking → embedding → vector store → retrieval → generation, có đề cập chunking strategy phù hợp với tài liệu có cấu trúc điều khoản",
+        "Đưa ra ít nhất 3 biện pháp cụ thể giảm hallucination (không chỉ nói chung chung 'dùng RAG là đủ') — prompt constraint, citation bắt buộc, temperature thấp, re-ranking, hoặc verify số liệu",
+        "Có đề cập ước tính tài nguyên hợp lý (không cần con số chính xác nhưng phải phân biệt được chi phí API-based vs self-host, ước tính nhân lực/thời gian thực tế)",
+        "Đề xuất được phương pháp đánh giá cụ thể trước go-live (test set, retrieval accuracy, answer correctness, ngưỡng chấp nhận) — không chỉ nói 'test thử là được'"
+      ],
+      "tags": ["rag", "system-design", "hallucination", "mvp"]
+    },
+    {
+      "id": "E17-C20",
+      "module": "C",
+      "type": "essay",
+      "points": 9.0,
+      "prompt": "Bạn được giao xây dựng một mô hình phân khúc khách hàng (customer segmentation) cho một sàn thương mại điện tử, dựa trên dữ liệu hành vi (lịch sử mua hàng, tần suất truy cập, giá trị đơn hàng...). Dữ liệu này KHÔNG có nhãn (không ai gán sẵn 'khách hàng loại A/B/C').\n\nHãy trình bày:\na) Bạn sẽ tiếp cận bài toán này như thế nào (loại thuật toán, các bước chính)?\nb) Vì không có nhãn, làm sao đo lường được mô hình phân khúc có 'tốt' hay không? Nêu ít nhất 2 cách tiếp cận khác nhau (một cách thuần kỹ thuật, một cách gắn với giá trị business).\nc) Sau khi có các cụm khách hàng, làm sao thuyết phục đội Marketing (không có nền tảng kỹ thuật) rằng kết quả phân khúc này đáng tin cậy và hữu ích để hành động?",
+      "modelAnswer": "a) Đây là bài toán unsupervised learning. Các bước: (1) Feature engineering từ dữ liệu hành vi thô — ví dụ RFM (Recency: lần mua gần nhất, Frequency: tần suất mua, Monetary: tổng giá trị chi tiêu) là feature set kinh điển cho customer segmentation trong e-commerce; (2) Chuẩn hóa dữ liệu (Min-Max hoặc StandardScaler) vì các thuật toán clustering dựa trên khoảng cách (K-Means) nhạy với scale khác nhau giữa các feature; (3) Chọn thuật toán: K-Means là baseline tốt (nhanh, dễ giải thích) nếu cụm có hình dạng tương đối tròn/lồi; nếu dữ liệu có nhiễu/outlier nhiều hoặc cụm hình dạng phức tạp, cân nhắc DBSCAN (tự động phát hiện outlier, không cần chọn trước số cụm) hoặc Hierarchical Clustering; (4) Xác định số cụm k tối ưu (nếu dùng K-Means) qua Elbow method hoặc Silhouette analysis.\n\nb) Đo lường không có nhãn — 2 hướng:\n- Kỹ thuật (internal validation): Silhouette Score đo mức độ mỗi điểm dữ liệu 'gắn kết' với cụm của nó so với cụm gần nhất khác (giá trị gần 1 = phân cụm tốt, gần 0 hoặc âm = phân cụm kém/chồng lấn); hoặc Davies-Bouldin Index (càng thấp càng tốt); hoặc quan sát Elbow curve của inertia để xác nhận k hợp lý không tùy tiện.\n- Business value: Đo bằng cách các cụm có tạo ra sự khác biệt Ý NGHĨA về hành vi/giá trị kinh doanh không — ví dụ so sánh average order value, churn rate, hoặc conversion rate GIỮA các cụm; nếu các cụm không khác biệt rõ về các chỉ số business quan trọng này thì phân khúc dù có Silhouette Score đẹp cũng vô nghĩa với Marketing. Cách khác: thử nghiệm A/B — áp dụng chiến dịch marketing khác nhau cho từng cụm và đo hiệu quả (conversion, retention) so với nhóm không phân khúc.\n\nc) Thuyết phục đội Marketing (non-technical): (1) Không trình bày Silhouette Score hay thuật toán — thay vào đó đặt TÊN có ý nghĩa business cho từng cụm dựa trên đặc điểm nổi bật (ví dụ 'Khách hàng VIP trung thành', 'Khách hàng mới có tiềm năng', 'Khách hàng có nguy cơ rời bỏ') thay vì 'Cluster 0, 1, 2'; (2) Trực quan hóa bằng biểu đồ đơn giản — so sánh các chỉ số quen thuộc (chi tiêu trung bình, tần suất mua) giữa các cụm bằng bar chart, không dùng biểu đồ scatter nhiều chiều khó hiểu; (3) Đề xuất một pilot nhỏ — áp dụng một hành động marketing cụ thể (ví dụ email ưu đãi riêng) cho 1 cụm và so sánh kết quả với baseline, để chứng minh giá trị bằng số liệu thực tế thay vì lý thuyết; (4) Nhấn mạnh actionability — mỗi cụm nên đi kèm gợi ý hành động cụ thể (ví dụ nhóm 'nguy cơ rời bỏ' → chiến dịch giữ chân), giúp Marketing thấy ngay giá trị ứng dụng thay vì chỉ là con số thống kê.",
+      "rubric": [
+        "Xác định đúng đây là bài toán unsupervised, đề xuất được feature engineering hợp lý (RFM hoặc tương đương) chứ không chỉ nói chung chung 'dùng clustering'",
+        "Đề cập bước chuẩn hóa dữ liệu trước khi áp dụng thuật toán dựa trên khoảng cách (liên hệ kiến thức Min-Max/StandardScaler)",
+        "Nêu được ít nhất 1 thuật toán cụ thể (K-Means/DBSCAN/Hierarchical) kèm lý do lựa chọn hoặc trade-off",
+        "Đưa ra được cách đo lường KỸ THUẬT không cần nhãn (Silhouette Score, Davies-Bouldin, Elbow method) — đây là điểm liên hệ trực tiếp với câu MCQ C14",
+        "Đưa ra được cách đo lường gắn với BUSINESS VALUE (so sánh metric kinh doanh giữa các cụm, hoặc đề xuất A/B test) — phân biệt rõ với cách đo kỹ thuật, không lẫn lộn hai khái niệm",
+        "Có chiến lược giao tiếp phù hợp với đối tượng non-technical (đặt tên cụm có ý nghĩa, trực quan hóa đơn giản, đề xuất pilot/actionability) — thể hiện tư duy sản phẩm, không chỉ tư duy kỹ thuật thuần túy"
+      ],
+      "tags": [
+        "clustering",
+        "unsupervised-learning",
+        "business-metrics",
+        "stakeholder-communication"
+      ]
+    },
+    {
+      "id": "E17-D01",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một mô hình dự đoán rủi ro tín dụng đạt accuracy cao trên tập test, nhưng khi triển khai thực tế lại từ chối vay bất thường nhiều với một nhóm nhân khẩu học cụ thể dù không dùng biến chủng tộc/giới tính làm feature trực tiếp. Đây là ví dụ điển hình của vấn đề gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Overfitting đơn thuần, chỉ cần thêm dữ liệu training là giải quyết được"
+        },
+        {
+          "key": "B",
+          "text": "Proxy bias — các feature khác (ví dụ khu vực sinh sống, nghề nghiệp) có tương quan cao với nhóm nhân khẩu học nhạy cảm, khiến mô hình học được sự thiên lệch một cách gián tiếp dù không dùng biến đó trực tiếp"
+        },
+        {
+          "key": "C",
+          "text": "Lỗi kỹ thuật trong code, không liên quan đến dữ liệu hay thiết kế mô hình"
+        },
+        {
+          "key": "D",
+          "text": "Không phải vấn đề đáng lo ngại vì mô hình không dùng biến nhạy cảm trực tiếp"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Loại bỏ biến nhạy cảm trực tiếp không đủ để đảm bảo công bằng — các feature khác có thể là 'proxy' mang thông tin tương quan cao với nhóm bị phân biệt (ví dụ mã bưu điện tương quan với chủng tộc ở một số khu vực). Đây là vấn đề fairness/bias kinh điển trong AI ethics, đòi hỏi kiểm tra fairness metrics theo nhóm, không chỉ kiểm tra biến đầu vào.",
+      "tags": ["ai-ethics", "bias", "fairness"]
+    },
+    {
+      "id": "E17-D02",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một nhân viên phát hiện mô hình đang chạy production có lỗi nhỏ (ảnh hưởng ~2% dự đoán) nhưng sếp yêu cầu 'im lặng, để sau launch sự kiện quan trọng mới sửa vì sợ ảnh hưởng deadline'. Hành động phù hợp nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Tuân theo yêu cầu tuyệt đối vì sếp có quyền quyết định cao hơn"
+        },
+        {
+          "key": "B",
+          "text": "Đánh giá mức độ nghiêm trọng thực tế của lỗi (2% có thể nhỏ hoặc rất lớn tùy bài toán — ví dụ 2% sai trong chẩn đoán y tế khác 2% sai trong gợi ý sản phẩm), trình bày rõ ràng rủi ro bằng dữ liệu cụ thể cho người ra quyết định, và đề xuất phương án giảm thiểu rủi ro (ví dụ giám sát chặt hơn, rollback plan) thay vì im lặng hoàn toàn hoặc tự ý sửa mà không thông báo"
+        },
+        {
+          "key": "C",
+          "text": "Tự ý sửa lỗi ngay lập tức mà không thông báo với ai"
+        },
+        {
+          "key": "D",
+          "text": "Báo cáo ngay với cơ quan bên ngoài mà không trao đổi nội bộ trước"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Đây là câu hỏi test tư duy chuyên nghiệp: không phải mọi tình huống đều có câu trả lời 'đúng tuyệt đối' — quan trọng là đánh giá đúng mức độ rủi ro theo NGỮ CẢNH cụ thể (bài toán gì, hậu quả ra sao), giao tiếp minh bạch bằng dữ liệu thay vì cảm tính, và đề xuất giải pháp thay vì chỉ phản đối hoặc tuân theo mù quáng.",
+      "tags": ["professional-ethics", "decision-making", "workplace-scenario"]
+    },
+    {
+      "id": "E17-D03",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong một bài toán logic: Nếu tất cả kỹ sư ML giỏi đều biết Python, và An biết Python, có thể kết luận An là kỹ sư ML giỏi không?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Có, vì An biết Python nên chắc chắn là kỹ sư ML giỏi"
+        },
+        {
+          "key": "B",
+          "text": "Không, đây là lỗi logic 'affirming the consequent' — biết Python là điều kiện CẦN nhưng không phải điều kiện ĐỦ để là kỹ sư ML giỏi (nhiều người khác cũng biết Python)"
+        },
+        {
+          "key": "C",
+          "text": "Có thể đúng hoặc sai tùy vào từng trường hợp cụ thể, không có quy luật logic nào áp dụng được"
+        },
+        {
+          "key": "D",
+          "text": "Câu hỏi không đủ thông tin để trả lời bất kỳ điều gì"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Đây là bẫy logic kinh điển: mệnh đề 'A→B' (kỹ sư giỏi → biết Python) không suy ra được 'B→A' (biết Python → kỹ sư giỏi). Đây là lỗi suy luận affirming the consequent, rất hay được kiểm tra trong phần logic để đánh giá tư duy phản biện.",
+      "tags": ["logic", "formal-reasoning"]
+    },
+    {
+      "id": "E17-D04",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn được giao một task với deadline không thực tế (theo đánh giá kỹ thuật của bạn). Cách tiếp cận chuyên nghiệp nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Im lặng nhận task và cố gắng làm hết sức, không nói gì về lo ngại"
+        },
+        {
+          "key": "B",
+          "text": "Từ chối thẳng thừng ngay lập tức mà không giải thích"
+        },
+        {
+          "key": "C",
+          "text": "Trao đổi sớm với người giao việc về đánh giá thực tế (breakdown công việc, rủi ro cụ thể), đề xuất phương án thay thế (giảm scope, cần thêm nguồn lực, hoặc điều chỉnh deadline) thay vì chỉ nói 'không làm được' hoặc im lặng chịu đựng"
+        },
+        {
+          "key": "D",
+          "text": "Đợi đến gần deadline mới báo là không kịp"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Giao tiếp chủ động và sớm là chìa khóa — không phải né tránh xung đột (im lặng) cũng không phải phản ứng tiêu cực (từ chối cứng nhắc), mà đưa ra đánh giá cụ thể kèm phương án thay thế, giúp người ra quyết định có đủ thông tin để điều chỉnh. Đây là kỹ năng làm việc thực tế được đánh giá cao trong môi trường kỹ thuật.",
+      "tags": ["workplace-scenario", "communication"]
+    },
+    {
+      "id": "E17-D05",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong một cuộc họp, đồng nghiệp trình bày một giải pháp kỹ thuật mà bạn tin là có lỗ hổng nghiêm trọng (nhưng chưa kiểm chứng kỹ). Bạn nên làm gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Im lặng để tránh làm mất mặt đồng nghiệp trước tập thể"
+        },
+        {
+          "key": "B",
+          "text": "Chỉ trích công khai gay gắt ngay lập tức để thể hiện mình hiểu vấn đề hơn"
+        },
+        {
+          "key": "C",
+          "text": "Đặt câu hỏi làm rõ mang tính xây dựng (ví dụ 'Bạn đã cân nhắc trường hợp X chưa?') để cùng kiểm chứng vấn đề, thay vì khẳng định chắc chắn đồng nghiệp sai hay im lặng bỏ qua rủi ro"
+        },
+        {
+          "key": "D",
+          "text": "Nhắn tin riêng sau cuộc họp cho người khác để bàn tán về lỗi của đồng nghiệp"
+        }
+      ],
+      "answer": "C",
+      "explanation": "Tư duy phản biện mang tính xây dựng là đặt câu hỏi để cùng làm rõ vấn đề (vì bản thân bạn cũng 'chưa kiểm chứng kỹ'), không phải khẳng định chắc chắn (có thể bạn sai) hay né tránh hoàn toàn (bỏ lỡ rủi ro thực sự). Đây là kỹ năng giao tiếp kỹ thuật quan trọng trong môi trường làm việc nhóm.",
+      "tags": ["workplace-scenario", "constructive-feedback"]
+    },
+    {
+      "id": "E17-D06",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Xét suy luận: 'Mô hình A có accuracy cao hơn mô hình B trên tập test, vậy mô hình A chắc chắn tốt hơn mô hình B trong mọi trường hợp production.' Lỗi suy luận chính ở đây là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Suy luận hoàn toàn hợp lý, không có lỗi gì"
+        },
+        {
+          "key": "B",
+          "text": "Overgeneralization — accuracy trên MỘT tập test không đảm bảo hiệu năng tổng quát trong production (có thể do test set không đại diện, distribution shift, hoặc accuracy không phải metric phù hợp cho bài toán thực tế như đã đề cập ở câu C09)"
+        },
+        {
+          "key": "C",
+          "text": "Lỗi duy nhất là do tập test quá nhỏ"
+        },
+        {
+          "key": "D",
+          "text": "Đây là suy luận đúng miễn là mô hình A được train kỹ hơn"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Kết luận 'tốt hơn trong MỌI trường hợp' từ một kết quả trên MỘT tập test cụ thể là overgeneralization — bỏ qua khả năng test set không đại diện cho dữ liệu thực tế (distribution shift), hoặc accuracy không phải metric quan trọng nhất cho business (liên hệ C09 về imbalanced data). Đây là lỗi tư duy phổ biến khi đánh giá mô hình quá đơn giản.",
+      "tags": ["logic", "model-evaluation", "critical-thinking"]
+    },
+    {
+      "id": "E17-D07",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Khi một sản phẩm AI của công ty gây ra hậu quả tiêu cực ngoài dự đoán cho người dùng (ví dụ chatbot đưa lời khuyên sai gây thiệt hại), trách nhiệm giải trình (accountability) nên được nhìn nhận như thế nào từ góc độ kỹ sư?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Hoàn toàn không phải trách nhiệm của kỹ sư vì mô hình 'tự học', không ai kiểm soát được hoàn toàn"
+        },
+        {
+          "key": "B",
+          "text": "Kỹ sư có trách nhiệm trong phạm vi thiết kế, testing, và giám sát hệ thống — kể cả với hệ thống AI 'học từ dữ liệu', vẫn cần có quy trình đánh giá rủi ro trước khi triển khai, giới hạn phạm vi sử dụng phù hợp, và cơ chế giám sát/phản hồi sau triển khai"
+        },
+        {
+          "key": "C",
+          "text": "Trách nhiệm hoàn toàn thuộc về người dùng vì họ đã chọn sử dụng sản phẩm"
+        },
+        {
+          "key": "D",
+          "text": "Chỉ cần ghi disclaimer là đủ để miễn trừ mọi trách nhiệm kỹ thuật"
+        }
+      ],
+      "answer": "B",
+      "explanation": "Bản chất 'học từ dữ liệu' của AI không miễn trừ trách nhiệm kỹ sư — vẫn cần đánh giá rủi ro (risk assessment), test kỹ trước khi launch, xác định rõ giới hạn sử dụng (ví dụ chatbot không nên đưa lời khuyên y tế/pháp lý chắc chắn), và có cơ chế giám sát/feedback loop sau triển khai. Đây là tư duy accountability quan trọng trong AI engineering có trách nhiệm.",
+      "tags": ["ai-ethics", "accountability", "responsible-ai"]
+    },
+    {
+      "id": "E17-D08",
+      "module": "D",
+      "type": "essay",
+      "points": 7.0,
+      "prompt": "Tình huống: Bạn là kỹ sư ML trong một team đang phát triển mô hình xếp hạng (ranking model) cho hệ thống gợi ý sản phẩm của một sàn thương mại điện tử. Bạn phát hiện: mô hình hiện tại có xu hướng ưu tiên gợi ý sản phẩm từ những nhà bán hàng lớn (đã hợp tác lâu năm, trả phí quảng cáo cao) hơn hẳn so với các nhà bán hàng nhỏ có sản phẩm chất lượng tương đương hoặc tốt hơn — dựa trên dữ liệu bạn phân tích được, sự chênh lệch này không đến từ chất lượng sản phẩm thực tế mà một phần từ việc dữ liệu training bị thiên lệch (nhà bán hàng lớn có nhiều lịch sử tương tác hơn, tạo vòng lặp 'giàu càng giàu' — rich-get-richer).\n\nSếp trực tiếp của bạn nói: \"Đây không phải bug, đây là điều công ty MUỐN — nhà bán hàng lớn trả phí cao thì nên được ưu tiên, đừng làm phức tạp vấn đề. Tập trung vào cải thiện accuracy của model thôi.\"\n\nHãy trình bày: bạn sẽ phản hồi và hành động như thế nào trong tình huống này? Phân tích rõ những khía cạnh kỹ thuật, đạo đức, và giao tiếp bạn sẽ cân nhắc.",
+      "modelAnswer": "Đây là tình huống có nhiều lớp cần tách bạch rõ: (1) vấn đề kỹ thuật, (2) vấn đề business/đạo đức, và (3) cách giao tiếp — không nên trộn lẫn ba lớp này khi phản hồi.\n\nVề mặt kỹ thuật: Cần phân biệt rõ hai nguyên nhân khác nhau đang bị gộp chung: (a) ưu tiên nhà bán hàng trả phí quảng cáo — đây là quyết định business hợp lệ, minh bạch, các sàn TMĐT lớn đều làm (giống search ads), và (b) bias từ vòng lặp phản hồi dữ liệu (nhà bán hàng lớn có nhiều tương tác lịch sử hơn → model học được là 'tốt hơn' → được gợi ý nhiều hơn → càng có nhiều tương tác hơn) — đây là lỗi kỹ thuật thực sự (feedback loop bias), không phải chủ đích của công ty, và nó có thể khiến sản phẩm CHẤT LƯỢNG THẤP của nhà bán lớn vẫn được ưu tiên hơn sản phẩm TỐT của nhà bán nhỏ, gây hại cho trải nghiệm người mua về lâu dài (không phải vấn đề đạo đức trừu tượng mà là rủi ro chất lượng sản phẩm cụ thể).\n\nVề giao tiếp: Không nên phản ứng bằng cách từ chối làm việc hay tranh cãi trực tiếp về 'đạo đức' một cách chung chung — sếp có thể đang hiểu nhầm rằng bạn muốn thay đổi chính sách ưu tiên trả phí (điều nằm ngoài phạm vi kỹ thuật của bạn và có thể không sai). Cách tiếp cận hiệu quả hơn: tách rõ hai vấn đề khi trình bày lại — 'Em đồng ý việc ưu tiên nhà bán trả phí là chủ đích hợp lý. Nhưng em phát hiện một vấn đề kỹ thuật riêng: có một phần chênh lệch không đến từ phí quảng cáo mà từ data bias (feedback loop), khiến model đôi khi ưu tiên sai ngay cả trong nhóm KHÔNG trả phí, hoặc làm giảm accuracy thực sự của model theo đúng mục tiêu chị/anh yêu cầu (cải thiện accuracy)'. Cách này biến vấn đề đạo đức trừu tượng thành vấn đề kỹ thuật cụ thể, gắn trực tiếp với mục tiêu accuracy mà sếp quan tâm — dễ được lắng nghe hơn.\n\nHành động cụ thể: Định lượng vấn đề bằng dữ liệu (ví dụ: đo tỷ lệ gợi ý sai lệch giữa nhóm có tương tác nhiều/ít khi kiểm soát biến chất lượng sản phẩm, dùng offline evaluation), đề xuất giải pháp kỹ thuật cụ thể (ví dụ: thêm feature chất lượng độc lập với volume tương tác, hoặc kỹ thuật debiasing trong ranking, hoặc tách riêng 'sponsored ranking' và 'organic ranking' để minh bạch hơn với người dùng), và trình bày dưới dạng: đây là cách cải thiện accuracy thực sự, không phải yêu cầu thay đổi chính sách kinh doanh.",
+      "rubric": [
+        "Phân tách rõ được 2 vấn đề khác nhau đang bị gộp chung: (a) ưu tiên trả phí là quyết định business hợp lệ, (b) feedback loop bias là lỗi kỹ thuật thực sự — không lẫn lộn, không phản đối chung chung 'điều này không công bằng'",
+        "Nhận diện đúng bản chất kỹ thuật của vấn đề: rich-get-richer / feedback loop bias trong recommendation system, liên hệ được với khái niệm bias/fairness đã đề cập ở D01",
+        "Đề xuất cách giao tiếp khéo léo, không đối đầu trực tiếp về 'đạo đức trừu tượng' mà gắn vấn đề với mục tiêu sếp quan tâm (accuracy) — thể hiện kỹ năng giao tiếp thực tế trong môi trường doanh nghiệp, không chỉ lý tưởng hóa",
+        "Đưa ra được hành động cụ thể có thể đo lường (định lượng bias bằng dữ liệu, đề xuất giải pháp kỹ thuật cụ thể như thêm feature độc lập hoặc debiasing) thay vì chỉ dừng ở việc 'nêu vấn đề'",
+        "Không rơi vào 1 trong 2 cực đoan: không phải 'tuân lệnh tuyệt đối bỏ qua vấn đề' và cũng không phải 'từ chối làm việc / chỉ trích sếp công khai' — thể hiện được sự cân bằng giữa chính trực nghề nghiệp và làm việc hiệu quả trong tổ chức"
+      ],
+      "tags": [
+        "ai-ethics",
+        "bias",
+        "workplace-scenario",
+        "stakeholder-communication"
+      ]
+    }
+  ]
+}

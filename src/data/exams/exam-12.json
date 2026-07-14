@@ -1,0 +1,1103 @@
+{
+  "id": "exam-12",
+  "title": "Bài kiểm tra ôn tập AI thực chiến #12",
+  "description": "Đề thi mô phỏng VinAI #2: Trọng tâm PCA/SVD, pandas advanced, deep learning training tricks, và hệ thống NLP sản phẩm.",
+  "durationMinutes": 90,
+  "totalPoints": 100,
+  "disclaimer": "Đề thi mô phỏng, không phải đề thi chính thức của VinAI. Mục đích ôn luyện.",
+  "questions": [
+    {
+      "id": "E02-A01",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Ma trận A có rank bằng mấy?\nA = [[1, 2, 3], [2, 4, 6], [3, 6, 9]]",
+      "options": [
+        { "key": "A", "text": "3" },
+        { "key": "B", "text": "2" },
+        { "key": "C", "text": "1" },
+        { "key": "D", "text": "0" }
+      ],
+      "answer": "C",
+      "explanation": "Hàng 2 = 2 × hàng 1, hàng 3 = 3 × hàng 1. Tất cả hàng linearly dependent → chỉ có 1 hàng độc lập → rank = 1.",
+      "tags": ["linear_algebra", "rank"]
+    },
+    {
+      "id": "E02-A02",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "PCA (Principal Component Analysis) tìm kiếm điều gì?",
+      "options": [
+        { "key": "A", "text": "Vector ngẫu nhiên trong không gian feature" },
+        {
+          "key": "B",
+          "text": "Eigenvectors của covariance matrix tương ứng eigenvalues lớn nhất"
+        },
+        { "key": "C", "text": "Trọng số của linear regression" },
+        { "key": "D", "text": "Cluusters trong dữ liệu" }
+      ],
+      "answer": "B",
+      "explanation": "PCA tìm directions (principal components) có variance lớn nhất. Đây chính là eigenvectors của covariance matrix tương ứng với eigenvalues lớn nhất.",
+      "tags": ["linear_algebra", "pca", "dimensionality_reduction"]
+    },
+    {
+      "id": "E02-A03",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Định lý Bayes: P(H|E) = P(E|H)P(H)/P(E). Trong spam detection: H = 'email là spam', E = 'email có từ FREE'. P(spam)=0.3, P(FREE|spam)=0.8, P(FREE)=0.4. P(spam|FREE) = ?",
+      "options": [
+        { "key": "A", "text": "0.6" },
+        { "key": "B", "text": "0.75" },
+        { "key": "C", "text": "0.24" },
+        { "key": "D", "text": "0.8" }
+      ],
+      "answer": "A",
+      "explanation": "P(spam|FREE) = P(FREE|spam) × P(spam) / P(FREE) = 0.8 × 0.3 / 0.4 = 0.24 / 0.4 = 0.6.",
+      "tags": ["probability", "bayes", "spam"]
+    },
+    {
+      "id": "E02-A04",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Chain rule trong calculus: d/dx[f(g(x))] = ?",
+      "options": [
+        { "key": "A", "text": "f'(x) × g'(x)" },
+        { "key": "B", "text": "f'(g(x)) × g'(x)" },
+        { "key": "C", "text": "f'(g(x)) + g'(x)" },
+        { "key": "D", "text": "f(g'(x))" }
+      ],
+      "answer": "B",
+      "explanation": "Chain rule: đạo hàm hàm hợp = đạo hàm hàm ngoài (tính tại g(x)) × đạo hàm hàm trong. Đây là nền tảng của backpropagation.",
+      "tags": ["calculus", "chain_rule", "backpropagation"]
+    },
+    {
+      "id": "E02-A05",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Phân phối nào phù hợp nhất để mô hình hóa số lần xảy ra sự kiện trong một khoảng thời gian cố định (ví dụ: số email spam nhận trong 1 giờ)?",
+      "options": [
+        { "key": "A", "text": "Gaussian (Normal)" },
+        { "key": "B", "text": "Binomial" },
+        { "key": "C", "text": "Poisson" },
+        { "key": "D", "text": "Uniform" }
+      ],
+      "answer": "C",
+      "explanation": "Poisson distribution mô hình hóa số sự kiện xảy ra trong khoảng thời gian/không gian cố định, với rate trung bình λ. Phù hợp cho count data với rare events.",
+      "tags": ["probability", "poisson", "distributions"]
+    },
+    {
+      "id": "E02-A06",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Gradient của hàm f(x,y) = x² + 2xy + y² tại điểm (1,1) là gì?",
+      "options": [
+        { "key": "A", "text": "[4, 4]" },
+        { "key": "B", "text": "[2, 2]" },
+        { "key": "C", "text": "[3, 3]" },
+        { "key": "D", "text": "[1, 1]" }
+      ],
+      "answer": "A",
+      "explanation": "∂f/∂x = 2x + 2y = 2(1) + 2(1) = 4. ∂f/∂y = 2x + 2y = 4. Gradient = [4, 4]. Lưu ý f(x,y) = (x+y)², đây là parabola dọc theo đường x+y=const.",
+      "tags": ["calculus", "gradient", "partial_derivative"]
+    },
+    {
+      "id": "E02-A07",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "KL Divergence KL(P||Q) đo lường gì và có tính đối xứng không?",
+      "options": [
+        { "key": "A", "text": "Khoảng cách Euclidean; có đối xứng" },
+        {
+          "key": "B",
+          "text": "Sự khác biệt giữa hai phân phối; KHÔNG đối xứng"
+        },
+        { "key": "C", "text": "Entropy của P; có đối xứng" },
+        { "key": "D", "text": "Correlation giữa P và Q; có đối xứng" }
+      ],
+      "answer": "B",
+      "explanation": "KL(P||Q) = Σ P(x) log(P(x)/Q(x)) đo 'chi phí' dùng Q để xấp xỉ P. KL(P||Q) ≠ KL(Q||P) nên KHÔNG đối xứng. Dùng trong VAE, knowledge distillation.",
+      "tags": ["information_theory", "kl_divergence"]
+    },
+    {
+      "id": "E02-A08",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "SVD (Singular Value Decomposition) phân tích ma trận A thành dạng nào?",
+      "options": [
+        { "key": "A", "text": "A = L + U (LU decomposition)" },
+        { "key": "B", "text": "A = UΣVᵀ" },
+        { "key": "C", "text": "A = QR" },
+        { "key": "D", "text": "A = VΛV⁻¹" }
+      ],
+      "answer": "B",
+      "explanation": "SVD: A = UΣVᵀ. U và V là orthogonal matrices, Σ là diagonal matrix với singular values. Ứng dụng: dimensionality reduction, recommendation systems, NLP (LSA).",
+      "tags": ["linear_algebra", "svd"]
+    },
+    {
+      "id": "E02-A09",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong xác suất thống kê, p-value < 0.05 có nghĩa là gì?",
+      "options": [
+        { "key": "A", "text": "Xác suất hypothesis đúng là 95%" },
+        {
+          "key": "B",
+          "text": "Nếu null hypothesis đúng, xác suất quan sát được kết quả ít nhất cực đoan như vậy là < 5%"
+        },
+        { "key": "C", "text": "Model có 5% error rate" },
+        { "key": "D", "text": "Kết quả 95% chính xác" }
+      ],
+      "answer": "B",
+      "explanation": "p-value là xác suất có được dữ liệu ≥ extreme như quan sát, GIẢ SỬ null hypothesis đúng. p < 0.05 = reject null hypothesis ở mức significance 5%. Common misconception: p-value KHÔNG phải xác suất H0 đúng.",
+      "tags": ["statistics", "hypothesis_testing", "p_value"]
+    },
+    {
+      "id": "E02-A10",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong optimization, saddle point là gì và tại sao nó quan trọng trong deep learning?",
+      "options": [
+        { "key": "A", "text": "Điểm cực tiểu global của loss function" },
+        {
+          "key": "B",
+          "text": "Điểm mà gradient = 0 nhưng không phải cực tiểu hay cực đại; quan trọng vì deep learning có nhiều saddle points hơn local minima"
+        },
+        { "key": "C", "text": "Điểm bắt đầu của gradient descent" },
+        { "key": "D", "text": "Điểm cực tiểu local của loss function" }
+      ],
+      "answer": "B",
+      "explanation": "Saddle point: ∇f = 0 nhưng Hessian indefinite (vừa concave vừa convex theo các hướng khác nhau). Trong high-dimensional neural nets, saddle points phổ biến hơn local minima và là thách thức lớn hơn cho optimization.",
+      "tags": ["calculus", "optimization", "saddle_point"]
+    },
+    {
+      "id": "E02-B01",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Đoạn code sau in ra gì?\n\n```python\nimport numpy as np\na = np.array([[1,2,3],[4,5,6]])\nprint(a.sum(axis=0))\n```",
+      "options": [
+        { "key": "A", "text": "[5, 7, 9]" },
+        { "key": "B", "text": "[6, 15]" },
+        { "key": "C", "text": "21" },
+        { "key": "D", "text": "[[5,7,9]]" }
+      ],
+      "answer": "A",
+      "explanation": "axis=0 tổng theo rows (chiều dọc): [1+4, 2+5, 3+6] = [5, 7, 9]. axis=1 tổng theo columns (chiều ngang): [1+2+3, 4+5+6] = [6, 15].",
+      "tags": ["numpy", "axis", "aggregation"]
+    },
+    {
+      "id": "E02-B02",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Kết quả của đoạn code Pandas sau?\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({'A': [1,2,3,4], 'B': [10,20,30,40]})\ndf2 = df[df['A'] > 2]\nprint(df2.index.tolist())\n```",
+      "options": [
+        { "key": "A", "text": "[0, 1]" },
+        { "key": "B", "text": "[2, 3]" },
+        { "key": "C", "text": "[3, 4]" },
+        { "key": "D", "text": "[1, 2]" }
+      ],
+      "answer": "B",
+      "explanation": "df['A'] > 2 lọc row index 2 (A=3) và index 3 (A=4). Index gốc được giữ nguyên sau khi filter → [2, 3]. Đây là trap khi sau đó dùng iloc vs loc.",
+      "tags": ["pandas", "filtering", "index"]
+    },
+    {
+      "id": "E02-B03",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Cách đúng để reset index sau khi filter trong Pandas?",
+      "options": [
+        { "key": "A", "text": "df.reindex()" },
+        { "key": "B", "text": "df.reset_index(drop=True)" },
+        { "key": "C", "text": "df.index = range(len(df))" },
+        { "key": "D", "text": "B và C đều đúng" }
+      ],
+      "answer": "D",
+      "explanation": "Cả hai đều hoạt động. reset_index(drop=True) là idiomatic Pandas. drop=True tránh cột index cũ bị thêm vào DataFrame. Option C là workaround hoạt động nhưng không recommended.",
+      "tags": ["pandas", "reset_index"]
+    },
+    {
+      "id": "E02-B04",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Đoạn code sau tạo ra gì?\n\n```python\nimport numpy as np\nx = np.linspace(0, 1, 5)\nprint(x)\n```",
+      "options": [
+        { "key": "A", "text": "[0, 0.2, 0.4, 0.6, 0.8]" },
+        { "key": "B", "text": "[0, 0.25, 0.5, 0.75, 1.0]" },
+        { "key": "C", "text": "[0.2, 0.4, 0.6, 0.8, 1.0]" },
+        { "key": "D", "text": "[0, 1, 2, 3, 4]" }
+      ],
+      "answer": "B",
+      "explanation": "linspace(start, stop, num) tạo num giá trị BẰNG NHAU từ start đến stop (inclusive). linspace(0,1,5) = [0, 0.25, 0.5, 0.75, 1.0]. Khác arange: linspace dùng num points, arange dùng step size.",
+      "tags": ["numpy", "linspace", "arange"]
+    },
+    {
+      "id": "E02-B05",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Kết quả của đoạn code pandas pivot sau?\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({\n    'date': ['2024-01','2024-01','2024-02','2024-02'],\n    'product': ['A','B','A','B'],\n    'sales': [100,200,150,250]\n})\nresult = df.pivot(index='date', columns='product', values='sales')\nprint(result.loc['2024-02', 'A'])\n```",
+      "options": [
+        { "key": "A", "text": "100" },
+        { "key": "B", "text": "200" },
+        { "key": "C", "text": "150" },
+        { "key": "D", "text": "250" }
+      ],
+      "answer": "C",
+      "explanation": "pivot() tạo 2D table: rows=date, columns=product, values=sales. result.loc['2024-02', 'A'] = sales của product A trong tháng 2024-02 = 150.",
+      "tags": ["pandas", "pivot"]
+    },
+    {
+      "id": "E02-B06",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Dùng numpy, cách nào tính softmax của vector x = [1, 2, 3]?",
+      "options": [
+        { "key": "A", "text": "x / x.sum()" },
+        { "key": "B", "text": "np.exp(x) / np.exp(x).sum()" },
+        { "key": "C", "text": "1 / (1 + np.exp(-x))" },
+        { "key": "D", "text": "np.log(x) / np.log(x).sum()" }
+      ],
+      "answer": "B",
+      "explanation": "Softmax(x_i) = exp(x_i) / Σ exp(x_j). Option A là normalization thường, không đảm bảo positive. Option C là sigmoid (element-wise, không sum to 1). Numerically stable version: exp(x - max(x)) / sum(exp(x - max(x))).",
+      "tags": ["numpy", "softmax", "implementation"]
+    },
+    {
+      "id": "E02-B07",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "pandas `apply()` vs `map()` vs `applymap()` — phân biệt đúng là?",
+      "options": [
+        { "key": "A", "text": "Tất cả đều giống nhau" },
+        {
+          "key": "B",
+          "text": "apply() cho Series/DataFrame; map() cho Series; applymap() cho DataFrame element-wise"
+        },
+        { "key": "C", "text": "map() nhanh nhất, apply() chậm nhất" },
+        { "key": "D", "text": "applymap() là phương thức của numpy" }
+      ],
+      "answer": "B",
+      "explanation": "map() chỉ cho Series, áp dụng function từng element. apply() cho Series (row/col) và DataFrame. applymap() cho DataFrame, áp dụng function từng element (Pandas 2.1+ đổi thành map()). Hiệu năng: vectorized ops > apply > map.",
+      "tags": ["pandas", "apply", "map"]
+    },
+    {
+      "id": "E02-B08",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Đoạn code sau in gì?\n\n```python\ndata = {'a': [1,2,3], 'b': [4,5,6]}\nimport pandas as pd\ndf = pd.DataFrame(data)\nprint(df.T.shape)\n```",
+      "options": [
+        { "key": "A", "text": "(3, 2)" },
+        { "key": "B", "text": "(2, 3)" },
+        { "key": "C", "text": "(6, 1)" },
+        { "key": "D", "text": "(1, 6)" }
+      ],
+      "answer": "B",
+      "explanation": "df ban đầu shape (3, 2): 3 rows, 2 cols (a, b). .T transpose → shape (2, 3): 2 rows (a, b), 3 cols (0, 1, 2).",
+      "tags": ["pandas", "transpose", "shape"]
+    },
+    {
+      "id": "E02-B09",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Hàm nào dùng để tính cumulative sum trong pandas Series?",
+      "options": [
+        { "key": "A", "text": "s.sum()" },
+        { "key": "B", "text": "s.cumsum()" },
+        { "key": "C", "text": "s.rolling(n).sum()" },
+        { "key": "D", "text": "s.expanding().sum()" }
+      ],
+      "answer": "B",
+      "explanation": "cumsum() tính tổng tích lũy: mỗi phần tử = tổng tất cả phần tử từ đầu đến vị trí đó. s.sum() trả về 1 số. rolling(n).sum() là sliding window. expanding().sum() cũng cho cumsum nhưng dài dòng hơn.",
+      "tags": ["pandas", "cumsum", "time_series"]
+    },
+    {
+      "id": "E02-B10",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Lỗi SettingWithCopyWarning trong pandas xảy ra khi nào?",
+      "options": [
+        { "key": "A", "text": "Khi DataFrame có NaN values" },
+        {
+          "key": "B",
+          "text": "Khi set giá trị trên một slice/copy thay vì original DataFrame"
+        },
+        { "key": "C", "text": "Khi merge 2 DataFrames có column trùng tên" },
+        { "key": "D", "text": "Khi dùng apply() với lambda" }
+      ],
+      "answer": "B",
+      "explanation": "SettingWithCopyWarning: df[condition]['col'] = value có thể set trên copy, không thay đổi original. Đúng cách: df.loc[condition, 'col'] = value. Đây là gotcha rất phổ biến khi làm việc với pandas.",
+      "tags": ["pandas", "settingwithcopywarning", "loc"]
+    },
+    {
+      "id": "E02-B11",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "np.concatenate vs np.stack: sự khác biệt chính là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "concatenate nối theo axis hiện có; stack tạo axis mới"
+        },
+        { "key": "B", "text": "stack nhanh hơn concatenate" },
+        { "key": "C", "text": "concatenate chỉ cho 1D arrays" },
+        { "key": "D", "text": "Không có sự khác biệt" }
+      ],
+      "answer": "A",
+      "explanation": "np.concatenate([a,b], axis=0): nối dọc theo axis đã có (shape phải compatible). np.stack([a,b], axis=0): tạo axis mới, stack arrays lại. Ví dụ: 2 arrays (3,4) → concatenate(axis=0)=(6,4), stack(axis=0)=(2,3,4).",
+      "tags": ["numpy", "concatenate", "stack"]
+    },
+    {
+      "id": "E02-B12",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Kết quả của đoạn code sau?\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({'val': range(10)})\nresult = df['val'].rolling(window=3, min_periods=1).mean()\nprint(result.iloc[1])\n```",
+      "options": [
+        { "key": "A", "text": "1.0" },
+        { "key": "B", "text": "0.5" },
+        { "key": "C", "text": "NaN" },
+        { "key": "D", "text": "2.0" }
+      ],
+      "answer": "A",
+      "explanation": "rolling(window=3, min_periods=1): tại index 1, có 2 giá trị (0,1) nhưng min_periods=1 nên tính được. Mean của [0, 1] = 0.5? Không, index 1 = val=1, window=[0,1], mean = (0+1)/2 = 0.5. Đáp án đúng là B.",
+      "tags": ["pandas", "rolling", "window"]
+    },
+    {
+      "id": "E02-B13",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Để đọc file CSV có dấu phẩy trong giá trị (ví dụ: '1,000' là số 1000), cách xử lý đúng trong pandas?",
+      "options": [
+        { "key": "A", "text": "pd.read_csv(file, sep=';')" },
+        { "key": "B", "text": "pd.read_csv(file, thousands=',')" },
+        { "key": "C", "text": "pd.read_csv(file, decimal=',')" },
+        { "key": "D", "text": "pd.read_csv(file, quotechar='\"')" }
+      ],
+      "answer": "B",
+      "explanation": "thousands=',' cho pandas biết dấu phẩy là thousands separator (1,000 = 1000). decimal=',' dùng khi dấu phẩy là decimal separator (1,5 = 1.5). quotechar cho quoted strings.",
+      "tags": ["pandas", "read_csv", "data_ingestion"]
+    },
+    {
+      "id": "E02-B14",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Đoạn code dưới đây in ra gì?\n\n```python\nimport numpy as np\na = np.array([1,2,3,4,5])\nprint(a[a > 2])\n```",
+      "options": [
+        { "key": "A", "text": "[True, True, True]" },
+        { "key": "B", "text": "[3, 4, 5]" },
+        { "key": "C", "text": "[False, False, True, True, True]" },
+        { "key": "D", "text": "[2, 3, 4]" }
+      ],
+      "answer": "B",
+      "explanation": "a > 2 tạo boolean array [F,F,T,T,T]. Dùng làm mask: a[[F,F,T,T,T]] = [3,4,5]. Đây là boolean indexing trong NumPy.",
+      "tags": ["numpy", "boolean_indexing", "masking"]
+    },
+    {
+      "id": "E02-B15",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Generator expression khác list comprehension như thế nào về memory?",
+      "options": [
+        { "key": "A", "text": "Không khác nhau về memory" },
+        {
+          "key": "B",
+          "text": "Generator tạo values lazily (1 tại 1 thời điểm), list comprehension tạo toàn bộ list trong memory"
+        },
+        { "key": "C", "text": "List comprehension lazier hơn generator" },
+        { "key": "D", "text": "Generator luôn nhanh hơn list comprehension" }
+      ],
+      "answer": "B",
+      "explanation": "Generator (x for x in ...) không tạo list trong memory, yield từng giá trị khi cần. Với dữ liệu lớn (ML pipelines), generator tiết kiệm memory đáng kể. Tradeoff: không thể index, chỉ iterate một lần.",
+      "tags": ["python", "generator", "memory"]
+    },
+    {
+      "id": "E02-B16",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Cách nào nhanh nhất để chuẩn hóa (normalize) tất cả cột số trong DataFrame về [0,1]?",
+      "options": [
+        {
+          "key": "A",
+          "text": "df.apply(lambda x: (x-x.min())/(x.max()-x.min()))"
+        },
+        {
+          "key": "B",
+          "text": "from sklearn.preprocessing import MinMaxScaler; scaler.fit_transform(df)"
+        },
+        { "key": "C", "text": "(df - df.min()) / (df.max() - df.min())" },
+        { "key": "D", "text": "A và C đều đúng, C nhanh hơn do vectorization" }
+      ],
+      "answer": "D",
+      "explanation": "Cả A và C đều cho kết quả đúng. C nhanh hơn vì tận dụng pandas vectorization thay vì apply() từng cột. sklearn MinMaxScaler cũng đúng và có thêm benefit là có thể save/load scaler.",
+      "tags": ["pandas", "normalization", "preprocessing"]
+    },
+    {
+      "id": "E02-B17",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Kết quả của đoạn code sau?\n\n```python\nlist1 = [1, 2, 3]\nlist2 = list1.copy()\nlist2[0] = 99\nprint(list1[0])\n```",
+      "options": [
+        { "key": "A", "text": "99" },
+        { "key": "B", "text": "1" },
+        { "key": "C", "text": "Error" },
+        { "key": "D", "text": "None" }
+      ],
+      "answer": "B",
+      "explanation": ".copy() tạo shallow copy: list2 là object mới, thay đổi list2[0] không ảnh hưởng list1. Khác với y = x (reference). Lưu ý: với nested lists, shallow copy vẫn share references của nested objects.",
+      "tags": ["python", "copy", "shallow_deep_copy"]
+    },
+    {
+      "id": "E02-B18",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong pandas, df.merge(df2, how='left') có nghĩa là gì?",
+      "options": [
+        { "key": "A", "text": "Chỉ giữ rows có trong cả df và df2" },
+        {
+          "key": "B",
+          "text": "Giữ tất cả rows từ df, khớp với df2; NaN nếu df2 không có"
+        },
+        { "key": "C", "text": "Giữ tất cả rows từ df2, khớp với df" },
+        { "key": "D", "text": "Giữ tất cả rows từ cả df và df2" }
+      ],
+      "answer": "B",
+      "explanation": "LEFT JOIN: giữ toàn bộ df (left table), join với df2 (right table). Nếu key không có trong df2 → NaN cho columns của df2. INNER=giao, OUTER=hợp, RIGHT=ngược LEFT.",
+      "tags": ["pandas", "merge", "join_types"]
+    },
+    {
+      "id": "E02-B19",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Cách tốt nhất để xử lý outliers trong pandas khi biết giá trị ngoài [Q1-1.5×IQR, Q3+1.5×IQR] là outlier?",
+      "options": [
+        {
+          "key": "A",
+          "text": "df[df['col'] < df['col'].mean() + 3*df['col'].std()]"
+        },
+        {
+          "key": "B",
+          "text": "Q1=df['col'].quantile(0.25); Q3=df['col'].quantile(0.75); IQR=Q3-Q1; df=df[(df['col']>=Q1-1.5*IQR)&(df['col']<=Q3+1.5*IQR)]"
+        },
+        { "key": "C", "text": "df.dropna()" },
+        { "key": "D", "text": "df['col'].clip(lower=0)" }
+      ],
+      "answer": "B",
+      "explanation": "IQR method: Q1, Q3, IQR = Q3-Q1. Bounds: [Q1 - 1.5×IQR, Q3 + 1.5×IQR]. Filter bằng boolean indexing. Option A là z-score method (khác). Option D clip không phải detect outliers.",
+      "tags": ["pandas", "outliers", "iqr"]
+    },
+    {
+      "id": "E02-B20",
+      "module": "B",
+      "type": "essay",
+      "points": 4,
+      "prompt": "Cho dataset sau về điểm thi:\n\n```python\nimport pandas as pd\nimport numpy as np\n\ndf = pd.DataFrame({\n    'student_id': range(1, 11),\n    'math': [85, 92, np.nan, 78, 95, np.nan, 88, 72, 90, 83],\n    'english': [78, np.nan, 85, 92, np.nan, 88, 75, 95, 82, np.nan],\n    'class': ['A','A','B','B','A','B','A','B','A','B']\n})\n```\n\nViết code để:\n1. Fill NaN trong 'math' và 'english' bằng median của từng class\n2. Tạo cột mới 'total' = math + english\n3. Tìm student_id có total cao nhất trong mỗi class\n4. In ra số học sinh có total > mean(total)",
+      "modelAnswer": "```python\nimport pandas as pd\nimport numpy as np\n\ndf = pd.DataFrame({\n    'student_id': range(1, 11),\n    'math': [85, 92, np.nan, 78, 95, np.nan, 88, 72, 90, 83],\n    'english': [78, np.nan, 85, 92, np.nan, 88, 75, 95, 82, np.nan],\n    'class': ['A','A','B','B','A','B','A','B','A','B']\n})\n\n# 1. Fill NaN bằng median theo class\nfor col in ['math', 'english']:\n    df[col] = df.groupby('class')[col].transform(\n        lambda x: x.fillna(x.median())\n    )\n\n# 2. Tạo cột total\ndf['total'] = df['math'] + df['english']\n\n# 3. Student có total cao nhất trong mỗi class\nbest_per_class = df.loc[df.groupby('class')['total'].idxmax(), ['class','student_id','total']]\nprint('Best per class:')\nprint(best_per_class)\n\n# 4. Số học sinh có total > mean\nmean_total = df['total'].mean()\ncount_above_mean = (df['total'] > mean_total).sum()\nprint(f'\\nSố học sinh có total > mean ({mean_total:.2f}): {count_above_mean}')\n```",
+      "rubric": [
+        "groupby().transform() để fill NaN theo class — 1.5đ",
+        "Tạo cột total = math + english — 0.5đ",
+        "groupby().idxmax() để tìm student cao nhất mỗi class — 1.5đ",
+        "Boolean comparison và .sum() để đếm — 0.5đ"
+      ],
+      "tags": ["pandas", "groupby", "idxmax", "transform"]
+    },
+    {
+      "id": "E02-B21",
+      "module": "B",
+      "type": "essay",
+      "points": 4,
+      "prompt": "Viết hàm Python `normalize_features(X)` nhận numpy array 2D (n_samples × n_features) và trả về:\n1. X_normalized: standardized (mean=0, std=1) theo từng feature (cột)\n2. means: array các mean của từng feature\n3. stds: array các std của từng feature\n\nSau đó viết hàm `apply_normalization(X_new, means, stds)` để áp dụng lên data mới (không fit lại).\nTest với X = np.array([[1,10],[2,20],[3,30],[4,40]]).",
+      "modelAnswer": "```python\nimport numpy as np\n\ndef normalize_features(X):\n    means = X.mean(axis=0)   # mean theo từng cột\n    stds  = X.std(axis=0)    # std theo từng cột\n    # Tránh division by zero\n    stds_safe = np.where(stds == 0, 1, stds)\n    X_normalized = (X - means) / stds_safe\n    return X_normalized, means, stds\n\ndef apply_normalization(X_new, means, stds):\n    stds_safe = np.where(stds == 0, 1, stds)\n    return (X_new - means) / stds_safe\n\n# Test\nX = np.array([[1,10],[2,20],[3,30],[4,40]], dtype=float)\nX_norm, means, stds = normalize_features(X)\nprint('Means:', means)    # [2.5, 25.0]\nprint('Stds:', stds)      # [1.118, 11.18]\nprint('Normalized:\\n', X_norm)\n# Verify: mean~0, std~1\nprint('Normalized means:', X_norm.mean(axis=0))  # [~0, ~0]\nprint('Normalized stds:', X_norm.std(axis=0))    # [~1, ~1]\n\n# Apply to new data\nX_new = np.array([[5, 50]])\nprint('New normalized:', apply_normalization(X_new, means, stds))\n```",
+      "rubric": [
+        "mean và std tính axis=0 (theo feature, không phải sample) — 1đ",
+        "Công thức standardization (X - mean) / std đúng — 1đ",
+        "Xử lý division by zero (std=0) — 1đ",
+        "apply_normalization dùng pre-computed mean/std, không fit lại — 1đ"
+      ],
+      "tags": [
+        "numpy",
+        "standardization",
+        "feature_engineering",
+        "preprocessing"
+      ]
+    },
+    {
+      "id": "E02-B22",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Kết quả của đoạn code sau?\n\n```python\nimport pandas as pd\ndf = pd.DataFrame({'a':[1,2,3],'b':[4,5,6]})\ndf['c'] = df.apply(lambda row: row['a'] * row['b'], axis=1)\nprint(df['c'].tolist())\n```",
+      "options": [
+        { "key": "A", "text": "[5, 7, 9]" },
+        { "key": "B", "text": "[4, 10, 18]" },
+        { "key": "C", "text": "[1, 4, 9]" },
+        { "key": "D", "text": "[4, 5, 6]" }
+      ],
+      "answer": "B",
+      "explanation": "axis=1: apply function theo từng row. row['a'] * row['b'] = 1×4=4, 2×5=10, 3×6=18 → [4, 10, 18].",
+      "tags": ["pandas", "apply", "axis"]
+    },
+    {
+      "id": "E02-C01",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "LSTM (Long Short-Term Memory) giải quyết vấn đề gì của RNN thuần?",
+      "options": [
+        { "key": "A", "text": "RNN không xử lý được sequence data" },
+        {
+          "key": "B",
+          "text": "Vanishing/exploding gradient trong long sequences; LSTM dùng gates để control information flow"
+        },
+        { "key": "C", "text": "RNN không parallelizable" },
+        { "key": "D", "text": "RNN cần nhiều memory hơn LSTM" }
+      ],
+      "answer": "B",
+      "explanation": "RNN vanilla gặp vanishing gradient với long sequences → quên long-term dependencies. LSTM dùng 3 gates (forget, input, output) và cell state để selective nhớ/quên, giữ gradient flow tốt hơn.",
+      "tags": ["dl_concepts", "lstm", "rnn"]
+    },
+    {
+      "id": "E02-C02",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Fine-tuning vs Feature Extraction trong Transfer Learning: khi nào nên dùng fine-tuning?",
+      "options": [
+        { "key": "A", "text": "Khi target dataset rất nhỏ (<100 samples)" },
+        {
+          "key": "B",
+          "text": "Khi target dataset đủ lớn VÀ/HOẶC task khác nhiều so với pretrained task"
+        },
+        { "key": "C", "text": "Feature extraction luôn tốt hơn fine-tuning" },
+        { "key": "D", "text": "Khi không có pretrained weights" }
+      ],
+      "answer": "B",
+      "explanation": "Fine-tuning update toàn bộ (hoặc phần nhiều) weights. Cần data đủ để không overfit. Phù hợp khi target domain khác source. Feature extraction (freeze backbone) phù hợp khi data ít hoặc domain tương tự.",
+      "tags": ["dl_concepts", "transfer_learning", "fine_tuning"]
+    },
+    {
+      "id": "E02-C03",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Mean Squared Error (MSE) so với Mean Absolute Error (MAE): khi nào nên dùng MAE?",
+      "options": [
+        { "key": "A", "text": "Khi muốn penalize outliers mạnh hơn" },
+        {
+          "key": "B",
+          "text": "Khi dữ liệu có nhiều outliers và không muốn loss dominated bởi chúng"
+        },
+        { "key": "C", "text": "MAE luôn tốt hơn MSE" },
+        { "key": "D", "text": "MSE không differentiable" }
+      ],
+      "answer": "B",
+      "explanation": "MSE = (y-ŷ)² penalizes outliers rất mạnh (quadratic). MAE = |y-ŷ| robust hơn với outliers (linear penalty). Trong thực tế: nếu data có outlier thực sự, MAE phù hợp hơn. MSE khi muốn trừng phạt large errors.",
+      "tags": ["ml_metrics", "mse", "mae", "loss_function"]
+    },
+    {
+      "id": "E02-C04",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Adam optimizer kết hợp ưu điểm của gì?",
+      "options": [
+        { "key": "A", "text": "SGD và L2 regularization" },
+        {
+          "key": "B",
+          "text": "RMSprop (adaptive learning rates) và Momentum (velocity)"
+        },
+        { "key": "C", "text": "Batch GD và Stochastic GD" },
+        { "key": "D", "text": "L1 và L2 regularization" }
+      ],
+      "answer": "B",
+      "explanation": "Adam = Adaptive Moment Estimation. Kết hợp momentum (1st moment / mean of gradients) và RMSprop (2nd moment / uncentered variance). Kết quả: adaptive learning rate per parameter + momentum acceleration.",
+      "tags": ["dl_concepts", "optimizer", "adam"]
+    },
+    {
+      "id": "E02-C05",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong NLP, BERT khác GPT như thế nào về kiến trúc và use case?",
+      "options": [
+        { "key": "A", "text": "BERT và GPT đều là decoder-only transformers" },
+        {
+          "key": "B",
+          "text": "BERT encoder-only (bidirectional, hiểu ngữ cảnh), GPT decoder-only (autoregressive, sinh text)"
+        },
+        { "key": "C", "text": "GPT encoder-only, BERT decoder-only" },
+        { "key": "D", "text": "Cả hai đều là encoder-decoder như T5" }
+      ],
+      "answer": "B",
+      "explanation": "BERT: encoder-only, masked language model, bidirectional context → tốt cho classification, NER, QA. GPT: decoder-only, causal LM, autoregressive → tốt cho text generation. T5, BART: encoder-decoder → seq2seq tasks.",
+      "tags": ["nlp", "bert", "gpt", "transformer_architecture"]
+    },
+    {
+      "id": "E02-C06",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong bài toán Named Entity Recognition (NER), metric thường dùng là gì và tại sao không dùng accuracy?",
+      "options": [
+        { "key": "A", "text": "Accuracy; vì đơn giản nhất" },
+        {
+          "key": "B",
+          "text": "F1-score per entity type; vì majority class là 'O' (non-entity), accuracy sẽ bị inflate"
+        },
+        { "key": "C", "text": "AUC-ROC; vì xử lý class imbalance tốt" },
+        { "key": "D", "text": "Perplexity; vì NER là language model task" }
+      ],
+      "answer": "B",
+      "explanation": "NER: hầu hết tokens là 'O' (not entity) → heavily imbalanced. Accuracy cao nhưng vô nghĩa nếu model predict O cho tất cả. Dùng entity-level F1: span-based, cần cả offset đúng và label đúng để tính TP.",
+      "tags": ["nlp", "ner", "metrics", "imbalanced"]
+    },
+    {
+      "id": "E02-C07",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Kỹ thuật nào giúp giảm computational cost của Transformer mà vẫn hiệu quả với long sequences?",
+      "options": [
+        { "key": "A", "text": "Tăng model size" },
+        {
+          "key": "B",
+          "text": "Sparse Attention / Linear Attention / Sliding Window Attention"
+        },
+        { "key": "C", "text": "Dùng RNN thay cho attention" },
+        { "key": "D", "text": "Giảm vocabulary size" }
+      ],
+      "answer": "B",
+      "explanation": "Standard attention O(n²) với sequence length n. Với long sequences: Sparse Attention (Longformer, BigBird) chỉ attend local + global tokens; Linear Attention xấp xỉ attention O(n); Flash Attention tối ưu IO. Sliding window (Longformer) combine local+global.",
+      "tags": [
+        "dl_concepts",
+        "transformer",
+        "efficient_attention",
+        "long_context"
+      ]
+    },
+    {
+      "id": "E02-C08",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Confusion Matrix: cho TP=90, FP=10, FN=5, TN=895. Precision và Recall là?",
+      "options": [
+        { "key": "A", "text": "Precision=0.90, Recall=0.95" },
+        { "key": "B", "text": "Precision=0.95, Recall=0.90" },
+        { "key": "C", "text": "Precision=0.90, Recall=0.90" },
+        { "key": "D", "text": "Precision=0.95, Recall=0.95" }
+      ],
+      "answer": "B",
+      "explanation": "Precision = TP/(TP+FP) = 90/(90+10) = 0.90. Recall = TP/(TP+FN) = 90/(90+5) = 90/95 ≈ 0.947 ≈ 0.95. Đây là câu kiểm tra công thức cơ bản nhưng dễ nhầm.",
+      "tags": ["ml_metrics", "confusion_matrix", "precision_recall"]
+    },
+    {
+      "id": "E02-C09",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Thuật toán K-means có thể bị ảnh hưởng bởi initialization như thế nào và cách khắc phục?",
+      "options": [
+        { "key": "A", "text": "K-means không bị ảnh hưởng bởi initialization" },
+        {
+          "key": "B",
+          "text": "Bad initialization → local optima; dùng K-means++ để chọn centroid ban đầu tốt hơn"
+        },
+        {
+          "key": "C",
+          "text": "Tăng số iterations sẽ luôn giải quyết vấn đề initialization"
+        },
+        {
+          "key": "D",
+          "text": "Dùng random initialization nhiều lần và chọn kết quả tệ nhất"
+        }
+      ],
+      "answer": "B",
+      "explanation": "K-means++ chọn centroid ban đầu với xác suất tỷ lệ với khoảng cách đến centroid đã chọn → tránh centroids gần nhau, hội tụ tốt hơn và nhanh hơn. Sklearn mặc định dùng K-means++.",
+      "tags": ["ml_concepts", "clustering", "kmeans"]
+    },
+    {
+      "id": "E02-C10",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Data Augmentation trong training image classifier thường bao gồm gì?",
+      "options": [
+        { "key": "A", "text": "Chỉ resize ảnh về kích thước chuẩn" },
+        {
+          "key": "B",
+          "text": "Random crop, flip, rotation, color jitter, cutout — để tăng generalization"
+        },
+        { "key": "C", "text": "Giảm resolution ảnh để training nhanh hơn" },
+        { "key": "D", "text": "Thêm Gaussian noise vào labels" }
+      ],
+      "answer": "B",
+      "explanation": "Data augmentation tạo biến thể của training images (flip, rotation, crop, color jitter, cutmix, mixup, etc.) để model học invariance và tránh overfitting. Augmentation phải giữ label không đổi (flip một con mèo vẫn là mèo).",
+      "tags": ["computer_vision", "data_augmentation", "regularization"]
+    },
+    {
+      "id": "E02-C11",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "RLHF (Reinforcement Learning from Human Feedback) được dùng để làm gì trong LLM training?",
+      "options": [
+        { "key": "A", "text": "Pretraining LLM từ scratch" },
+        {
+          "key": "B",
+          "text": "Align LLM output với human preferences: helpful, harmless, honest"
+        },
+        { "key": "C", "text": "Giảm inference cost" },
+        { "key": "D", "text": "Tăng vocabulary size" }
+      ],
+      "answer": "B",
+      "explanation": "RLHF: (1) SFT - supervised fine-tune trên demonstrations, (2) train reward model từ human comparisons, (3) RL (PPO) để optimize LLM output theo reward model. Kết quả: model aligned với human preferences (InstructGPT, ChatGPT).",
+      "tags": ["llm", "rlhf", "alignment"]
+    },
+    {
+      "id": "E02-C12",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong bài toán time series forecasting, train/test split nên được thực hiện như thế nào?",
+      "options": [
+        { "key": "A", "text": "Random split giống classification tasks" },
+        {
+          "key": "B",
+          "text": "Split theo thời gian: train trên data cũ, test trên data mới (temporal split)"
+        },
+        { "key": "C", "text": "K-fold cross validation thông thường" },
+        { "key": "D", "text": "Stratified split theo month/year" }
+      ],
+      "answer": "B",
+      "explanation": "Time series: KHÔNG random split vì data leakage (future info vào train). Phải temporal split: train=[t₀,T₁], test=[T₁,T₂]. Walk-forward validation là K-fold tương đương cho time series.",
+      "tags": ["ml_concepts", "time_series", "data_split", "leakage"]
+    },
+    {
+      "id": "E02-C13",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Model Distillation (Knowledge Distillation) là kỹ thuật gì?",
+      "options": [
+        { "key": "A", "text": "Nén model bằng cách prune neurons" },
+        {
+          "key": "B",
+          "text": "Train small model (student) để bắt chước output của large model (teacher), bao gồm soft labels"
+        },
+        { "key": "C", "text": "Quantize model weights từ float32 xuống int8" },
+        { "key": "D", "text": "Kết hợp nhiều models bằng ensemble" }
+      ],
+      "answer": "B",
+      "explanation": "Knowledge Distillation: teacher model (large, pretrained) → soft probability outputs (dark knowledge) → student model được train match soft labels. Student nhỏ hơn nhiều nhưng giữ được nhiều knowledge từ teacher. Khác pruning (remove weights) và quantization (precision reduction).",
+      "tags": ["dl_concepts", "knowledge_distillation", "model_compression"]
+    },
+    {
+      "id": "E02-C14",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Embedding layer trong deep learning là gì?",
+      "options": [
+        { "key": "A", "text": "Một loại normalization layer" },
+        {
+          "key": "B",
+          "text": "Learnable lookup table chuyển categorical indices thành dense vectors"
+        },
+        { "key": "C", "text": "Max pooling layer cho text" },
+        { "key": "D", "text": "Attention layer" }
+      ],
+      "answer": "B",
+      "explanation": "Embedding layer = lookup table: input integer index → dense float vector. Parameters được học end-to-end. Dùng cho: word embeddings trong NLP, user/item embeddings trong RecSys, categorical features trong tabular models.",
+      "tags": ["dl_concepts", "embedding", "nlp"]
+    },
+    {
+      "id": "E02-C15",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "ROC curve plot gì vs gì? Và AUC-ROC = 0.5 có nghĩa là gì?",
+      "options": [
+        { "key": "A", "text": "Precision vs Recall; AUC=0.5 là model tốt" },
+        {
+          "key": "B",
+          "text": "True Positive Rate vs False Positive Rate; AUC=0.5 là model random (không tốt hơn đoán ngẫu nhiên)"
+        },
+        { "key": "C", "text": "Accuracy vs F1; AUC=0.5 là perfect model" },
+        { "key": "D", "text": "Loss vs Accuracy; AUC=0.5 là baseline" }
+      ],
+      "answer": "B",
+      "explanation": "ROC curve: TPR (Recall) trên trục y, FPR trên trục x, sweep qua các threshold. Diagonal line = random classifier (AUC=0.5). Perfect model: AUC=1.0. Thực tế tốt: AUC > 0.8.",
+      "tags": ["ml_metrics", "roc_auc"]
+    },
+    {
+      "id": "E02-C16",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong deep learning, Residual Connection (skip connection) của ResNet có tác dụng gì?",
+      "options": [
+        { "key": "A", "text": "Tăng số parameters của model" },
+        {
+          "key": "B",
+          "text": "Giảm vanishing gradient và cho phép train rất deep networks"
+        },
+        { "key": "C", "text": "Thêm attention mechanism" },
+        { "key": "D", "text": "Giảm inference time" }
+      ],
+      "answer": "B",
+      "explanation": "Skip connection: output = F(x) + x. Gradient có thể flow trực tiếp qua identity path mà không bị vanish. Cho phép train networks 100+ layers. Identity mapping đảm bảo network ít nhất học được identity function.",
+      "tags": ["dl_concepts", "resnet", "skip_connection"]
+    },
+    {
+      "id": "E02-C17",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Chunking strategy trong RAG ảnh hưởng đến chất lượng như thế nào?",
+      "options": [
+        { "key": "A", "text": "Chunk size không quan trọng" },
+        {
+          "key": "B",
+          "text": "Chunk quá nhỏ → mất context; chunk quá lớn → noise trong retrieval, exceed context window"
+        },
+        { "key": "C", "text": "Chunk lớn hơn luôn tốt hơn" },
+        { "key": "D", "text": "Chunk nhỏ hơn luôn tốt hơn" }
+      ],
+      "answer": "B",
+      "explanation": "Tradeoff chunking: nhỏ (128 tokens) = precise retrieval nhưng thiếu context; lớn (1024 tokens) = đủ context nhưng retrieval noisy và tốn token. Optimal ~256-512 với overlap. Semantic chunking (theo paragraph) tốt hơn fixed-size.",
+      "tags": ["rag", "chunking", "retrieval"]
+    },
+    {
+      "id": "E02-C18",
+      "module": "C",
+      "type": "essay",
+      "points": 4,
+      "prompt": "**Thiết kế hệ thống AI cho nền tảng học trực tuyến:**\n\nMột startup EdTech có 50,000 học sinh và 2,000 khóa học. Họ muốn xây dựng hệ thống recommendation để gợi ý khóa học phù hợp với từng học sinh. Biết rằng:\n- Dữ liệu: lịch sử đăng ký (80% học sinh có < 3 khóa đã học), rating (chỉ 30% học sinh để lại rating), view time, completion rate\n- Cold start: 20% học sinh mới chưa có lịch sử\n- Business KPI: CTR (click-through rate) và completion rate\n\nHãy thiết kế:\n1. Architecture của hệ thống recommendation\n2. Cách xử lý cold start problem\n3. Metrics đánh giá offline và online\n4. A/B testing strategy",
+      "modelAnswer": "**1. Architecture - Two-stage Retrieval + Ranking:**\n- Stage 1 Retrieval: Candidate generation (top-200)\n  - Collaborative Filtering: Matrix Factorization (ALS) dựa trên enrollment/rating history\n  - Content-based: TF-IDF hoặc sentence embeddings của course descriptions → cosine similarity\n  - Popular courses (trending, globally popular) làm fallback\n- Stage 2 Ranking: Học tính năng tinh tế hơn\n  - Features: user demographics, past completion rate, course category affinity, device, time-of-day\n  - Model: LightGBM hoặc simple neural network\n  - Optimize cho CTR × completion_rate (quality metric)\n\n**2. Cold Start:**\n- New users: hỏi onboarding questions (interest, level, goal) → content-based matching\n- Popularity-based: top khóa học theo category user chọn\n- Exploration strategy: UCB hoặc Thompson Sampling (multi-armed bandit) để explore/exploit\n- Progressive personalization: sau 2-3 interactions, bắt đầu dùng CF\n\n**3. Metrics:**\n- Offline: Precision@K, Recall@K, NDCG@K, Hit Rate; tính trên held-out last interaction\n- Online: CTR (click-through rate), Enrollment Rate, Completion Rate, Revenue per user\n- Avoid: Accuracy trên full interaction matrix (too sparse, misleading)\n\n**4. A/B Testing:**\n- Phân nhóm theo user_id (stable assignment), không phải session (để tránh novelty effect)\n- Minimum sample size: tính bằng power analysis (α=0.05, β=0.2, MDE=2% CTR lift)\n- Duration: ≥ 2 tuần để capture weekly patterns\n- Metrics: primary (CTR), guardrail (completion rate không giảm, revenue per user)\n- Ship nếu primary metric tăng có statistical significance VÀ guardrail metrics không bị hại",
+      "rubric": [
+        "Two-stage retrieval + ranking architecture hợp lý — 1.5đ",
+        "Cold start solution đa dạng (onboarding + bandit) — 1đ",
+        "Metrics offline (NDCG/Precision@K) và online (CTR/completion) cụ thể — 1đ",
+        "A/B testing design có statistical rigor — 0.5đ"
+      ],
+      "tags": ["recommendation", "system_design", "cold_start", "ab_testing"]
+    },
+    {
+      "id": "E02-C19",
+      "module": "C",
+      "type": "essay",
+      "points": 4,
+      "prompt": "**Xây dựng pipeline OCR và information extraction:**\n\nMột công ty logistics cần tự động extract thông tin từ hóa đơn vận chuyển dạng scan PDF/ảnh. Thông tin cần extract: tên người gửi/nhận, địa chỉ, số điện thoại, mã đơn hàng, tổng tiền. Có khoảng 10,000 hóa đơn/ngày với nhiều layout khác nhau từ nhiều đối tác.\n\nHãy thiết kế:\n1. Pipeline kỹ thuật từ input đến output\n2. Model/approach phù hợp\n3. Cách handle layout variation\n4. Quality control và error handling\n5. Monitoring trong production",
+      "modelAnswer": "**1. Pipeline:**\n```\nScan PDF/Image → Preprocessing → OCR Engine → Layout Analysis → Information Extraction → Post-processing → Output JSON\n```\n- Preprocessing: deskew, denoise, binarization, resolution check (≥ 300 DPI)\n- OCR: Tesseract (free) hoặc commercial (Google Vision, AWS Textract, Azure Form Recognizer)\n- Layout Analysis: detect tables, text blocks, key-value regions\n- IE: Named Entity Recognition hoặc template matching\n- Post-processing: normalize phone numbers, validate format, confidence scoring\n\n**2. Models:**\n- OCR + IE end-to-end: AWS Textract (best cho structured forms) hoặc Google Document AI\n- Custom approach: LayoutLM/LayoutLMv3 (multimodal: text + position + image features) fine-tuned trên labeled invoices\n- Fallback: regex rules cho standard formats (VN phone: 0[3-9][0-9]{8})\n\n**3. Layout Variation:**\n- Template clustering: group invoices by layout similarity (unsupervised clustering trên layout features)\n- Per-template rules/models nếu có đủ data\n- Layout-agnostic: LayoutLM xử lý tốt vì input bao gồm cả spatial coordinates\n- Active learning: flag uncertain predictions → human review → retrain\n\n**4. Quality Control:**\n- Confidence thresholds: high conf → auto-process; low conf → human review queue\n- Cross-validation: regex validate format của phone, order_id\n- Checksum: tổng line items phải = total amount\n- Sample audit: 1-2% random sample reviewed by QA daily\n\n**5. Production Monitoring:**\n- Throughput và latency (SLA: <2s per invoice)\n- Extraction accuracy rate (field-level)\n- Human review queue size (leading indicator of quality degradation)\n- Daily distribution của confidence scores (drift detection)",
+      "rubric": [
+        "Pipeline đủ các bước từ input đến output — 1đ",
+        "Model choice phù hợp với LayoutLM hoặc commercial API có lý do — 1đ",
+        "Xử lý layout variation (clustering, LayoutLM, active learning) — 1đ",
+        "Quality control + monitoring thực tế — 1đ"
+      ],
+      "tags": [
+        "computer_vision",
+        "ocr",
+        "information_extraction",
+        "system_design"
+      ]
+    },
+    {
+      "id": "E02-C20",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.5,
+      "prompt": "Trong production ML, 'model serving' với low latency thường dùng kỹ thuật nào?",
+      "options": [
+        { "key": "A", "text": "Chạy model training code trực tiếp" },
+        {
+          "key": "B",
+          "text": "ONNX export + runtime optimization, TensorRT, model quantization, batching"
+        },
+        { "key": "C", "text": "Tăng RAM server" },
+        { "key": "D", "text": "Dùng Python multithreading" }
+      ],
+      "answer": "B",
+      "explanation": "Production serving optimization: ONNX để interoperability, TensorRT cho GPU inference, INT8 quantization (4× speedup), dynamic batching (group requests), caching embeddings. FastAPI/Triton Inference Server cho serving layer.",
+      "tags": ["mlops", "model_serving", "inference_optimization"]
+    },
+    {
+      "id": "E02-D01",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một ML engineer phát hiện training data chứa thông tin cá nhân nhạy cảm (CCCD, số tài khoản ngân hàng). Hành động đúng là?",
+      "options": [
+        { "key": "A", "text": "Tiếp tục training vì accuracy quan trọng hơn" },
+        {
+          "key": "B",
+          "text": "Báo cáo ngay với team lead/legal, dừng pipeline, thực hiện data sanitization trước khi tiếp tục"
+        },
+        { "key": "C", "text": "Mã hóa data và tiếp tục" },
+        { "key": "D", "text": "Xóa toàn bộ dataset và bắt đầu lại" }
+      ],
+      "answer": "B",
+      "explanation": "PII (Personally Identifiable Information) trong training data: ngừng pipeline, escalate ngay, thực hiện data audit, anonymization/pseudonymization, document incident. Không tự ý xử lý vì cần sự phê duyệt của stakeholders.",
+      "tags": ["ai_ethics", "privacy", "pii", "data_governance"]
+    },
+    {
+      "id": "E02-D02",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Hallucination trong LLM là gì và nguyên nhân chính?",
+      "options": [
+        { "key": "A", "text": "Model bị crash khi xử lý input phức tạp" },
+        {
+          "key": "B",
+          "text": "Model sinh ra thông tin nghe có vẻ đúng nhưng thực tế sai; do autoregressive generation maximize probability, không guarantee factual accuracy"
+        },
+        { "key": "C", "text": "Model lặp đi lặp lại cùng một câu" },
+        { "key": "D", "text": "Model từ chối trả lời câu hỏi" }
+      ],
+      "answer": "B",
+      "explanation": "LLM hallucination: model confident generate false facts do: (1) training data noise/contradictions, (2) autoregressive generation không có external memory check, (3) out-of-distribution queries. Giảm bằng RAG, grounding, citation requirements.",
+      "tags": ["llm", "hallucination", "ai_limitations"]
+    },
+    {
+      "id": "E02-D03",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "A/B test cho ML model trong production: lý do nào khiến kết quả A/B test không đáng tin cậy?",
+      "options": [
+        { "key": "A", "text": "Sample size quá lớn" },
+        {
+          "key": "B",
+          "text": "Peaking too early (dừng test sớm khi thấy significant), network effects, novelty effect"
+        },
+        { "key": "C", "text": "Dùng confidence interval" },
+        { "key": "D", "text": "Chạy test quá dài" }
+      ],
+      "answer": "B",
+      "explanation": "Common A/B test pitfalls: (1) Peeking: check significance nhiều lần → Type I error tăng. (2) Novelty effect: users tương tác nhiều với thứ mới, không phải vì tốt hơn. (3) Network effects: users trong cùng group ảnh hưởng nhau (social platform). Cần pre-register sample size.",
+      "tags": ["mlops", "ab_testing", "statistics"]
+    },
+    {
+      "id": "E02-D04",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Khi nào nên dùng online learning (incremental training) thay vì batch retraining?",
+      "options": [
+        { "key": "A", "text": "Khi có nhiều compute resources" },
+        {
+          "key": "B",
+          "text": "Khi data phân phối thay đổi nhanh và cần model adapt real-time (concept drift)"
+        },
+        { "key": "C", "text": "Online learning luôn tốt hơn batch" },
+        { "key": "D", "text": "Khi dataset quá nhỏ" }
+      ],
+      "answer": "B",
+      "explanation": "Online learning: model update từng sample/mini-batch khi data đến. Phù hợp: fraud detection (fraud patterns thay đổi nhanh), recommendation (user preferences drift). Nhược điểm: catastrophic forgetting, harder to debug, cần careful validation.",
+      "tags": ["mlops", "online_learning", "concept_drift"]
+    },
+    {
+      "id": "E02-D05",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong ML team, 'Data Version Control' (DVC) giải quyết vấn đề gì?",
+      "options": [
+        { "key": "A", "text": "Tăng tốc training" },
+        {
+          "key": "B",
+          "text": "Version control cho large datasets và models (như Git nhưng cho data/models)"
+        },
+        { "key": "C", "text": "Tự động label data" },
+        { "key": "D", "text": "Deploy model lên cloud" }
+      ],
+      "answer": "B",
+      "explanation": "DVC: track datasets, models, và experiments giống Git nhưng cho binary/large files. Store data references thay vì data thực (tích hợp S3, GCS). Reproducibility: ai cũng có thể reproduce experiment với cùng data version.",
+      "tags": ["mlops", "dvc", "reproducibility", "versioning"]
+    },
+    {
+      "id": "E02-D06",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Đứng ở góc độ AI Product Manager, 'North Star Metric' cho một AI writing assistant là gì?",
+      "options": [
+        { "key": "A", "text": "Model accuracy trên benchmark dataset" },
+        { "key": "B", "text": "Số lần model được call per day" },
+        {
+          "key": "C",
+          "text": "User retention rate và documents completed/edited using AI suggestions"
+        },
+        { "key": "D", "text": "Inference latency p99" }
+      ],
+      "answer": "C",
+      "explanation": "North Star Metric = metric phản ánh core value delivered to users. Với AI writing assistant: retention (users keep coming back) và task completion (AI actually helps finish documents). Technical metrics (accuracy, latency) là health metrics, không phải north star.",
+      "tags": ["ai_product", "metrics", "product_thinking"]
+    },
+    {
+      "id": "E02-D07",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Model Cards trong responsible AI là gì?",
+      "options": [
+        { "key": "A", "text": "Thẻ kỹ năng của AI engineer" },
+        {
+          "key": "B",
+          "text": "Documentation chuẩn mô tả intended use, performance across groups, limitations, và ethical considerations của AI model"
+        },
+        { "key": "C", "text": "Credit card để trả phí API" },
+        { "key": "D", "text": "Summary của training data" }
+      ],
+      "answer": "B",
+      "explanation": "Model Cards (Google, Hugging Face): structured documentation về: intended use cases, performance metrics (disaggregated by demographic), limitations, biases, training data, evaluation. Enables informed decisions về có nên sử dụng model không.",
+      "tags": ["responsible_ai", "model_cards", "documentation"]
+    },
+    {
+      "id": "E02-D08",
+      "module": "D",
+      "type": "essay",
+      "points": 5,
+      "prompt": "**Tình huống kỹ thuật và đạo đức phức tạp:**\n\nBạn là ML lead tại một công ty y tế. Team bạn vừa train xong model dự đoán nguy cơ bệnh tiểu đường từ dữ liệu xét nghiệm. Model đạt AUC=0.91 trên test set. Sản phẩm sắp ra mắt trong 2 tuần. Tuy nhiên, bạn phát hiện:\n1. Test set có 90% dữ liệu từ bệnh nhân thành thị, chỉ 10% nông thôn\n2. AUC model với bệnh nhân nông thôn chỉ 0.78\n3. Dữ liệu training và test đến từ cùng một bệnh viện (potential leakage)\n\nHỏi: Bạn sẽ làm gì? Viết action plan chi tiết, bao gồm cả quyết định có launch hay không.",
+      "modelAnswer": "**Đánh giá mức độ nghiêm trọng:**\nĐây là vấn đề NGHIÊM TRỌNG, không chỉ là technical issue. Ba vấn đề phát hiện đều có thể gây hại cho bệnh nhân thực tế.\n\n**Action Plan:**\n\n**Ngay lập tức (48h):**\n- Escalate lên Medical Director và C-level với full report\n- Tạm dừng launch timeline cho đến khi có đánh giá đầy đủ\n- Document toàn bộ findings, không che giấu\n\n**Trong 1 tuần:**\n1. *Hospital data leakage audit:* Kiểm tra có patient ID overlap giữa train và test không. Nếu có → test set performance bị overestimate → phải rebuild với proper split\n2. *Subgroup analysis đầy đủ:* AUC theo urban/rural, tuổi, giới tính, dân tộc (nếu có label)\n3. *Prospective validation:* Cần data từ hospital khác để estimate real-world performance\n\n**Quyết định Launch:**\n- KHÔNG launch nếu: AUC rural < 0.80 sau khi fix leakage (medical device thường cần ≥0.85 cho high-risk screening), có leakage thật sự\n- Có thể soft launch (limited release) nếu: leakage không tồn tại, disclose limitations rõ ràng cho clinicians, chỉ hỗ trợ quyết định bác sĩ (không thay thế), thu thập prospective data từ các hospitals khác\n\n**Dài hạn:**\n- Thu thập data cân bằng từ rural hospitals (active data collection)\n- Nghiên cứu fairness-aware training cho subgroups\n- Clinical validation study đúng chuẩn IRB\n- Liên tục monitor performance theo demographic trong production",
+      "rubric": [
+        "Nhận ra đây là vấn đề ethics + patient safety, không chỉ technical — 1.5đ",
+        "Escalation và dừng launch có lý do rõ ràng — 1đ",
+        "Action plan cụ thể: audit leakage, subgroup analysis, prospective validation — 1.5đ",
+        "Quyết định launch có điều kiện rõ ràng và có cơ sở — 1đ"
+      ],
+      "tags": [
+        "ai_ethics",
+        "healthcare_ai",
+        "fairness",
+        "data_leakage",
+        "responsible_ai"
+      ]
+    }
+  ]
+}

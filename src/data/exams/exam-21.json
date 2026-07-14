@@ -1,0 +1,1636 @@
+{
+  "id": "exam-21",
+  "title": "VinAI Entrance Exam — Mock Set 21",
+  "description": "Full-length practice exam modeled on VinAI's reported AI Residency / AI Engineer entrance assessment format. Covers Mathematics, Programming & Data Processing, AI & Product Thinking, and Logic/Ethics/Behavioral reasoning. This is an original practice instrument reverse-engineered from candidate-reported structure, not leaked or official VinAI content.",
+  "durationMinutes": 90,
+  "totalPoints": 100.0,
+  "disclaimer": "This is an unofficial, community-style mock exam created for practice purposes. It is not affiliated with, endorsed by, or sourced from VinAI Research. Question style and difficulty are estimated from publicly reported candidate experiences and general AI-engineering hiring norms.",
+  "questions": [
+    {
+      "id": "A2-01",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vector u=[1,2,3], v=[4,5,6]. Dot product u·v là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "32"
+        },
+        {
+          "key": "B",
+          "text": "21"
+        },
+        {
+          "key": "C",
+          "text": "30"
+        },
+        {
+          "key": "D",
+          "text": "12"
+        }
+      ],
+      "answer": "A",
+      "explanation": "1*4+2*5+3*6 = 4+10+18 = 32. Câu kiểm tra độ thành thạo cơ bản — ứng viên giỏi làm dưới 10 giây.",
+      "tags": ["linear-algebra", "dot-product"]
+    },
+    {
+      "id": "A2-02",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Ma trận nào dưới đây CHẮC CHẮN khả nghịch (invertible)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A 2x2 identity matrix scaled by 5"
+        },
+        {
+          "key": "B",
+          "text": "A matrix with a zero row"
+        },
+        {
+          "key": "C",
+          "text": "A matrix with two identical columns"
+        },
+        {
+          "key": "D",
+          "text": "A matrix where det(A) = 0"
+        }
+      ],
+      "answer": "A",
+      "explanation": "5*I có định thức 25≠0 nên khả nghịch. Ba lựa chọn còn lại đều có định thức 0 (hàng toàn số 0, cột phụ thuộc tuyến tính, hoặc det=0 theo định nghĩa) — bẫy kinh điển 'tìm trường hợp KHÔNG suy biến'.",
+      "tags": ["linear-algebra", "invertibility", "determinant"]
+    },
+    {
+      "id": "A2-03",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Với f(x,y) = x^2 + y^2, gradient ∇f tại điểm (1, 2) là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "[2, 4]"
+        },
+        {
+          "key": "B",
+          "text": "[1, 4]"
+        },
+        {
+          "key": "C",
+          "text": "[2, 2]"
+        },
+        {
+          "key": "D",
+          "text": "[1, 2]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "∂f/∂x = 2x = 2, ∂f/∂y = 2y = 4. Test đạo hàm riêng (partial derivatives) — nền tảng để hiểu gradient descent nhiều chiều, dùng liên tục trong Deep Learning.",
+      "tags": ["calculus", "gradient", "partial-derivatives"]
+    },
+    {
+      "id": "A2-04",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong phân phối chuẩn (normal distribution), khoảng bao nhiêu phần trăm dữ liệu nằm trong 2 độ lệch chuẩn quanh mean?",
+      "options": [
+        {
+          "key": "A",
+          "text": "95%"
+        },
+        {
+          "key": "B",
+          "text": "68%"
+        },
+        {
+          "key": "C",
+          "text": "99.7%"
+        },
+        {
+          "key": "D",
+          "text": "50%"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Quy tắc kinh nghiệm 68-95-99.7. Câu này hay được hỏi vì dùng liên tục để sanity-check nhanh output model, confidence interval, và ngưỡng phát hiện bất thường trong thực tế.",
+      "tags": ["statistics", "normal-distribution"]
+    },
+    {
+      "id": "A2-05",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Hai biến cố A và B độc lập, P(A)=0.3, P(B)=0.4. P(A và B) là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.12"
+        },
+        {
+          "key": "B",
+          "text": "0.7"
+        },
+        {
+          "key": "C",
+          "text": "0.3"
+        },
+        {
+          "key": "D",
+          "text": "Cannot be determined"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Độc lập nghĩa là P(A∩B) = P(A)*P(B) = 0.3*0.4 = 0.12. Bẫy: nhầm giữa độc lập và loại trừ lẫn nhau (mutually exclusive) — nếu loại trừ lẫn nhau thì P(A∩B)=0.",
+      "tags": ["probability", "independence"]
+    },
+    {
+      "id": "A2-06",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Learning rate được set QUÁ CAO khi train gradient descent. Triệu chứng dễ quan sát nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Loss oscillates or diverges instead of converging smoothly"
+        },
+        {
+          "key": "B",
+          "text": "Training becomes extremely slow but eventually converges"
+        },
+        {
+          "key": "C",
+          "text": "The model overfits severely"
+        },
+        {
+          "key": "D",
+          "text": "Gradients vanish to zero"
+        }
+      ],
+      "answer": "A",
+      "explanation": "LR quá cao gây overshoot qua điểm minimum, dẫn đến loss dao động/phân kỳ. LR quá THẤP (option gây nhiễu) mới gây hội tụ chậm — cặp bẫy kinh điển test xem bạn có lẫn lộn hai failure mode này không.",
+      "tags": ["optimization", "gradient-descent", "hyperparameters"]
+    },
+    {
+      "id": "A2-07",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Định thức (determinant) của ma trận biến đổi 2D biểu thị điều gì về mặt hình học?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The scaling factor of area under the transformation"
+        },
+        {
+          "key": "B",
+          "text": "The angle of rotation"
+        },
+        {
+          "key": "C",
+          "text": "The trace of the matrix"
+        },
+        {
+          "key": "D",
+          "text": "The number of independent eigenvectors"
+        }
+      ],
+      "answer": "A",
+      "explanation": "det(A) cho biết diện tích scale bao nhiêu lần (dấu âm/dương thể hiện có lật hướng hay không). Trực giác này hữu ích khi hiểu các phép biến đổi trong không gian embedding và normalizing flows.",
+      "tags": ["linear-algebra", "determinant", "geometric-intuition"]
+    },
+    {
+      "id": "A2-08",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Confusion matrix có TP=40, FP=10, FN=5, TN=45. Recall là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0.889"
+        },
+        {
+          "key": "B",
+          "text": "0.8"
+        },
+        {
+          "key": "C",
+          "text": "0.727"
+        },
+        {
+          "key": "D",
+          "text": "0.9"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Recall = TP/(TP+FN) = 40/45 ≈ 0.889. Đây là câu bắc cầu — thống kê nối trực tiếp sang metric ở Module C, pattern lặp lại nhiều lần trong đề VinAI.",
+      "tags": ["statistics", "precision-recall", "confusion-matrix"]
+    },
+    {
+      "id": "A2-09",
+      "module": "A",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vì sao hàm softmax thường được tính kèm 'max subtraction trick' (trừ max(x) khỏi tất cả logits trước khi exponentiate)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To prevent numerical overflow from exponentiating large values"
+        },
+        {
+          "key": "B",
+          "text": "To make the output sum to exactly 1"
+        },
+        {
+          "key": "C",
+          "text": "To make softmax differentiable"
+        },
+        {
+          "key": "D",
+          "text": "To convert logits into probabilities"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Về mặt toán học softmax bất biến khi trừ một hằng số (không đổi output), nhưng làm vậy thuần túy là mẹo kỹ thuật để tránh tràn số (numerical overflow) — câu ưa thích để test 'bạn có thực sự hiểu implementation, không chỉ lý thuyết'.",
+      "tags": ["calculus", "softmax", "numerical-stability"]
+    },
+    {
+      "id": "A2-10",
+      "module": "A",
+      "type": "short_answer",
+      "points": 1.5,
+      "prompt": "So sánh hai model: Model A có bias thấp, variance cao. Model B có bias cao, variance thấp. Trong 1-2 câu, giải thích model nào dễ overfit hơn và tại sao.",
+      "modelAnswer": "Model A (low bias, high variance) is more likely to overfit, because high variance means it is highly sensitive to the specific training data and fits noise rather than the underlying pattern, leading to poor generalization.",
+      "rubric": [
+        "1 pt: correctly identifies Model A as more prone to overfitting",
+        "1 pt: correctly explains the reasoning via variance/sensitivity to training data, not a vague restatement"
+      ],
+      "tags": ["statistics", "bias-variance-tradeoff"]
+    },
+    {
+      "id": "B2-01",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df.iloc[-1]` trên một DataFrame trả về gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The last row by position"
+        },
+        {
+          "key": "B",
+          "text": "The last column"
+        },
+        {
+          "key": "C",
+          "text": "A KeyError since -1 is not a valid label"
+        },
+        {
+          "key": "D",
+          "text": "The row with index label -1"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`iloc` hoàn toàn dựa trên vị trí, nên indexing âm hoạt động y hệt list Python (-1 = phần tử cuối). Ngược lại `loc` sẽ tìm literal index label là -1.",
+      "tags": ["pandas", "loc-iloc"]
+    },
+    {
+      "id": "B2-02",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df.fillna(df.mean())` — rủi ro chính của chiến lược xử lý missing-value phổ biến này là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It only works correctly on numeric columns and will error or misbehave on non-numeric columns depending on Pandas version"
+        },
+        {
+          "key": "B",
+          "text": "It deletes all NaN rows instead of filling them"
+        },
+        {
+          "key": "C",
+          "text": "It always improves model accuracy"
+        },
+        {
+          "key": "D",
+          "text": "It converts the DataFrame to a NumPy array"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`df.mean()` chỉ tính mean cho cột numeric; áp `fillna` với Series có NaN hoặc thiếu key cho cột non-numeric có thể hoạt động không nhất quán. Ứng viên giỏi chỉ định `numeric_only=True` hoặc xử lý riêng theo kiểu cột.",
+      "tags": ["pandas", "missing-values", "fillna"]
+    },
+    {
+      "id": "B2-03",
+      "module": "B",
+      "type": "predict_output",
+      "points": 1.5,
+      "prompt": "Đoán output:\n\nimport pandas as pd\ndf = pd.DataFrame({'x':[1,2,3,None,5]})\nprint(df['x'].isna().sum())\nprint(df.dropna().shape)",
+      "options": [
+        {
+          "key": "A",
+          "text": "1\n(4, 1)"
+        },
+        {
+          "key": "B",
+          "text": "1\n(5, 1)"
+        },
+        {
+          "key": "C",
+          "text": "0\n(5, 1)"
+        },
+        {
+          "key": "D",
+          "text": "1\n(4, 2)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`isna().sum()` đếm 1 NaN (giá trị None). `dropna()` loại hàng đó, còn lại 4 hàng, 1 cột: shape (4,1).",
+      "tags": ["pandas", "missing-values", "nan-counting"]
+    },
+    {
+      "id": "B2-04",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cách nào đúng để chọn hàng 3 đến 5 (bao gồm cả 2 đầu) VÀ chỉ cột 'name' và 'age', dùng label-based indexing trên DataFrame có RangeIndex mặc định?",
+      "options": [
+        {
+          "key": "A",
+          "text": "df.loc[3:5, ['name','age']]"
+        },
+        {
+          "key": "B",
+          "text": "df.iloc[3:5, ['name','age']]"
+        },
+        {
+          "key": "C",
+          "text": "df.loc[3:6, ['name','age']]"
+        },
+        {
+          "key": "D",
+          "text": "df[['name','age']][3:5]"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`loc` với integer label trên RangeIndex mặc định bao gồm cả điểm cuối 5, cho hàng 3,4,5. `iloc` không thể nhận list TÊN cột (cần vị trí) — đó là bẫy ở option B.",
+      "tags": ["pandas", "loc-iloc", "column-selection"]
+    },
+    {
+      "id": "B2-05",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Giá trị Min-Max normalized của giá trị NHỎ NHẤT trong bất kỳ dataset nào, luôn luôn là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "0"
+        },
+        {
+          "key": "B",
+          "text": "1"
+        },
+        {
+          "key": "C",
+          "text": "0.5"
+        },
+        {
+          "key": "D",
+          "text": "Depends on the dataset"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Theo định nghĩa (x-min)/(max-min): khi x=min, kết quả là 0/range=0, luôn đúng bất kể dataset. Tương tự giá trị max luôn normalize thành 1. Kiểm tra tư duy nhanh.",
+      "tags": ["preprocessing", "normalization"]
+    },
+    {
+      "id": "B2-06",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vì sao bạn có thể ưu tiên cosine similarity thay vì Euclidean distance khi so sánh các vector text embedding?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Cosine similarity is invariant to vector magnitude, focusing purely on direction/orientation"
+        },
+        {
+          "key": "B",
+          "text": "Cosine similarity is always faster to compute"
+        },
+        {
+          "key": "C",
+          "text": "Euclidean distance cannot be computed on high-dimensional vectors"
+        },
+        {
+          "key": "D",
+          "text": "Cosine similarity guarantees values between 0 and 1 always"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Độ lớn (magnitude) của embedding thường phản ánh những thứ như độ dài text hoặc tần suất token hơn là ý nghĩa ngữ nghĩa, nên cosine similarity (dựa trên góc) thường có ý nghĩa hơn khi so sánh ngữ nghĩa. Lưu ý cosine similarity nằm trong [-1,1], không phải [0,1] — bẫy ở option D.",
+      "tags": ["embeddings", "similarity-metrics", "vector-db"]
+    },
+    {
+      "id": "B2-07",
+      "module": "B",
+      "type": "predict_output",
+      "points": 1.5,
+      "prompt": "Đoán output:\n\nimport pandas as pd\ndf = pd.DataFrame({'cat':['x','y','x','y','x'],'val':[1,2,3,4,5]})\nprint(df.groupby('cat')['val'].transform('mean'))",
+      "options": [
+        {
+          "key": "A",
+          "text": "0    3.0\n1    3.0\n2    3.0\n3    3.0\n4    3.0\nName: val, dtype: float64"
+        },
+        {
+          "key": "B",
+          "text": "cat\nx    3.0\ny    3.0\nName: val, dtype: float64"
+        },
+        {
+          "key": "C",
+          "text": "0    1\n1    2\n2    3\n3    4\n4    5"
+        },
+        {
+          "key": "D",
+          "text": "Error: transform requires a string function only for numeric aggregations"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`transform()` broadcast kết quả cấp nhóm về LẠI shape/index gốc của DataFrame (khác với `agg` sẽ gộp còn một dòng/nhóm). Ở đây x-mean=(1+3+5)/3=3, y-mean=(2+4)/2=3 — trùng hợp cả hai mean đều là 3.0, nên mọi hàng hiển thị 3.0. Test phân biệt transform vs agg, một nhầm lẫn rất phổ biến.",
+      "tags": ["pandas", "groupby", "transform"]
+    },
+    {
+      "id": "B2-08",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Model có Precision=0.9 và Recall=0.1. Kết hợp này gợi ý gì nhiều khả năng nhất?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model is very conservative — only predicting positive when highly confident, missing many true positives"
+        },
+        {
+          "key": "B",
+          "text": "The model is randomly guessing"
+        },
+        {
+          "key": "C",
+          "text": "The model has perfect performance"
+        },
+        {
+          "key": "D",
+          "text": "The dataset has no positive examples"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Precision cao + recall thấp = ít prediction positive, nhưng những prediction đó thường đúng (ngưỡng bảo thủ/conservative threshold). Pattern này xuất hiện liên tục khi tune model fraud/spam detection.",
+      "tags": ["metrics", "precision-recall"]
+    },
+    {
+      "id": "B2-09",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df.pipe(func)` cho phép bạn làm gì mà method chaining thông thường khó hỗ trợ tốt?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Pass the DataFrame into a custom function as part of a fluent method chain, improving readability for multi-step custom transformations"
+        },
+        {
+          "key": "B",
+          "text": "Parallelize DataFrame operations automatically"
+        },
+        {
+          "key": "C",
+          "text": "Convert the DataFrame into a NumPy pipe object"
+        },
+        {
+          "key": "D",
+          "text": "It's identical to .apply() with no real difference"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`pipe()` cho phép chèn custom function vào chuỗi fluent như `df.pipe(clean).pipe(normalize).pipe(encode)` thay vì lồng nhau `func3(func2(func1(df)))` — tín hiệu về chất lượng code mà các câu product-thinking kiểu VinAI hay khai thác.",
+      "tags": ["pandas", "code-quality", "method-chaining"]
+    },
+    {
+      "id": "B2-10",
+      "module": "B",
+      "type": "predict_output",
+      "points": 1.5,
+      "prompt": "Đoán output:\n\nimport numpy as np\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nprint(np.dot(a, b))\nprint(np.linalg.norm(a))",
+      "options": [
+        {
+          "key": "A",
+          "text": "32\n3.7416573867739413"
+        },
+        {
+          "key": "B",
+          "text": "32\n6"
+        },
+        {
+          "key": "C",
+          "text": "15\n3.7416573867739413"
+        },
+        {
+          "key": "D",
+          "text": "Error: shape mismatch"
+        }
+      ],
+      "answer": "A",
+      "explanation": "dot: 1*4+2*5+3*6=32. norm: sqrt(1+4+9)=sqrt(14)≈3.7417. Kiểm tra độ thành thạo NumPy cơ bản, kết hợp hai khái niệm ở Module A vào dạng code.",
+      "tags": ["numpy", "dot-product", "norm"]
+    },
+    {
+      "id": "B2-11",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cách đúng để one-hot encode cột categorical 'color' trong Pandas?",
+      "options": [
+        {
+          "key": "A",
+          "text": "pd.get_dummies(df, columns=['color'])"
+        },
+        {
+          "key": "B",
+          "text": "df['color'].astype(int)"
+        },
+        {
+          "key": "C",
+          "text": "df.encode('color')"
+        },
+        {
+          "key": "D",
+          "text": "df['color'].apply(hash)"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`get_dummies` là utility one-hot encoding chuẩn của Pandas. Bẫy phổ biến: nhầm label encoding (astype/hash-like) với one-hot encoding, hai cách này có ảnh hưởng rất khác đến model ML (đặc biệt linear model và distance-based method).",
+      "tags": ["pandas", "feature-engineering", "one-hot-encoding"]
+    },
+    {
+      "id": "B2-12",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn gọi `df.groupby(['region','product']).size()`. Kết quả này thể hiện điều gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The count of rows for each unique (region, product) combination"
+        },
+        {
+          "key": "B",
+          "text": "The sum of all numeric columns per region"
+        },
+        {
+          "key": "C",
+          "text": "The number of unique products only"
+        },
+        {
+          "key": "D",
+          "text": "An error, since size() requires a column argument"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`size()` trên groupby nhiều cột đếm số hàng cho mỗi tổ hợp (region, product) unique (kể cả nhóm có NaN, khác với `count()` trên một cột cụ thể sẽ loại NaN của cột đó) — phân biệt tinh tế nhưng thực chất giữa `size()` và `count()`.",
+      "tags": ["pandas", "groupby", "aggregation"]
+    },
+    {
+      "id": "B2-13",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Sự khác biệt thực tế chính giữa `np.array` và list built-in của Python cho tính toán số học là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "NumPy arrays are stored in contiguous memory with fixed dtype, enabling vectorized C-level operations that are much faster"
+        },
+        {
+          "key": "B",
+          "text": "Python lists cannot store numbers"
+        },
+        {
+          "key": "C",
+          "text": "NumPy arrays are always slower due to type-checking overhead"
+        },
+        {
+          "key": "D",
+          "text": "There is no meaningful performance difference for large-scale computation"
+        }
+      ],
+      "answer": "A",
+      "explanation": "NumPy array lưu trong bộ nhớ liên tục (contiguous memory) với dtype cố định, cho phép các phép toán vectorized ở cấp C nhanh hơn nhiều. Đây là kiến thức nền tảng 'vì sao chúng ta dùng NumPy' — test xem bạn có hiểu lý do ở tầng hệ thống, không chỉ syntax.",
+      "tags": ["numpy", "performance", "fundamentals"]
+    },
+    {
+      "id": "B2-14",
+      "module": "B",
+      "type": "predict_output",
+      "points": 1.5,
+      "prompt": "Đoán output:\n\nimport pandas as pd\ndf = pd.DataFrame({'a':[1,2,3],'b':[4,5,6]})\ndf2 = df.copy()\ndf2['a'] = df2['a'] * 2\nprint(df['a'].tolist())\nprint(df2['a'].tolist())",
+      "options": [
+        {
+          "key": "A",
+          "text": "[1, 2, 3]\n[2, 4, 6]"
+        },
+        {
+          "key": "B",
+          "text": "[2, 4, 6]\n[2, 4, 6]"
+        },
+        {
+          "key": "C",
+          "text": "[1, 2, 3]\n[1, 2, 3]"
+        },
+        {
+          "key": "D",
+          "text": "Error: cannot copy DataFrame"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`df.copy()` mặc định tạo DataFrame độc lập (deep copy), nên sửa `df2` KHÔNG ảnh hưởng `df`. Test hiểu copy semantics vs view/reference — quan trọng để tránh bug tinh vi trong pipeline.",
+      "tags": ["pandas", "copy-semantics"]
+    },
+    {
+      "id": "B2-15",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Với KNN classifier, vì sao feature scaling (VD: Min-Max hoặc StandardScaler) lại quan trọng đến vậy?",
+      "options": [
+        {
+          "key": "A",
+          "text": "KNN relies on distance calculations, so features with larger raw ranges would dominate the distance metric unfairly"
+        },
+        {
+          "key": "B",
+          "text": "KNN cannot run at all on unscaled data (it will error)"
+        },
+        {
+          "key": "C",
+          "text": "Scaling is only needed for categorical features"
+        },
+        {
+          "key": "D",
+          "text": "Scaling improves KNN's time complexity"
+        }
+      ],
+      "answer": "A",
+      "explanation": "KNN dựa vào tính toán khoảng cách, nên feature có range gốc lớn hơn sẽ chi phối metric khoảng cách một cách bất công bằng nếu không scale. Kết nối trực tiếp preprocessing (Module B) với hành vi model (Module C) — VD: 'income' (0-100000) sẽ lấn át 'age' (0-100) trong khoảng cách Euclidean nếu không scale. Câu hỏi reasoning xuyên module ưa thích.",
+      "tags": ["preprocessing", "knn", "feature-scaling"]
+    },
+    {
+      "id": "B2-16",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df['date'] = pd.to_datetime(df['date'])` theo sau bởi `df.set_index('date').resample('D').mean()` thực hiện điều gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Converts to datetime, sets it as index, then resamples/aggregates data into daily mean buckets"
+        },
+        {
+          "key": "B",
+          "text": "Deletes the date column entirely"
+        },
+        {
+          "key": "C",
+          "text": "Groups by exact timestamp only, ignoring time buckets"
+        },
+        {
+          "key": "D",
+          "text": "Raises an error since resample requires a numeric index"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`resample()` là groupby dành riêng cho time-series của Pandas, gom nhóm theo tần suất thời gian ('D' = theo ngày). Rất phổ biến trong pipeline ML production liên quan time-series hoặc event log.",
+      "tags": ["pandas", "time-series", "resampling"]
+    },
+    {
+      "id": "B2-17",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Tình huống nào phù hợp nhất để dùng `pd.merge(df1, df2, on='id', how='inner')` thay vì đơn giản dùng `concat`?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When you need to combine columns from two tables based on matching key values, keeping only rows present in both"
+        },
+        {
+          "key": "B",
+          "text": "When you want to stack two DataFrames with identical columns on top of each other"
+        },
+        {
+          "key": "C",
+          "text": "When df1 and df2 have no columns in common"
+        },
+        {
+          "key": "D",
+          "text": "When you want to add a new row to df1"
+        }
+      ],
+      "answer": "A",
+      "explanation": "`merge` dùng cho relational join theo key (giống SQL JOIN); `concat` dùng để stack (chồng) DataFrame theo một trục (axis). Nhầm lẫn hai cái này là lỗi phổ biến của junior khi viết code pipeline.",
+      "tags": ["pandas", "merge", "concat"]
+    },
+    {
+      "id": "B2-18",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "ROC-AUC score bằng 0.5 cho một binary classifier thể hiện điều gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The model performs no better than random guessing"
+        },
+        {
+          "key": "B",
+          "text": "The model is perfectly accurate"
+        },
+        {
+          "key": "C",
+          "text": "The model is perfectly inverted (always wrong)"
+        },
+        {
+          "key": "D",
+          "text": "The dataset is perfectly balanced"
+        }
+      ],
+      "answer": "A",
+      "explanation": "AUC=0.5 là đường chéo baseline ngẫu nhiên trên ROC curve. AUC=0 mới nghĩa là model dự đoán đảo ngược hoàn toàn (thực chất vẫn có thông tin và sửa được bằng cách đảo label) — câu hỏi follow-up bẫy phổ biến.",
+      "tags": ["metrics", "roc-auc"]
+    },
+    {
+      "id": "B2-19",
+      "module": "B",
+      "type": "handwritten_coding",
+      "points": 5.0,
+      "prompt": "Viết hàm Python `compute_classification_metrics(y_true, y_pred)` nhận vào hai list nhãn 0/1 và trả về dictionary với các key 'accuracy', 'precision', 'recall', 'f1', tính thủ công KHÔNG dùng sklearn. Xử lý trường hợp mẫu số của precision hoặc recall bằng 0 (trả về 0.0 thay vì raise lỗi).",
+      "modelAnswer": "def compute_classification_metrics(y_true, y_pred):\n    assert len(y_true) == len(y_pred)\n    tp = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 1 and yp == 1)\n    tn = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 0 and yp == 0)\n    fp = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 0 and yp == 1)\n    fn = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 1 and yp == 0)\n\n    accuracy = (tp + tn) / len(y_true) if len(y_true) > 0 else 0.0\n    precision = tp / (tp + fp) if (tp + fp) > 0 else 0.0\n    recall = tp / (tp + fn) if (tp + fn) > 0 else 0.0\n    f1 = (2 * precision * recall / (precision + recall)) if (precision + recall) > 0 else 0.0\n\n    return {\n        'accuracy': accuracy,\n        'precision': precision,\n        'recall': recall,\n        'f1': f1\n    }",
+      "rubric": [
+        "1 pt: correctly computes TP/TN/FP/FN",
+        "1 pt: correct accuracy formula",
+        "1 pt: correct precision formula with zero-division guard",
+        "1 pt: correct recall formula with zero-division guard",
+        "1 pt: correct F1 (harmonic mean) formula with zero-division guard",
+        "1 pt: returns a properly keyed dictionary, does not import/use sklearn"
+      ],
+      "tags": ["coding", "metrics", "classification", "edge-cases"]
+    },
+    {
+      "id": "B2-20",
+      "module": "B",
+      "type": "handwritten_coding",
+      "points": 5.0,
+      "prompt": "Viết hàm Python `knn_predict(X_train, y_train, x_query, k)` triển khai đơn giản K-Nearest-Neighbors classifier prediction cho MỘT điểm query, dùng Euclidean distance, trả về nhãn dự đoán theo majority vote. Giả sử X_train là list các list (feature vector), y_train là list nhãn (bất kỳ kiểu hashable nào), x_query là một feature vector đơn (list), k là int. Được dùng NumPy nhưng không dùng sklearn.",
+      "modelAnswer": "import numpy as np\nfrom collections import Counter\n\ndef knn_predict(X_train, y_train, x_query, k):\n    X_train = np.array(X_train)\n    x_query = np.array(x_query)\n\n    distances = np.sqrt(((X_train - x_query) ** 2).sum(axis=1))\n    k_nearest_indices = np.argsort(distances)[:k]\n    k_nearest_labels = [y_train[i] for i in k_nearest_indices]\n\n    vote_counts = Counter(k_nearest_labels)\n    predicted_label = vote_counts.most_common(1)[0][0]\n    return predicted_label",
+      "rubric": [
+        "1 pt: correctly converts inputs to NumPy arrays for vectorized computation",
+        "2 pts: correct vectorized Euclidean distance computation (not a manual loop, though a correct loop still gets partial credit)",
+        "1 pt: correctly identifies k nearest neighbors via sorting/argsort",
+        "1 pt: correctly performs majority vote over the k nearest labels",
+        "1 pt: handles ties reasonably (most_common returns a deterministic choice) and returns a single label, not a list"
+      ],
+      "tags": ["coding", "knn", "numpy", "classification"]
+    },
+    {
+      "id": "B2-21",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "`df.info()` cho thấy cột 'salary' có dtype 'object' dù lẽ ra phải là numeric. Nguyên nhân nhiều khả năng nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The column contains mixed types or non-numeric strings (e.g., '$50,000' or 'N/A') mixed with numbers"
+        },
+        {
+          "key": "B",
+          "text": "The column is too large to fit in memory as numeric"
+        },
+        {
+          "key": "C",
+          "text": "Pandas defaults all columns to object dtype"
+        },
+        {
+          "key": "D",
+          "text": "The DataFrame needs to be re-imported from CSV"
+        }
+      ],
+      "answer": "A",
+      "explanation": "dtype `object` cho một cột lẽ ra phải numeric là dấu hiệu chất lượng dữ liệu (data quality) rất kinh điển trong thực tế — thường do string lạc, ký hiệu tiền tệ, hoặc marker missing-value không nhất quán bị trộn lẫn. Chẩn đoán nhanh vấn đề này là tín hiệu engineering thực chiến mạnh.",
+      "tags": ["pandas", "data-quality", "dtypes"]
+    },
+    {
+      "id": "B2-22",
+      "module": "B",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cách tiếp cận nào tốt nhất để xử lý cột categorical có 500+ giá trị unique trước khi đưa vào model tree-based như XGBoost?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Target/frequency encoding, or letting the library handle native categorical support, rather than one-hot encoding"
+        },
+        {
+          "key": "B",
+          "text": "One-hot encoding, since it's always the safest choice"
+        },
+        {
+          "key": "C",
+          "text": "Dropping the column entirely"
+        },
+        {
+          "key": "D",
+          "text": "Converting values to their alphabetical rank"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Target/frequency encoding, hoặc để thư viện tự xử lý categorical support gốc, thay vì one-hot encoding. One-hot encoding một cột high-cardinality làm bùng nổ số chiều (500+ cột mới) và làm giảm hiệu quả split của tree-based model. Câu hỏi phán đoán thực chiến, phân biệt rõ ứng viên đã từng build pipeline thật với ai chỉ biết one-hot encoding sách vở.",
+      "tags": ["feature-engineering", "high-cardinality", "tree-models"]
+    },
+    {
+      "id": "C2-01",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vanishing gradient problem là gì, và hàm activation nào trong lịch sử làm vấn đề này tệ hơn?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Gradients shrink exponentially through many layers during backprop, worsened by sigmoid/tanh due to their small derivative range"
+        },
+        {
+          "key": "B",
+          "text": "Gradients grow uncontrollably, worsened by ReLU"
+        },
+        {
+          "key": "C",
+          "text": "It only occurs in CNNs, not fully connected networks"
+        },
+        {
+          "key": "D",
+          "text": "It is solved entirely by increasing the learning rate"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Gradient co lại theo cấp số nhân qua nhiều layer trong backprop, tệ hơn với sigmoid/tanh do khoảng đạo hàm nhỏ của chúng. ReLU (đạo hàm 0 hoặc 1) đã giảm đáng kể vấn đề này, cho phép xây network sâu hơn nhiều — kết nối trực tiếp với câu đạo hàm sigmoid ở Module A.",
+      "tags": ["deep-learning", "vanishing-gradient", "activation-functions"]
+    },
+    {
+      "id": "C2-02",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong CNN, tăng số lượng filter trong convolutional layer chủ yếu đạt được điều gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Allows the layer to learn more distinct feature detectors/patterns from the input"
+        },
+        {
+          "key": "B",
+          "text": "Reduces the spatial dimensions of the output"
+        },
+        {
+          "key": "C",
+          "text": "Directly reduces overfitting"
+        },
+        {
+          "key": "D",
+          "text": "Removes the need for pooling layers"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Mỗi filter học cách phát hiện một pattern khác nhau (cạnh, texture, v.v.); nhiều filter hơn = khả năng phát hiện đặc trưng nhiều hơn, đánh đổi bằng nhiều parameter/compute hơn.",
+      "tags": ["cnn", "architecture"]
+    },
+    {
+      "id": "C2-03",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Mục đích của positional encoding trong Transformer model là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Injects information about token order/position since self-attention itself is permutation-invariant"
+        },
+        {
+          "key": "B",
+          "text": "Reduces the vocabulary size"
+        },
+        {
+          "key": "C",
+          "text": "Replaces the need for an embedding layer"
+        },
+        {
+          "key": "D",
+          "text": "Prevents overfitting"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Bơm thông tin về thứ tự/vị trí token vì bản thân self-attention bất biến với thứ tự (permutation-invariant). Không có positional encoding, 'dog bites man' và 'man bites dog' sẽ trông giống hệt nhau với self-attention, vì attention mặc định coi input là tập hợp token không có thứ tự.",
+      "tags": ["transformer", "positional-encoding", "architecture"]
+    },
+    {
+      "id": "C2-04",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Khác biệt thực tế chính giữa prompt engineering và fine-tuning như hai cách điều chỉnh hành vi LLM là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Prompt engineering requires no weight updates or training data/compute, while fine-tuning modifies model weights and requires labeled training examples"
+        },
+        {
+          "key": "B",
+          "text": "Fine-tuning is always cheaper and faster than prompt engineering"
+        },
+        {
+          "key": "C",
+          "text": "Prompt engineering can change the model's underlying knowledge permanently"
+        },
+        {
+          "key": "D",
+          "text": "They produce mathematically identical results in all cases"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Đây là fact quyết định sản phẩm nền tảng: prompt engineering (và few-shot example) hầu như luôn nên thử TRƯỚC khi nghĩ đến fine-tuning, xét chi phí/độ phức tạp thấp hơn nhiều.",
+      "tags": ["prompt-engineering", "fine-tuning", "llm"]
+    },
+    {
+      "id": "C2-05",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vì sao tăng 'k' trong top-k retrieval của hệ thống RAG có thể LÀM GIẢM chất lượng câu trả lời, dù trực giác có vẻ nhiều tài liệu hơn = nhiều thông tin hơn?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Irrelevant or lower-relevance documents dilute the context, can confuse the model, and consume context window budget"
+        },
+        {
+          "key": "B",
+          "text": "Retrieval always improves monotonically with more documents, so this never happens"
+        },
+        {
+          "key": "C",
+          "text": "Top-k retrieval doesn't affect the LLM's context window at all"
+        },
+        {
+          "key": "D",
+          "text": "More documents always reduce latency"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Đây là insight engineering RAG tinh tế, giá trị cao — trực giác ngây thơ nói 'nhiều context = tốt hơn', nhưng độ chính xác retrieval (precision) quan trọng hơn recall khi vượt qua một ngưỡng nhất định (hiệu ứng 'lost in the middle' cũng liên quan ở đây).",
+      "tags": ["rag", "retrieval", "system-design"]
+    },
+    {
+      "id": "C2-06",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "'Grounding' trong ngữ cảnh output LLM nghĩa là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Ensuring the model's output is supported by and traceable to verifiable source information rather than the model's internal parametric knowledge alone"
+        },
+        {
+          "key": "B",
+          "text": "Reducing the model's temperature to 0"
+        },
+        {
+          "key": "C",
+          "text": "Training the model from scratch on a new dataset"
+        },
+        {
+          "key": "D",
+          "text": "Limiting the model to only short outputs"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Grounding là mục tiêu khái niệm mà RAG hiện thực hóa về mặt kỹ thuật — kết nối rõ hai ý tưởng này là tín hiệu mạnh cho thấy hiểu sâu (không chỉ hiểu bề mặt).",
+      "tags": ["llm", "grounding", "rag"]
+    },
+    {
+      "id": "C2-07",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một AI agent được giao mục tiêu 'tăng user engagement' với quyền truy cập tool gửi notification. Guardrail quan trọng nhất cần có là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Explicit constraints/guardrails on frequency and content to prevent the agent from spamming or manipulating users to hit the metric"
+        },
+        {
+          "key": "B",
+          "text": "No safeguards are needed if the agent's model is accurate"
+        },
+        {
+          "key": "C",
+          "text": "Giving the agent access to more tools to solve the problem better"
+        },
+        {
+          "key": "D",
+          "text": "Removing human oversight to let the agent optimize freely"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Kịch bản reward-hacking/specification-gaming kinh điển: agent tối ưu proxy metric (engagement) mà không có ràng buộc có thể tìm ra giải pháp degenerate (spam) về mặt kỹ thuật thỏa mục tiêu nhưng làm hại mục tiêu thực sự (niềm tin/trải nghiệm user). Pattern product-thinking cốt lõi về AI safety.",
+      "tags": ["ai-agents", "safety", "reward-hacking", "product-thinking"]
+    },
+    {
+      "id": "C2-08",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Cơ chế 'message passing' của Graph Neural Network về mặt khái niệm tương tự với điều gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Each node aggregates information from its neighbors iteratively, similar to how convolution aggregates local pixel neighborhoods in CNNs"
+        },
+        {
+          "key": "B",
+          "text": "A fully connected layer with no structural awareness"
+        },
+        {
+          "key": "C",
+          "text": "Random sampling of unrelated nodes"
+        },
+        {
+          "key": "D",
+          "text": "A recurrent loop with no spatial/relational meaning"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Phép so sánh này (GNN message passing ≈ convolution của CNN, nhưng trên cấu trúc đồ thị thay vì lưới) là cách thường dùng để kiểm tra ứng viên có thực sự hiểu GNN hay chỉ nghe qua tên.",
+      "tags": ["gnn", "architecture", "deep-learning"]
+    },
+    {
+      "id": "C2-09",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vì sao batch normalization nhìn chung hữu ích khi train deep network?",
+      "options": [
+        {
+          "key": "A",
+          "text": "It stabilizes and speeds up training by normalizing layer inputs, reducing internal covariate shift and allowing higher learning rates"
+        },
+        {
+          "key": "B",
+          "text": "It eliminates the need for any activation function"
+        },
+        {
+          "key": "C",
+          "text": "It guarantees the model will never overfit"
+        },
+        {
+          "key": "D",
+          "text": "It reduces the number of parameters to zero"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Kiến thức ổn định huấn luyện thực tế — kết nối lại khái niệm normalization ở Module A, nhưng áp dụng bên trong kiến trúc network chứ không chỉ ở bước tiền xử lý input.",
+      "tags": ["deep-learning", "batch-normalization", "training"]
+    },
+    {
+      "id": "C2-10",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Với công ty đang quyết định dùng hosted LLM API (VD: provider thương mại) vs tự host open-source model, yếu tố nào ủng hộ tự host mạnh nhất?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Strict data privacy/compliance requirements preventing data from leaving company infrastructure, combined with high enough volume to justify infra cost"
+        },
+        {
+          "key": "B",
+          "text": "The company has low query volume and no ML infrastructure team"
+        },
+        {
+          "key": "C",
+          "text": "The company wants the absolute latest model capabilities with minimal engineering effort"
+        },
+        {
+          "key": "D",
+          "text": "Self-hosting is always cheaper regardless of scale"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Trade-off build-vs-buy kinh điển cho hạ tầng LLM: hosted API thắng về sự dễ dàng/khả năng mới nhất/kinh tế khi volume thấp; tự host thắng về kiểm soát dữ liệu và khi scale đủ lớn để chi phí per-token API vượt chi phí hạ tầng.",
+      "tags": ["build-vs-buy", "deployment", "product-thinking"]
+    },
+    {
+      "id": "C2-11",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "'Temperature' kiểm soát điều gì khi sampling từ output distribution của LLM?",
+      "options": [
+        {
+          "key": "A",
+          "text": "The randomness/diversity of generated output — lower temperature is more deterministic/focused, higher is more random/creative"
+        },
+        {
+          "key": "B",
+          "text": "The physical GPU temperature during inference"
+        },
+        {
+          "key": "C",
+          "text": "The maximum number of tokens generated"
+        },
+        {
+          "key": "D",
+          "text": "The model's training learning rate"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Temperature định hình lại phân phối xác suất softmax trước khi sampling — liên quan trực tiếp đến thiết kế chiến lược giảm hallucination (temperature thấp cho task cần factual).",
+      "tags": ["llm", "sampling", "temperature"]
+    },
+    {
+      "id": "C2-12",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một hệ thống recommendation train trên dữ liệu click lịch sử bắt đầu tự củng cố các recommendation trong quá khứ, cho user thấy tập hợp item ngày càng hẹp. Hiện tượng này gọi là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Feedback loop / filter bubble effect"
+        },
+        {
+          "key": "B",
+          "text": "Catastrophic forgetting"
+        },
+        {
+          "key": "C",
+          "text": "Vanishing gradient"
+        },
+        {
+          "key": "D",
+          "text": "Overfitting to the test set"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Vấn đề hệ thống ML production kinh điển: output của model tự ảnh hưởng đến dữ liệu train tương lai, tạo hiệu ứng tự củng cố khiến phạm vi ngày càng thu hẹp. Nhận thức product-thinking quan trọng, vượt ngoài kiến thức kiến trúc model thuần túy.",
+      "tags": ["production-ml", "feedback-loops", "recommendation-systems"]
+    },
+    {
+      "id": "C2-13",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Vì sao bạn có thể chọn model fine-tune chuyên biệt nhỏ hơn thay vì prompt LLM lớn đa dụng, cho task hẹp có volume cao ở production (VD: phân loại ticket hỗ trợ vào 5 category)?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Significantly lower inference cost and latency at high volume, since the task doesn't require broad general reasoning capability"
+        },
+        {
+          "key": "B",
+          "text": "Small models are always more accurate than large models"
+        },
+        {
+          "key": "C",
+          "text": "Fine-tuned models never require any maintenance"
+        },
+        {
+          "key": "D",
+          "text": "Large LLMs cannot perform classification tasks"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Sizing model phù hợp với task là chủ đề phán đoán engineering thực tế lặp lại — dùng LLM lớn đa dụng cho task hẹp, có định nghĩa rõ, volume cao thường lãng phí so với classifier nhỏ chuyên biệt/fine-tune.",
+      "tags": ["deployment", "cost-optimization", "product-thinking"]
+    },
+    {
+      "id": "C2-14",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Mục đích chính của held-out validation set trong quá trình phát triển model (khác với test set) là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "To tune hyperparameters and make model-selection decisions without contaminating the final unbiased test evaluation"
+        },
+        {
+          "key": "B",
+          "text": "To train the model faster"
+        },
+        {
+          "key": "C",
+          "text": "It serves the exact same purpose as the test set, just with a different name"
+        },
+        {
+          "key": "D",
+          "text": "To visualize the training loss curve only"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Phương pháp luận ML cơ bản: dùng test set để tune và ra quyết định lặp đi lặp lại sẽ làm rò rỉ thông tin, tạo ra ước lượng hiệu năng cuối cùng lạc quan quá mức — sự phân biệt tinh tế nhưng quan trọng mà nhiều ứng viên junior hay nhầm lẫn.",
+      "tags": ["classical-ml", "validation", "methodology"]
+    },
+    {
+      "id": "C2-15",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn đang đánh giá hai embedding model ứng viên cho sản phẩm semantic search. Model X có benchmark score thấp hơn một chút nhưng inference nhanh gấp 3 lần và chỉ bằng nửa số chiều (dimensionality). Khi nào bạn nên chọn Model X?",
+      "options": [
+        {
+          "key": "A",
+          "text": "When latency/cost at scale matters more than marginal quality gains for your specific use case and users won't notice the quality difference"
+        },
+        {
+          "key": "B",
+          "text": "Never — always choose the highest benchmark score"
+        },
+        {
+          "key": "C",
+          "text": "Only if Model X is open-source"
+        },
+        {
+          "key": "D",
+          "text": "Only if the dataset is very small"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Test xem ứng viên có mặc định 'benchmark cao nhất luôn thắng' (ngây thơ) hay tư duy trade-off theo product (trưởng thành) — benchmark leaderboard hiếm khi ánh xạ trực tiếp vào yêu cầu sản phẩm thực tế.",
+      "tags": ["embeddings", "product-thinking", "trade-offs"]
+    },
+    {
+      "id": "C2-16",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "'Few-shot prompting' nghĩa là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Including a small number of example input-output pairs directly in the prompt to guide the model's behavior without any weight updates"
+        },
+        {
+          "key": "B",
+          "text": "Training the model on a small number of total examples"
+        },
+        {
+          "key": "C",
+          "text": "Reducing the number of tokens in the output"
+        },
+        {
+          "key": "D",
+          "text": "Fine-tuning with a very low learning rate"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Phân biệt few-shot prompting (in-context, không train) với few-shot fine-tuning (thực sự update weight trên vài ví dụ) là điểm hay bị nhầm lẫn, đáng nói rõ ràng.",
+      "tags": ["prompt-engineering", "few-shot", "llm"]
+    },
+    {
+      "id": "C2-17",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong production, làm sao phát hiện chất lượng retrieval của hệ thống RAG đã suy giảm theo thời gian (VD: do corpus tài liệu thay đổi) MÀ KHÔNG cần đợi user phàn nàn?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Monitor retrieval-stage metrics (e.g., retrieval confidence scores, rate of 'no relevant document found') and periodically sample/audit retrieved results against known queries"
+        },
+        {
+          "key": "B",
+          "text": "There is no way to detect this before user complaints occur"
+        },
+        {
+          "key": "C",
+          "text": "Only monitor final LLM output length"
+        },
+        {
+          "key": "D",
+          "text": "Retrain the entire embedding model weekly regardless of any signal"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Tư duy MLOps production: giám sát chủ động ở tầng retrieval (không chỉ chất lượng output end-to-end) giúp phát hiện suy giảm sớm hơn và giúp khoanh vùng vấn đề nằm ở đâu trong pipeline.",
+      "tags": ["rag", "monitoring", "production", "mlops"]
+    },
+    {
+      "id": "C2-18",
+      "module": "C",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Dropout được áp dụng khi train nhưng thường bị tắt khi inference. Vì sao?",
+      "options": [
+        {
+          "key": "A",
+          "text": "At inference, you want the full, deterministic network capacity for the best single prediction, not the regularizing noise used to prevent overfitting during training"
+        },
+        {
+          "key": "B",
+          "text": "Dropout makes inference computationally impossible"
+        },
+        {
+          "key": "C",
+          "text": "Dropout is only used for CNNs, never other architectures"
+        },
+        {
+          "key": "D",
+          "text": "Disabling dropout at inference has no real reasoning behind it, it's just convention"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Ở inference, bạn muốn dùng đầy đủ, xác định (deterministic) capacity của network để cho ra prediction tốt nhất, không phải nhiễu regularizing dùng để ngăn overfitting lúc train. Test hiểu TẠI SAO, không chỉ biết fact cơ học 'dropout bị tắt' ở inference — kết nối với chủ đề regularization-vs-capacity xuyên suốt Module C.",
+      "tags": ["deep-learning", "dropout", "regularization"]
+    },
+    {
+      "id": "C2-19",
+      "module": "C",
+      "type": "essay",
+      "points": 20.0,
+      "prompt": "Một product team của VinAI muốn ra mắt trợ lý AI review code, comment trên pull request cho công ty 200 kỹ sư. Ngân sách: 2 engineer, 8 tuần đến MVP, sau đó bảo trì liên tục. Mối lo: kỹ sư sẽ bỏ qua/mất niềm tin vào tool nếu nó cho comment nhiễu, giá trị thấp, hoặc sai (false positive tệ hơn bỏ sót vấn đề). Thiết kế hệ thống. Trình bày: (1) kiến trúc và lựa chọn model (build vs buy, RAG vs fine-tuning vs plain prompting), (2) phạm vi MVP, (3) chiến lược đánh giá với ràng buộc 'false positive tốn kém' (bao gồm cách đánh giá khi không có tập dữ liệu lớn được gán nhãn 'comment tốt vs xấu'), (4) chiến lược rollout/triển khai để xây niềm tin kỹ sư, (5) trade-off production chính cần giám sát sau khi launch.",
+      "modelAnswer": "ARCHITECTURE: Start with plain prompting (or light few-shot prompting) on a strong general-purpose LLM via a hosted API, NOT fine-tuning, and NOT a from-scratch model. Reasoning: code review requires broad reasoning about code correctness/style/security across many languages — a general strong LLM already has this capability; fine-tuning is unlikely to be worth the cost/complexity for an 8-week, 2-engineer MVP, and there's no large proprietary 'good review comment' dataset to fine-tune on yet anyway. Consider light RAG for company-specific context (style guides, past incident postmortems, internal library documentation) so comments reflect house conventions, not just generic best practices — this also helps ground comments in something checkable, reducing the 'confidently wrong' risk. Buy (use a hosted LLM API) rather than self-host, given the team size/timeline; self-hosting can be revisited later if volume/cost or data-privacy needs justify it.\n\nMVP SCOPE (8 weeks): Weeks 1-2: integrate with the git hosting webhook (e.g., PR opened/updated event), build the prompt pipeline (diff + relevant file context + style guide via RAG), and a minimal comment-posting mechanism. Weeks 3-5: restrict scope deliberately — target ONLY high-confidence, high-value comment categories first (e.g., obvious bugs, security issues, missing tests) rather than trying to cover 'general code quality,' since narrow-but-reliable beats broad-but-noisy for trust-building. Add a confidence threshold: only post comments above a certain confidence, suppress the rest rather than posting everything. Weeks 6-8: pilot with 1-2 volunteer teams, collect feedback (thumbs up/down per comment), iterate on prompt/scope based on real false-positive examples before wider rollout.\n\nEVALUATION STRATEGY (no large labeled dataset): (a) Build a SMALL curated golden set cheaply: have 2-3 senior engineers spend a few hours annotating ~50-100 real past PRs with 'what a good review would have flagged,' focused on the narrow MVP categories, not general quality — small but high-quality beats large but low-quality here. (b) Track precision as the north-star proxy metric explicitly over recall, given the stated cost asymmetry (false positives worse than misses): measure, for posted comments, what fraction get a thumbs-up / are marked useful/acted-upon versus dismissed. (c) Use LLM-as-judge as a scalable proxy: have a strong LLM rate comment quality/correctness against the actual code diff, useful for continuous large-scale sampling without human bottleneck, validated periodically against the human golden set to check the judge itself is well-calibrated. (d) Real-usage signal: engineer reactions (thumbs down, 'not useful' clicks, resolved-without-action rate) become the primary ongoing evaluation loop post-launch, since this is a case where genuine field feedback is available relatively quickly.\n\nROLLOUT/DEPLOYMENT FOR TRUST: Start with an opt-in pilot with a small group of engineers who are told explicitly it's in beta and to expect imperfection — sets correct expectations rather than a company-wide surprise launch. Default to a conservative, narrow comment scope (better to comment rarely and be right than comment often and be noisy) — trust is fragile and hard to rebuild once engineers start ignoring the bot. Make it easy to give feedback (one-click dismiss/useful) and visibly act on that feedback (e.g., a changelog of 'we fixed X based on your feedback') to build a sense the tool improves over time. Only expand to company-wide default-on after the pilot demonstrates a consistently low false-positive rate.\n\nPRODUCTION TRADE-OFFS TO MONITOR: Precision/false-positive rate over time (primary trust metric) vs. recall/coverage (are we missing real issues, secondary but not ignorable); latency (comments need to appear before engineers move on, so slow feedback loses value); cost per PR reviewed at scale (200 engineers could generate significant PR volume, so cost-per-comment matters for budget sustainability); and comment volume/PR (too many comments per PR, even if individually correct, still creates review fatigue — monitor comments-per-PR distribution, not just per-comment accuracy).",
+      "rubric": [
+        "2 pts: Sound architecture choice with clear reasoning (prompting/RAG-first over premature fine-tuning, build-vs-buy reasoning tied to team size/timeline)",
+        "2 pts: MVP scope that explicitly narrows to a high-confidence subset rather than attempting broad coverage immediately, tied directly to the stated false-positive-cost constraint",
+        "2 pts: Concrete no-large-dataset evaluation approach that explicitly prioritizes precision over recall given the stated cost asymmetry, and includes at least one scalable method (LLM-as-judge or real-usage feedback) alongside a small human golden set",
+        "2 pts: Deployment/rollout plan that specifically addresses trust-building (pilot/opt-in, conservative default scope, visible responsiveness to feedback), not just generic 'deploy gradually'",
+        "1 pt: Identifies genuinely relevant post-launch production trade-offs (precision/recall tension, latency, cost at scale, comment volume/fatigue)",
+        "1 pt: Coherent response addressing all 5 sub-points without significant gaps"
+      ],
+      "tags": [
+        "system-design",
+        "evaluation",
+        "product-thinking",
+        "trust",
+        "essay",
+        "precision-recall-tradeoff"
+      ]
+    },
+    {
+      "id": "C2-20",
+      "module": "C",
+      "type": "essay",
+      "points": 5.0,
+      "prompt": "Team của bạn đang chọn giữa tự xây custom fine-tuned embedding model (train trên text đặc thù domain công ty) và dùng off-the-shelf general-purpose embedding model (VD: embedding API mạnh, open hoặc thương mại), cho tính năng semantic search. Timeline: 4 tuần, 1 engineer. Đưa ra quyết định có lập luận, và nêu rõ điều gì sẽ khiến bạn đổi ý.",
+      "modelAnswer": "Default recommendation: use an off-the-shelf general-purpose embedding model rather than training a custom one, given the extremely tight constraint (1 engineer, 4 weeks). Reasoning: training a good custom embedding model requires substantial domain-specific labeled/contrastive training data (e.g., query-document relevance pairs), careful evaluation setup, and training infrastructure — this is very unlikely to be achievable AND well-validated in 4 weeks by a single engineer, and a poorly-trained custom embedding model can easily underperform a strong general-purpose one. Off-the-shelf models today are trained on massive, diverse corpora and are strong generalists that often outperform hastily-built custom alternatives, especially early on.\n\nWhat would change my mind toward custom/fine-tuned: (1) If the domain vocabulary is highly specialized/dissimilar from general text (e.g., a very niche technical or legal jargon domain) AND there's already a decent-sized labeled relevance dataset available or cheaply obtainable, fine-tuning (or even lighter-weight adapter-based tuning on top of a base embedding model) becomes more justified. (2) If initial testing with the off-the-shelf model shows a clear, measurable retrieval quality gap on real queries that directly impacts the product, providing concrete evidence custom training is worth the investment. (3) If timeline/team constraints change significantly (e.g., more engineers or more time in a later phase), revisiting with proper data collection becomes reasonable. (4) If there are strict data-residency/privacy constraints that prevent sending data to any commercial embedding API, self-hosting an open-source general model (not necessarily fine-tuning it) would be the modified recommendation.\n\nPractical middle path: ship with the off-the-shelf model first, instrument retrieval quality/user feedback from day one, and treat 'do we need a custom embedding model' as a data-driven decision to revisit only once real usage data justifies the investment.",
+      "rubric": [
+        "2 pts: Clear decision (off-the-shelf is the expected stronger default given the tight constraint) with reasoning tied to data/time requirements of custom training",
+        "2 pts: Reasoning correctly identifies that custom embedding training needs labeled/contrastive data and validation infrastructure the team likely doesn't have time for",
+        "1 pt: Specific, non-vague conditions that would change the decision",
+        "1 pt: Shows practical, iterative judgment (e.g., ship first, instrument, revisit later with real data) rather than a purely theoretical one-time decision"
+      ],
+      "tags": [
+        "build-vs-buy",
+        "embeddings",
+        "product-thinking",
+        "essay",
+        "decision-making"
+      ]
+    },
+    {
+      "id": "D2-01",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn nhận thấy một đồng nghiệp có vẻ đang dùng code/thuật toán độc quyền của đối thủ cạnh tranh mà không được ủy quyền, trong dự án cả hai đang làm chung. Bước đầu tiên phù hợp nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Raise the concern directly with the colleague first to understand the situation, then escalate to a manager/legal if warranted"
+        },
+        {
+          "key": "B",
+          "text": "Immediately report to external authorities without internal discussion"
+        },
+        {
+          "key": "C",
+          "text": "Say nothing since it's not your project to manage"
+        },
+        {
+          "key": "D",
+          "text": "Use the same code yourself since your colleague already did"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Nhất quán với pattern escalation được test xuyên suốt Module D: tìm hiểu rõ trực tiếp với đồng nghiệp trước (có thể là hiểu lầm), rồi escalate qua đúng kênh nếu concern được xác nhận — không im lặng, không đi thẳng ra bên ngoài, và chắc chắn không tham gia vào vi phạm tiềm tàng đó.",
+      "tags": ["ethics", "ip", "escalation", "behavioral"]
+    },
+    {
+      "id": "D2-02",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Trong một sprint, bạn nhận ra approach mình đang xây 3 ngày qua sẽ không scale được với yêu cầu production thực tế bạn vừa biết. Bước tiếp theo tốt nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Immediately communicate the finding to your team/lead with the specific scaling concern and discuss whether to pivot now or continue with a documented plan to revisit"
+        },
+        {
+          "key": "B",
+          "text": "Keep building silently and hope it works out"
+        },
+        {
+          "key": "C",
+          "text": "Abandon the project entirely without discussion"
+        },
+        {
+          "key": "D",
+          "text": "Blame whoever gave incomplete requirements and wait for further instructions"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Giao tiếp sớm, minh bạch về vấn đề chặn tiến độ giúp giảm thiểu công sức lãng phí — bản năng sunk-cost muốn im lặng và cố gắng vượt qua là lỗi phổ biến nhưng tốn kém. Test độ trưởng thành engineering trong việc báo tin xấu nhanh chóng.",
+      "tags": ["behavioral", "communication", "engineering-judgment"]
+    },
+    {
+      "id": "D2-03",
+      "module": "D",
+      "type": "logic",
+      "points": 1.5,
+      "prompt": "Bốn model (P, Q, R, S) được đánh giá và xếp hạng theo accuracy, không có hòa. Manh mối: P xếp hạng cao hơn Q. R xếp hạng thấp hơn S. Q xếp hạng cao hơn S. Xác định thứ hạng đầy đủ từ tốt nhất (hạng 1) đến kém nhất (hạng 4).",
+      "options": [
+        {
+          "key": "A",
+          "text": "P, Q, S, R"
+        },
+        {
+          "key": "B",
+          "text": "P, Q, R, S"
+        },
+        {
+          "key": "C",
+          "text": "Q, P, S, R"
+        },
+        {
+          "key": "D",
+          "text": "P, S, Q, R"
+        }
+      ],
+      "answer": "A",
+      "explanation": "P > Q (P cao hơn). Q > S (Q cao hơn). S > R (R thấp hơn S). Nối chuỗi: P > Q > S > R. Kết quả là thứ tự duy nhất P, Q, S, R thỏa mãn cả ba manh mối cùng lúc.",
+      "tags": ["logic", "ordering", "reasoning"]
+    },
+    {
+      "id": "D2-04",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Prediction của model bạn được dùng để hỗ trợ quyết định duyệt vay. Một regulator yêu cầu giải thích TẠI SAO model từ chối một người vay cụ thể. Model của bạn là deep neural network phức tạp, không có khả năng giải thích tích hợp sẵn. Phản hồi có trách nhiệm nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Acknowledge the limitation honestly and use post-hoc explainability techniques (e.g., SHAP/LIME) as a best-effort approximation, while noting their limitations, rather than fabricating a clean explanation"
+        },
+        {
+          "key": "B",
+          "text": "Make up a plausible-sounding explanation since the true reasoning is too complex to convey"
+        },
+        {
+          "key": "C",
+          "text": "Refuse to answer the regulator's question"
+        },
+        {
+          "key": "D",
+          "text": "Claim the model is a simple, fully interpretable system regardless of its actual architecture"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Khả năng giải thích trong bối cảnh quy định/rủi ro cao là ràng buộc thực tế, ngày càng tăng trong AI production (VD: quyết định tín dụng). Thừa nhận hạn chế trung thực kèm công cụ best-effort là câu trả lời đúng đắn về mặt chuyên môn và đạo đức — bịa đặt hoặc trình bày sai lệch là vi phạm liêm chính nghiêm trọng.",
+      "tags": ["ethics", "explainability", "regulation", "integrity"]
+    },
+    {
+      "id": "D2-05",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Bạn được yêu cầu ước tính tính năng mới sẽ mất bao lâu. Bạn thực sự không chắc, nhưng manager muốn có con số ngay bây giờ. Cách tiếp cận tốt nhất là gì?",
+      "options": [
+        {
+          "key": "A",
+          "text": "Give a reasoned range with explicit assumptions/uncertainty (e.g., '2-4 weeks depending on X'), rather than a falsely precise single number or refusing to estimate"
+        },
+        {
+          "key": "B",
+          "text": "Refuse to give any number until you're 100% certain"
+        },
+        {
+          "key": "C",
+          "text": "Give a random specific number to satisfy the request"
+        },
+        {
+          "key": "D",
+          "text": "Give the shortest possible estimate to sound capable"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Truyền đạt sự không chắc chắn một cách trung thực (khoảng số + giả định) hữu ích hơn nhiều so với con số chính xác giả tạo hoặc từ chối không hữu ích — kiểm tra độ trưởng thành giao tiếp/hành vi phổ biến.",
+      "tags": ["behavioral", "communication", "estimation"]
+    },
+    {
+      "id": "D2-06",
+      "module": "D",
+      "type": "mcq",
+      "points": 1.0,
+      "prompt": "Một stakeholder khăng khăng tính năng AI mới phải có zero false negative (không bao giờ bỏ sót true positive), kể cả khi điều đó nghĩa là nhiều false positive. Trong loại tình huống nào đây là ưu tiên HỢP LÝ, không chỉ là stakeholder đòi hỏi quá mức?",
+      "options": [
+        {
+          "key": "A",
+          "text": "A medical screening tool for a serious disease, where missing a true case has severe consequences and false positives lead to further (less costly) testing"
+        },
+        {
+          "key": "B",
+          "text": "A spam email filter, where missing spam is a minor annoyance"
+        },
+        {
+          "key": "C",
+          "text": "A product recommendation system with no safety implications"
+        },
+        {
+          "key": "D",
+          "text": "Never — zero false negatives is always an unreasonable request"
+        }
+      ],
+      "answer": "A",
+      "explanation": "Test khả năng lý luận về KHI NÀO một trade-off precision/recall cực đoan thực sự hợp lý bởi bất đối xứng chi phí của domain, thay vì coi mọi yêu cầu metric đều tùy tiện như nhau — screening y tế rủi ro cao là trường hợp sách vở điển hình biện minh cho việc tối đa hóa recall.",
+      "tags": ["ethics", "precision-recall-tradeoff", "domain-judgment"]
+    },
+    {
+      "id": "D2-07",
+      "module": "D",
+      "type": "logic",
+      "points": 1.5,
+      "prompt": "GPU cluster có 3 job cần lên lịch: Job X cần 4 GPU trong 6 giờ, Job Y cần 2 GPU trong 3 giờ, Job Z cần 3 GPU trong 4 giờ. Cluster có tổng cộng đúng 5 GPU. Job không thể chia nhỏ theo thời gian (một khi bắt đầu phải chạy đến hết) nhưng có thể chạy đồng thời nếu đủ GPU rảnh. Thời gian tối thiểu để hoàn thành cả 3 job, giả sử lên lịch tối ưu, là bao nhiêu?",
+      "options": [
+        {
+          "key": "A",
+          "text": "9 hours"
+        },
+        {
+          "key": "B",
+          "text": "13 hours"
+        },
+        {
+          "key": "C",
+          "text": "6 hours"
+        },
+        {
+          "key": "D",
+          "text": "10 hours"
+        }
+      ],
+      "answer": "D",
+      "explanation": "X cần 4/5 GPU, chỉ còn 1 GPU rảnh — không đủ chạy Y (cần 2) hoặc Z (cần 3) cùng lúc, nên X phải chạy riêng lẻ. Y và Z chạy cùng nhau cần đúng 2+3=5 GPU, nên CÓ THỂ chạy đồng thời, mất max(3,4)=4 giờ. Lịch tối ưu: chạy Y+Z cùng nhau trước (4 giờ), rồi X riêng (6 giờ) = 10 giờ tổng. (Chạy X trước rồi Y+Z cho kết quả tương tự 6+4=10 giờ — thứ tự giữa hai khối không quan trọng vì chúng không thể chồng lấn.) Không có lịch nào tốt hơn 10 giờ vì X và cặp Y+Z không bao giờ chạy đồng thời được (sẽ cần 9/5 GPU). Test tư duy lên lịch với ràng buộc tài nguyên, liên quan đến trực giác phân bổ GPU cluster.",
+      "tags": ["logic", "scheduling", "resource-allocation"]
+    },
+    {
+      "id": "D2-08",
+      "module": "D",
+      "type": "scenario_essay",
+      "points": 6.5,
+      "prompt": "Bạn là kỹ sư AI junior trong team xây dựng công cụ AI nội bộ tóm tắt và ưu tiên ticket hỗ trợ khách hàng. Sau khi deploy, bạn nhận thấy tool hệ thống hóa việc hạ ưu tiên các ticket viết bằng tiếng Anh không phải bản ngữ (câu ngắn hơn, pattern ngữ pháp điển hình của người không phải bản ngữ), nhiều khả năng vì training data của các ticket 'khẩn cấp' lệch về phong cách viết tiếng Anh bản ngữ trôi chảy, khiến model liên kết một số pattern viết nhất định với mức độ khẩn cấp thấp hơn bất kể nội dung thực sự nghiêm trọng ra sao. Các agent hỗ trợ đã bắt đầu tin tưởng điểm ưu tiên của tool và đang triage theo thứ tự đó. Chưa ai khác trong team nhận ra điều này. Viết phản hồi của bạn như đang đưa vấn đề này lên trong Slack team hoặc cuộc họp. Trình bày: cách bạn sẽ framing vấn đề, bằng chứng nào bạn sẽ thu thập trước khi đưa ra, và bước tiếp theo bạn đề xuất khi tool đã đang được dùng thực tế ảnh hưởng đến khách hàng thật.",
+      "modelAnswer": "Before raising this publicly, I'd spend a short, focused amount of time (not weeks) gathering concrete evidence so the finding is credible and actionable rather than a vague hunch: I'd pull a sample of tickets, compare priority scores against actual issue severity (using a simple proxy like whether the ticket was later escalated, or a quick manual severity read on a sample), and specifically segment by writing style/fluency indicators to see if the pattern holds statistically, not just in a few anecdotal examples. I'd also check whether this correlates with any inferable protected characteristic (e.g., likely non-native speakers, which can correlate with national origin) since that changes the severity of the issue.\n\nHow I'd frame it: I'd raise it as a clear, specific finding, not a vague complaint — e.g., 'I found a systematic pattern where the tool under-prioritizes tickets with certain non-native-English writing characteristics, regardless of actual issue severity, and agents are currently trusting these scores for triage order. Here's the data.' I'd frame it around IMPACT first (real customers with genuinely urgent issues may be waiting longer because of a writing-style artifact, not issue severity) rather than leading with 'the model is biased' in the abstract — impact framing tends to get faster, less defensive engagement from a team.\n\nNext steps I'd propose, given it's already live and affecting real customers: (1) Immediate/short-term: recommend support agents be explicitly told the priority score has a known limitation and should be treated as ADVISORY, not authoritative, until this is investigated further — this is a fast, low-cost mitigation that doesn't require taking the tool offline. (2) If the severity/volume of affected tickets seems high (e.g., if we find genuinely urgent issues sitting unaddressed), I'd push harder for either temporarily disabling auto-triage ordering for tickets matching the flagged writing pattern, or having a human spot-check any 'low priority' classification before it's fully trusted, as a stopgap. (3) Medium-term: propose retraining/re-weighting using a training set that's been checked for this style-severity confound, or exploring model features that don't rely on writing-style-correlated signals as heavily. (4) I'd also flag this to whoever owns the tool's roadmap as a priority fix, not a 'nice to have,' given it's actively affecting customer-facing outcomes right now, and ask whether we need to loop in anyone from legal/compliance given the potential national-origin-correlated bias angle.\n\nThroughout, I'd try to keep the tone collaborative and solution-oriented rather than alarmist — the goal is to get this taken seriously and fixed quickly, not to assign blame, especially since this likely emerged from a genuinely unnoticed data artifact rather than any intentional decision.",
+      "rubric": [
+        "2 pts: Proposes gathering concrete evidence/data before raising the issue broadly, showing rigor rather than reacting on a hunch alone",
+        "2 pts: Frames the issue around real customer impact and potential bias/fairness risk (and appropriately notes the national-origin-adjacent sensitivity), not just 'the model has a bug'",
+        "2 pts: Proposes realistic, immediately actionable mitigation given the tool is ALREADY LIVE (e.g., advisory-only framing, human spot-check, temporary safeguard) rather than only long-term fixes",
+        "1 pt: Addresses appropriate escalation (loops in the right people, possibly legal/compliance) without being alarmist or accusatory",
+        "1 pt: Professional, collaborative, solution-oriented tone appropriate for a real workplace Slack/meeting communication"
+      ],
+      "tags": [
+        "ethics",
+        "bias",
+        "escalation",
+        "scenario",
+        "behavioral",
+        "essay"
+      ]
+    }
+  ]
+}
